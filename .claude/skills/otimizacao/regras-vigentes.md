@@ -12,6 +12,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   calculado para o saldo pré-pago durar até 12/12. Desde 30/11: SIMPLES R$ 32, VALIDADOS R$ 28,
   LONDRINA R$ 9 (R$ 69/dia; saldo R$ 870,87 em 30/11). Se houver recarga ou o saldo descolar do
   ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
+- **Entretec (Meta), 30/11/2026:** a verba da Meta é R$ 250/dia (Douglas). Distribuição desde 30/11:
+  TESTE_AD18_TUNEL_VD R$ 115, V2 R$ 100, TESTE_AD09_OSCAR_IMG R$ 35.
 
 ## Sazonalidade
 
