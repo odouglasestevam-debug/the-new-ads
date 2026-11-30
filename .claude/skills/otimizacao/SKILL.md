@@ -66,7 +66,9 @@ data passada: `--fim AAAA-MM-DD` nos três scripts.
 
 1. `regras-vigentes.md`.
 2. O arquivo mais recente de `historico/`. A seção "Conferir na próxima revisão" vira a
-   primeira parte do relatório.
+   primeira parte do relatório. Para recapitular o que foi feito, cruzar com as tabelas
+   "Aplicado" e "Proposto e não aplicado" do mesmo arquivo (e do anterior, se a ação for mais
+   antiga e ainda estiver sendo medida).
 3. As memórias dos clientes que tiverem conta com gasto (o índice MEMORY.md já está carregado;
    abrir as que citam o cliente). Exemplos que mudam a leitura: GRUA da Entretec tem custo por
    lead enganoso, teto mensal da Entretec manda no gasto, rastreio da Fisiolaser cai junto com
@@ -174,8 +176,13 @@ Douglas lê e decide um cliente de cada vez. Meta e Google do mesmo cliente fica
    ## 1. Fátima Criança: agir hoje
    Semana R$ 219,81 (Meta) · saldo pré-pago R$ 210 (~7 dias)
 
-   **Desde a última revisão:** o que foi aplicado ou ficou para conferir, número de antes e de
-   agora, e se funcionou. Sem nada pendente, omitir a linha.
+   **Desde a última revisão:** sempre em duas partes. Primeiro **o que a gente fez**, em
+   linguagem simples, como se o Douglas não lembrasse de nada: a ação, a data, quem decidiu e
+   o porquê com o número que motivou (ex.: "Em 27/11 pausamos o anúncio antigo da EQUIPAMENTOS,
+   que tinha força fraca e gastou R$ 275 para 2 conversões; ficou só o novo, que tinha feito 3
+   com R$ 115"). Depois **o que deu**: a meta combinada, o número de agora e se funcionou ou
+   não. Vale também para o que foi recusado ou ficou só em observação ("você preferiu esperar",
+   "nada foi feito, só acompanhamos"). Sem nada pendente, omitir a linha.
 
    **Como está:** cada campanha com gasto (Meta e Google), custo por resultado em 30/14/7/3 dias,
    veredito (tendência, oscilação, volume pequeno) e o fator que puxou (custo por mil, taxa de
@@ -243,8 +250,12 @@ Períodos: anterior X a Y, atual Z a W. Contas com gasto: N Meta, M Google. Gast
 - Cliente: título (entrega DD/MM)
 
 ## Conferir na próxima revisão
-- Conta: o que olhar e qual número esperar (ex.: Fabioli, custo por conversa abaixo de R$ 12 com orçamento de R$ 20)
+- Conta: o que foi feito e por quê, o que olhar e qual número esperar (ex.: Fabioli, pausamos o
+  AD05 Delicado que estava a R$ 12,47 por conversa; esperar a conta abaixo de R$ 10)
 ```
+
+Cada linha de "Conferir" leva a ação junto do número esperado, porque é dela que sai o "o que
+a gente fez" da próxima revisão.
 
 Se a revisão parar no meio (o Douglas não respondeu), registrar mesmo assim com o que foi
 proposto, marcando "sem resposta".
