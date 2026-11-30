@@ -1,10 +1,39 @@
 /* ---------------- dados ---------------- */
+// O Supabase devolve no máximo 1.000 linhas por consulta. Lista que pode passar disso
+// (leads, anotações) vem em páginas. A ordem desempata pelo id para nenhuma linha
+// pular de uma página para a outra; repetida por inserção no meio da leitura é descartada.
+const TAMANHO_PAGINA = 1000;
+async function buscarPaginado(montarConsulta) {
+  const linhas = [], vistos = new Set();
+  for (let de = 0; de < 200 * TAMANHO_PAGINA; de += TAMANHO_PAGINA) {
+    const { data, error } = await montarConsulta().range(de, de + TAMANHO_PAGINA - 1);
+    if (error) return { data: null, error };
+    for (const linha of data || []) if (!vistos.has(linha.id)) { vistos.add(linha.id); linhas.push(linha); }
+    if (!data || data.length < TAMANHO_PAGINA) break;
+  }
+  return { data: linhas, error: null };
+}
+
+// Marcas do relógio do banco: a sincronização de 25 s busca só o que mudou depois delas.
+let marcaLeads = 0, marcaOrigens = 0;
+function marcarLeads(lista, recomecar) {
+  if (recomecar) { marcaLeads = 0; marcaOrigens = 0; }
+  for (const l of lista) {
+    const t = Date.parse(l.atualizado_em || l.criado_em || "");
+    if (t > marcaLeads) marcaLeads = t;
+    for (const o of l.lead_origens || []) {
+      const r = Date.parse(o.recebido_em || "");
+      if (r > marcaOrigens) marcaOrigens = r;
+    }
+  }
+}
+
 async function carregarTudo() {
   const empresaId = empresaAtual.id;
   const agendaPronta = carregarAgenda().catch(() => {});
   const [resLeads, resNotas, resEquipe, resForms, resConversas, resCanais] = await Promise.all([
-    sb.from("leads").select("*, lead_origens(*)").eq("empresa_id", empresaAtual.id).order("criado_em", { ascending: false }),
-    sb.from("lead_notas").select("*").eq("empresa_id", empresaAtual.id).order("criado_em", { ascending: false }),
+    buscarPaginado(() => sb.from("leads").select("*, lead_origens(*)").eq("empresa_id", empresaId).order("criado_em", { ascending: false }).order("id", { ascending: false })),
+    buscarPaginado(() => sb.from("lead_notas").select("*").eq("empresa_id", empresaId).order("criado_em", { ascending: false }).order("id", { ascending: false })),
     sb.rpc("membros_da_empresa", { p_empresa: empresaAtual.id }),
     sb.from("formularios").select("*").eq("empresa_id", empresaAtual.id).order("criado_em"),
     sb.rpc('buscar_conversas_crm',parametrosConversas()),
@@ -13,6 +42,7 @@ async function carregarTudo() {
   if (empresaAtual?.id !== empresaId) return;
   if (resLeads.error) console.error("leads:", resLeads.error.code);
   leads = resLeads.data || [];
+  marcarLeads(leads, true);
   notas = resNotas.data || [];
   equipe = resEquipe.data || [];
   formularios = resForms.data || [];

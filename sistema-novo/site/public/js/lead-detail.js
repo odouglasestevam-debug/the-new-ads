@@ -62,7 +62,9 @@ function abrirLead(id, abaInicial) {
           ${par("Anúncio", o.anuncio_nome)}
           ${par(o.canal === "ctwa" ? "source_id" : "ad_id", o.ad_id)}
           ${o.ctwa_clid ? par("ctwa_clid", o.ctwa_clid) : ""}` : ""}
-        ${o.canal === "manual" ? '<div class="sub-cel">Cadastrado manualmente pela equipe.</div>' : ""}
+        ${o.canal === "manual" ? (o.dados?.importacao
+          ? `<div class="sub-cel">Importado do ${escapar(o.dados.importacao)}.</div>${Object.entries(o.dados.respostas || {}).map(([rotulo, valor]) => par(escapar(rotulo), String(valor))).join("")}`
+          : '<div class="sub-cel">Cadastrado manualmente pela equipe.</div>') : ""}
       </div>`).join("");
   }
 

@@ -101,5 +101,6 @@ function seloCadastro(l) {
 function seloCanal(o) {
   if (!o) return "";
   const icone = o.canal === "ctwa" ? ICONE_WHATSAPP : "";
-  return `<span class="selo canal canal-${escapar(o.canal)}">${icone}${escapar(NOME_CANAL[o.canal] || o.canal)}</span>`;
+  const nome = o.canal === "manual" && o.dados?.importacao ? "Importado" : (NOME_CANAL[o.canal] || o.canal);
+  return `<span class="selo canal canal-${escapar(o.canal)}">${icone}${escapar(nome)}</span>`;
 }

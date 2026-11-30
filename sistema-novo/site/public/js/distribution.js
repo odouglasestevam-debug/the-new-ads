@@ -194,13 +194,54 @@ window.addEventListener('online',()=>pulsarPresenca().catch(()=>{}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){pulsarPresenca().catch(()=>{});sincronizarLeadsDistribuidos().catch(()=>{});}});
 
 let sincronizandoDistribuicao=false,leadsDistribuicaoRender=false;
+// Antes relia todos os leads a cada 25 s, o que pesa no tráfego com milhares de leads.
+// Agora lê só os leads que mudaram e as origens novas (2 min de folga contra transação
+// lenta) e confere a contagem. Contagem diferente quer dizer que lead saiu da vista
+// (transferido para outra pessoa ou apagado): aí relê tudo. Sem mudança, devolve o
+// mesmo array `leads`.
+async function leadsAtualizados(id){
+  const folga=120000;
+  const ordem=q=>q.order('criado_em',{ascending:false}).order('id',{ascending:false});
+  const [mudados,origens,contagem]=await Promise.all([
+    buscarPaginado(()=>ordem(sb.from('leads').select('*, lead_origens(*)').eq('empresa_id',id).gte('atualizado_em',new Date(marcaLeads-folga).toISOString()))),
+    sb.from('lead_origens').select('id, lead_id, recebido_em').eq('empresa_id',id).gte('recebido_em',new Date(marcaOrigens-folga).toISOString()).limit(1000),
+    sb.from('leads').select('id',{count:'exact',head:true}).eq('empresa_id',id),
+  ]);
+  if(mudados.error||origens.error||contagem.error||!mudados.data||typeof contagem.count!=='number')return null;
+  const conhecidas=new Set(leads.flatMap(l=>(l.lead_origens||[]).map(o=>o.id)));
+  const vieram=new Set(mudados.data.map(l=>l.id));
+  const buscar=[...new Set((origens.data||[]).filter(o=>!conhecidas.has(o.id)&&!vieram.has(o.lead_id)).map(o=>o.lead_id))];
+  let extras=[];
+  for(let i=0;i<buscar.length;i+=100){
+    const r=await sb.from('leads').select('*, lead_origens(*)').eq('empresa_id',id).in('id',buscar.slice(i,i+100));
+    if(r.error)return null;
+    extras=extras.concat(r.data||[]);
+  }
+  for(const o of origens.data||[]){const r=Date.parse(o.recebido_em||'');if(r>marcaOrigens)marcaOrigens=r;}
+  const porId=new Map(leads.map(l=>[l.id,l]));
+  let mudou=false;
+  for(const l of [...mudados.data,...extras]){
+    const antes=porId.get(l.id);
+    if(!antes||JSON.stringify(antes)!==JSON.stringify(l)){porId.set(l.id,l);mudou=true;}
+  }
+  if(porId.size!==contagem.count){
+    const tudo=await buscarPaginado(()=>ordem(sb.from('leads').select('*, lead_origens(*)').eq('empresa_id',id)));
+    if(tudo.error||!tudo.data)return null;
+    marcarLeads(tudo.data,true);
+    return JSON.stringify(tudo.data)===JSON.stringify(leads)?leads:tudo.data;
+  }
+  if(!mudou)return leads;
+  const lista=[...porId.values()].sort((a,b)=>(Date.parse(b.criado_em)-Date.parse(a.criado_em))||(b.id>a.id?1:b.id<a.id?-1:0));
+  marcarLeads(lista,false);
+  return lista;
+}
 async function sincronizarLeadsDistribuidos(){
   if(!empresaAtual||document.hidden||sincronizandoDistribuicao)return;
   const id=empresaAtual.id;sincronizandoDistribuicao=true;
   try{
-    const {data,error}=await sb.from('leads').select('*, lead_origens(*)').eq('empresa_id',id).order('criado_em',{ascending:false});
-    if(error||!data||empresaAtual?.id!==id)return;
-    if(JSON.stringify(data)===JSON.stringify(leads)){
+    const data=await leadsAtualizados(id);
+    if(!data||empresaAtual?.id!==id)return;
+    if(data===leads){
       if(leadsDistribuicaoRender&&!arrastandoCartao&&['leads','kanban'].includes(vistaAtual)&&!document.querySelector('.fundo-modal')&&!document.activeElement?.matches('input,select,textarea')){leadsDistribuicaoRender=false;render();}
       return;
     }
