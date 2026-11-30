@@ -87,7 +87,7 @@ A saudação do anúncio da Meta ("Oi! Como podemos ajudar?") sai no mesmo minut
 - **Leitura da IA semanal** (0007): domingo 23:00 de Brasília, pedido do Douglas pra economizar tokens. Transcrição de áudio e foto segue a cada 5 min (custo por mídia, igual em qualquer frequência). Tela com o texto novo ainda precisa de deploy.
 - **Anália Franco:** recebeu 1.405 mensagens de 16/11 a 26/11 às 15h23 e parou. O fluxo n8n de tracking dela parou no mesmo minuto, então é a instância "SDF analia" que caiu na NeoGo, não o monitor. Nenhum `Receipt` chegou (zero leituras): conferir se o evento está marcado no webhook.
 - **Nações:** a instância "sapataria do futuro nacoes" está no ar e mandando pro n8n, mas nunca chamou o webhook do monitor. Falta cadastrar o webhook do monitor nela.
-- **Mídia:** 61 áudios e 54 fotos da Anália esperando a chave da OpenAI.
+- **OpenAI:** chave cadastrada em 30/11 (segredo `OPENAI_API_KEY`, mesmo valor da `GPT_API_KEY` do .env) e aceita, mas a conta está sem crédito (429). A rotina `atendimento-transcrever` foi pausada pra não queimar as 3 tentativas de cada mídia; religar com `select cron.alter_job(job_id := 8, active := true);` depois de pôr crédito. 61 áudios e 54 fotos da Anália esperando.
 - Se alguma unidade for reconectada como instância nova (outro `instanceId`), o webhook recusa: limpar `contas.instance_id` dessa unidade no SQL Editor antes.
 
 ## Estado em 13/11/2026
