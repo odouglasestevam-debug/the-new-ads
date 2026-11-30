@@ -83,13 +83,30 @@ try{
  assert.equal(pedidosLeads,4,'3.300 leads em páginas de 1.000 = 4 leituras');
  console.log('ok carregou 3.300 leads em',pedidosLeads,'páginas');
 
- // tempo de desenhar
+ // tempo de desenhar: 150 por coluna no quadro e 150 linhas na lista, com "Mostrar mais"
  for(const vista of ['kanban','leads']){
   await page.locator(`#nav [data-vista="${vista}"]`).click();
   const ms=await page.evaluate(()=>{const t=performance.now();render();return Math.round(performance.now()-t);});
-  const cartoes=await page.locator(vista==='kanban'?'.cartao':'.linha-lead').count();
+  const itens=vista==='kanban'?'.cartao':'.linha-lead';
+  const cartoes=await page.locator(itens).count();
   console.log(`medida ${vista}: ${ms} ms para desenhar ${cartoes} itens`);
+  assert.ok(ms<300,`${vista} precisa desenhar em menos de 300 ms (levou ${ms})`);
+  if(vista==='leads'){
+   assert.equal(cartoes,150);
+   assert.match(await page.locator('.resumo-resultados').innerText(),/3300 leads/,'a contagem continua sobre a lista inteira');
+   await page.locator('[data-mostrar-mais="lista"]').click();
+   assert.equal(await page.locator(itens).count(),300,'Mostrar mais acrescenta 150');
+  }else{
+   assert.equal(await page.locator('.coluna[data-etapa="contato"] .qtd').innerText(),'2000','coluna mostra o total da etapa');
+   assert.equal(await page.locator('.coluna[data-etapa="contato"] .cartao').count(),150);
+   await page.locator('[data-mostrar-mais="contato"]').click();
+   assert.equal(await page.locator('.coluna[data-etapa="contato"] .cartao').count(),300);
+  }
  }
+ // a busca procura na lista inteira, não só no que está desenhado
+ await page.locator('#busca').fill('Importado 3299');
+ assert.equal(await page.locator('.linha-lead').count(),1,'busca acha lead fora dos 150 primeiros');
+ await page.locator('#busca').fill('');
 
  // sincronização sem mudança: 3 leituras pequenas, nada recarrega
  const semMudanca=await page.evaluate(async()=>{
@@ -139,7 +156,7 @@ try{
  await page.locator('#nav [data-vista="leads"]').click();
  await page.locator('#busca').fill('Importado 3000');
  await page.locator('[data-abrir-lead="l03000"]').first().click();
- await page.getByRole('tab',{name:/Origem/}).click();
+ await page.locator('[data-aba="origem"]').click();
  const textoOrigem=await page.locator('.origem').first().innerText();
  assert.match(textoOrigem,/Importado do histórico do MeChat/);assert.match(textoOrigem,/Julie Daue/);assert.match(textoOrigem,/Importado/);
  console.log('ok ficha mostra a importação');

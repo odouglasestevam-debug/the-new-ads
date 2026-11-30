@@ -724,3 +724,6 @@ main.vista-inbox{padding:0;display:flex;flex-direction:column;min-height:0;overf
   .caixa-agenda{padding:20px}
   .filtros-agenda .chips+.chips{padding-left:0;border-left:0}
 }
+
+/* "Mostrar mais" no fim da coluna do quadro e da lista de leads */
+.mostrar-mais{display:block;margin:10px auto 6px}

@@ -1,6 +1,16 @@
 /* Leads e Kanban compartilham a mesma busca e os mesmos filtros. */
 const filtrosLeads={responsavel:'todos',atendente:'todos',etapa:'todas',ordem:'recentes',tipo:'comercial'};
 const ICONE_BUSCA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
+// Com milhares de leads, desenhar tudo trava a tela (3.300 itens levavam 0,5 a 1,1 s no
+// computador, a cada redesenho). Quadro e lista desenham 150 por vez; contagens, busca e
+// filtros continuam valendo sobre a lista inteira.
+const PASSO_VISIVEIS=150;
+const visiveis={};
+function limiteVisivel(chave){return visiveis[chave]||PASSO_VISIVEIS;}
+function botaoMostrarMais(chave,total){
+  const resto=total-limiteVisivel(chave);
+  return resto>0?`<button class="acao-texto mostrar-mais" type="button" data-mostrar-mais="${escapar(chave)}">Mostrar mais ${Math.min(PASSO_VISIVEIS,resto)} (faltam ${resto})</button>`:'';
+}
 function leadsFiltrados() {
   const termo=busca.trim().toLocaleLowerCase('pt-BR');
   return leads.filter(l=>{
@@ -36,7 +46,7 @@ function seletorEtapa(l) {
 function vazioLeads(){return `<div class="estado-vazio"><h2>${leadsComerciais().length?'Nenhum lead encontrado':'Seu próximo atendimento começa aqui'}</h2><p>${leadsComerciais().length?'Ajuste a busca ou os filtros para encontrar o contato.':'Adicione um lead ou conecte seus canais para receber os primeiros contatos.'}</p>${leadsComerciais().length?'<button class="btn btn-fantasma" type="button" data-limpar-leads>Limpar filtros</button>':''}</div>`;}
 function vistaLeads() {
   const lista=leadsFiltrados();
-  const linhas=lista.map(l=>{
+  const linhas=lista.slice(0,limiteVisivel('lista')).map(l=>{
     const o=ultimaOrigem(l);
     return `<tr class="linha-lead" data-id="${l.id}">
       <td data-coluna="Contato"><div class="cel-contato"><span class="avatar-lead" aria-hidden="true">${escapar(iniciais(l.nome||l.telefone))}</span><div class="identidade-lead"><button type="button" class="nome-lead" data-abrir-lead="${l.id}">${escapar(l.nome||'Sem nome')}</button><div class="sub-cel">${escapar(telefoneLegivel(l.telefone)||l.email||'Sem telefone')}</div>${l.telefone&&l.email?`<div class="sub-cel email-lead">${escapar(l.email)}</div>`:''}</div>${botaoWhatsApp(l)}</div></td>
@@ -49,5 +59,5 @@ function vistaLeads() {
   }).join('');
   return `<div class="topo topo-operacional"><div><h1>Leads <span class="quantidade-titulo">${leadsComerciais().length}</span></h1><div class="desc">Contatos e responsáveis de ${escapar(empresaAtual.nome)}</div></div><div class="ferramentas">${botaoNovoLead()}</div></div>
     ${ferramentasLeads()}<div class="resumo-resultados" role="status">${lista.length} ${lista.length===1?'lead':'leads'}${temFiltroLeads()?' encontrados':' na lista'}<span>Abra um contato para ver o histórico</span></div>
-    ${lista.length?`<div class="tabela-caixa tabela-leads"><div class="rolagem"><table><caption class="sr-only">Contatos da empresa</caption><thead><tr><th>Contato</th><th>Etapa</th><th>Responsável</th><th>Origem</th><th>Cadastro</th><th>Entrada</th></tr></thead><tbody>${linhas}</tbody></table></div></div>`:vazioLeads()}`;
+    ${lista.length?`<div class="tabela-caixa tabela-leads"><div class="rolagem"><table><caption class="sr-only">Contatos da empresa</caption><thead><tr><th>Contato</th><th>Etapa</th><th>Responsável</th><th>Origem</th><th>Cadastro</th><th>Entrada</th></tr></thead><tbody>${linhas}</tbody></table></div></div>${botaoMostrarMais('lista',lista.length)}`:vazioLeads()}`;
 }
