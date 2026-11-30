@@ -9,9 +9,9 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   estável e melhorando. Desde 19/11/2026: "Sem escala por enquanto, cliente não quer investir
   mais." A seção "Escalar" fica fora do relatório.
 - **Exceção, Grupo Confiança (27/11/2026, ordem do Douglas):** depois da Black, o orçamento é
-  calculado para o saldo pré-pago durar até 12/12. Aplicado: SIMPLES R$ 40, VALIDADOS R$ 20,
-  LONDRINA R$ 9 (R$ 69/dia, contra R$ 41,50 antes), valendo a partir de 28/11 00h. Se houver
-  recarga ou o saldo descolar do ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
+  calculado para o saldo pré-pago durar até 12/12. Desde 30/11: SIMPLES R$ 32, VALIDADOS R$ 28,
+  LONDRINA R$ 9 (R$ 69/dia; saldo R$ 870,87 em 30/11). Se houver recarga ou o saldo descolar do
+  ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
 
 ## Sazonalidade
 
@@ -47,9 +47,6 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   A API aceita Nações (`+554888143271`) e recusa o Centro (48 8863-7057, subcode 1487246), então
   anúncio do Centro se monta no Gerenciador (25/11). Centro roda na `..._CENTRO_v2`, com as
   cidades Criciúma, Forquilhinha, Nova Veneza, Cocal do Sul, Siderópolis e Urussanga.
-- **Grupo Confiança (Meta), até 30/11/2026:** regras automáticas da Black (pausa sexta 00h,
-  reativa sábado 00h: SIMPLES, VALIDADOS, LONDRINA) repetem toda semana. Se ainda existirem
-  depois de 28/11, apagar antes de qualquer outra coisa.
 - **Entretec (Google):** buscas de pelúcia, urso, bichinho e garra ficam só na GRUA; a
   EQUIPAMENTOS tem essas palavras como negativas desde 25/11. No OSCAR, termos de agência e
   produtora de eventos são negativos (convertem na JOGOS).
