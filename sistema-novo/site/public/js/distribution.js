@@ -195,16 +195,16 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){pulsarPre
 
 let sincronizandoDistribuicao=false,leadsDistribuicaoRender=false;
 // Antes relia todos os leads a cada 25 s, o que pesa no tráfego com milhares de leads.
-// Agora lê só os leads que mudaram e as origens novas (2 min de folga contra transação
-// lenta) e confere a contagem. Contagem diferente quer dizer que lead saiu da vista
-// (transferido para outra pessoa ou apagado): aí relê tudo. Sem mudança, devolve o
-// mesmo array `leads`.
+// Agora lê só os leads alterados e as origens gravadas depois da última marca, e confere
+// a contagem. Contagem diferente quer dizer que lead entrou ou saiu da vista sem passar
+// pela marca (transferido para outra pessoa, apagado): aí relê tudo. Sem mudança,
+// devolve o mesmo array `leads`.
 async function leadsAtualizados(id){
-  const folga=120000;
   const ordem=q=>q.order('criado_em',{ascending:false}).order('id',{ascending:false});
+  const depois=(q,coluna,marca)=>marca?q.gt(coluna,marca):q;
   const [mudados,origens,contagem]=await Promise.all([
-    buscarPaginado(()=>ordem(sb.from('leads').select('*, lead_origens(*)').eq('empresa_id',id).gte('atualizado_em',new Date(marcaLeads-folga).toISOString()))),
-    sb.from('lead_origens').select('id, lead_id, recebido_em').eq('empresa_id',id).gte('recebido_em',new Date(marcaOrigens-folga).toISOString()).limit(1000),
+    buscarPaginado(()=>ordem(depois(sb.from('leads').select('*, lead_origens(*)').eq('empresa_id',id),'atualizado_em',marcaLeads))),
+    depois(sb.from('lead_origens').select('id, lead_id, recebido_em').eq('empresa_id',id),'recebido_em',marcaOrigens).limit(1000),
     sb.from('leads').select('id',{count:'exact',head:true}).eq('empresa_id',id),
   ]);
   if(mudados.error||origens.error||contagem.error||!mudados.data||typeof contagem.count!=='number')return null;
@@ -217,7 +217,7 @@ async function leadsAtualizados(id){
     if(r.error)return null;
     extras=extras.concat(r.data||[]);
   }
-  for(const o of origens.data||[]){const r=Date.parse(o.recebido_em||'');if(r>marcaOrigens)marcaOrigens=r;}
+  for(const o of origens.data||[])marcaOrigens=horarioMaisNovo(marcaOrigens,o.recebido_em);
   const porId=new Map(leads.map(l=>[l.id,l]));
   let mudou=false;
   for(const l of [...mudados.data,...extras]){

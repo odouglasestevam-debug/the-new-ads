@@ -15,16 +15,21 @@ async function buscarPaginado(montarConsulta) {
 }
 
 // Marcas do relógio do banco: a sincronização de 25 s busca só o que mudou depois delas.
-let marcaLeads = 0, marcaOrigens = 0;
+// Ficam no texto que o banco devolve (com microssegundos). Arredondadas para Date, uma
+// importação em massa (milhares de linhas com o mesmo horário) voltaria inteira a cada leitura.
+let marcaLeads = null, marcaOrigens = null;
+function horarioMaisNovo(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  const da = Date.parse(a), db = Date.parse(b);
+  if (da !== db) return da > db ? a : b;
+  return a > b ? a : b;
+}
 function marcarLeads(lista, recomecar) {
-  if (recomecar) { marcaLeads = 0; marcaOrigens = 0; }
+  if (recomecar) { marcaLeads = null; marcaOrigens = null; }
   for (const l of lista) {
-    const t = Date.parse(l.atualizado_em || l.criado_em || "");
-    if (t > marcaLeads) marcaLeads = t;
-    for (const o of l.lead_origens || []) {
-      const r = Date.parse(o.recebido_em || "");
-      if (r > marcaOrigens) marcaOrigens = r;
-    }
+    marcaLeads = horarioMaisNovo(marcaLeads, l.atualizado_em || l.criado_em);
+    for (const o of l.lead_origens || []) marcaOrigens = horarioMaisNovo(marcaOrigens, o.recebido_em);
   }
 }
 
