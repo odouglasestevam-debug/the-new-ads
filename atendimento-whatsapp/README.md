@@ -16,7 +16,7 @@ Primeiro cliente: rede Sapataria do Futuro, com 3 unidades (Nações, Tietê, An
 NeoGo (Message + Receipt) ─> Edge Function atendimento-webhook ─> atendimento.mensagens
 pg_cron a cada 5 min      ─> atendimento-transcrever: baixa a mídia do WhatsApp, decifra (mediaKey),
                              transcreve o áudio (gpt-transcribe) e descreve a foto (GPT-6.1 Terra)
-pg_cron 04:00 (Brasília)  ─> atendimento-ia enviar: lote da OpenAI (Batch API) com o checklist dos atendimentos que mudaram
+pg_cron domingo 23:00     ─> atendimento-ia enviar: lote da OpenAI (Batch API) com o checklist dos atendimentos que mudaram na semana (0007)
 pg_cron a cada 30 min     ─> atendimento-ia coletar: grava em atendimento.classificacoes quando o lote termina
 pg_cron terça 08:00       ─> atendimento.fechar_semanas(): congela a semana anterior (com a nota) em atendimento.semanas
 Tela (admin)              ─> atendimento-usuarios: cria login e libera acesso
@@ -81,6 +81,14 @@ A saudação do anúncio da Meta ("Oi! Como podemos ajudar?") sai no mesmo minut
 - Fica guardada (`mensagens.automatica`), marcada por gatilho a partir de `contas.textos_automaticos`, que é editável na tela por unidade.
 - Não conta como resposta nem entra nas contas.
 - Sem isso, todo lead de anúncio aparecia respondido em 0 min.
+
+## Estado em 30/11/2026
+
+- **Leitura da IA semanal** (0007): domingo 23:00 de Brasília, pedido do Douglas pra economizar tokens. Transcrição de áudio e foto segue a cada 5 min (custo por mídia, igual em qualquer frequência). Tela com o texto novo ainda precisa de deploy.
+- **Anália Franco:** recebeu 1.405 mensagens de 16/11 a 26/11 às 15h23 e parou. O fluxo n8n de tracking dela parou no mesmo minuto, então é a instância "SDF analia" que caiu na NeoGo, não o monitor. Nenhum `Receipt` chegou (zero leituras): conferir se o evento está marcado no webhook.
+- **Nações:** a instância "sapataria do futuro nacoes" está no ar e mandando pro n8n, mas nunca chamou o webhook do monitor. Falta cadastrar o webhook do monitor nela.
+- **Mídia:** 61 áudios e 54 fotos da Anália esperando a chave da OpenAI.
+- Se alguma unidade for reconectada como instância nova (outro `instanceId`), o webhook recusa: limpar `contas.instance_id` dessa unidade no SQL Editor antes.
 
 ## Estado em 13/11/2026
 

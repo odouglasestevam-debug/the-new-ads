@@ -2,7 +2,7 @@
 // A IA não dá nota nem opinião: responde o checklist de cada atendimento (sim ou não, com o trecho
 // da conversa que comprova). A nota da unidade é calculada no banco a partir dessas respostas.
 // Lê texto, áudio transcrito e foto descrita (atendimento-transcrever faz as duas coisas antes).
-//   {"acao":"enviar"}  pg_cron 04:00 de Brasília: monta e envia o lote do que mudou
+//   {"acao":"enviar"}  pg_cron domingo 23:00 de Brasília (semanal, 0007): monta e envia o lote do que mudou
 //   {"acao":"coletar"} pg_cron a cada 30 min enquanto houver lote aberto: busca e grava o resultado
 //   {"acao":"previa"}  devolve as 2 primeiras linhas do lote, sem enviar (para conferir)
 // Header x-cron-secret obrigatório. Chave: segredo OPENAI_API_KEY das Edge Functions.

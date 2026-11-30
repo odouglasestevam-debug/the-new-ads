@@ -591,7 +591,7 @@ function blocoNota(d, quem) {
   const parcial = N.valor !== null && N.valor !== undefined && !N.completa;
   const semDado = PILARES.filter((p) => (N.pilares?.[p.k]?.peso || 0) > 0 && (N.pilares?.[p.k]?.pontos === null || N.pilares?.[p.k]?.pontos === undefined));
   const avisos = [];
-  if (parcial && semDado.length) avisos.push(`<strong>Nota parcial.</strong> ${esc(semDado.map((p) => p.nome).join(", "))} ainda sem dado: a nota usa só as outras partes, com os pesos redistribuídos.${!Q.analisados && Q.atendimentos ? " A leitura da IA roda de madrugada." : ""}`);
+  if (parcial && semDado.length) avisos.push(`<strong>Nota parcial.</strong> ${esc(semDado.map((p) => p.nome).join(", "))} ainda sem dado: a nota usa só as outras partes, com os pesos redistribuídos.${!Q.analisados && Q.atendimentos ? " A leitura da IA roda uma vez por semana, domingo à noite." : ""}`);
   if (N.amostra_pequena && N.valor !== null && N.valor !== undefined) avisos.push(`<strong>Amostra pequena.</strong> Menos de 10 atendimentos no período: a nota ainda oscila muito.`);
   const pos = N.valor === null || N.valor === undefined ? null : clamp(N.valor);
   return `<div class="nota-bloco">
@@ -860,7 +860,7 @@ function desenharGeral(d, lista) {
   if (!c.mensagens) {
     $("#aba-geral").innerHTML = `<div class="nota-bloco"><div class="nota-esq"><div class="nota-quem"><strong>Nota do atendimento</strong><span>${esc(c.unidade || c.nome)}</span></div>
       <div class="nota-valor"><b>–</b><small>/100</small></div><div class="nota-sit">${chipSit(faixaNota(null))}</div></div>
-      <div class="nota-dir"><h3>Ainda não chegou nenhuma mensagem desta unidade</h3><p>Os números aparecem quando o WhatsApp da loja for conectado na NeoGo. Daí em diante, cada conversa entra aqui sozinha: tempo de resposta na hora e a leitura da IA de madrugada.</p>
+      <div class="nota-dir"><h3>Ainda não chegou nenhuma mensagem desta unidade</h3><p>Os números aparecem quando o WhatsApp da loja for conectado na NeoGo. Daí em diante, cada conversa entra aqui sozinha: tempo de resposta na hora e a leitura da IA uma vez por semana, domingo à noite.</p>
       ${PILARES.map((p) => linhaPilar(p, {}, d)).join("")}</div></div>`;
     return;
   }
@@ -892,7 +892,7 @@ function desenharGeral(d, lista) {
   // Condução e compromisso
   let conducao;
   if (!Q.analisados) {
-    conducao = `<div class="cartao"><p class="vazio">A IA ainda não leu as conversas deste período. A leitura roda uma vez por dia, de madrugada: depois dela aparecem aqui o caminho de cada oportunidade, o modo balcão e os compromissos.</p>
+    conducao = `<div class="cartao"><p class="vazio">A IA ainda não leu as conversas deste período. A leitura roda uma vez por semana, domingo à noite, e o resultado chega em até 24h: depois dela aparecem aqui o caminho de cada oportunidade, o modo balcão e os compromissos.</p>
       ${Q.aguardando_ia ? `<p style="margin-top:10px"><button type="button" class="btn-sec" data-filtro="aguardando_ia" data-titulo="Aguardando a leitura da IA">${ic("relogio")}${n(Q.aguardando_ia)} atendimento(s) aguardando a IA</button></p>` : ""}</div>`;
   } else {
     const pass = (nome, v, cor, filtro, titulo, extra = {}) => ({ nome, v, cor, filtro, titulo, rotulo: `${n(v)}`, extra: extra.base !== undefined ? fmtPct(pct(v, extra.base)) : fmtPct(pct(v, op)), dicaS: extra.dicaS || (extra.base !== undefined ? `${fmtPct(pct(v, extra.base))} ${extra.rotBase}` : `${fmtPct(pct(v, op))} das oportunidades`), sub: extra.sub, nota: extra.nota });
@@ -1249,7 +1249,7 @@ function desenharRegras() {
       </div></section>
     <section class="secao"><div class="secao-cab"><div><h2>Indicadores, metas e pisos${ajuda(`Meta vale 100 pontos; piso vale 0. As metas são da rede e valem igual pras três unidades.`)}</h2></div></div>
       <div class="cartao"><div class="tabela-rolagem"><table class="tab"><thead><tr><th class="esq">Indicador</th><th>Meta (100 pontos)</th><th>Piso (0 ponto)</th><th class="esq">Quem mede</th></tr></thead><tbody>${corpo}</tbody></table></div></div></section>
-    <section class="secao"><div class="secao-cab"><div><h2>O que a IA confere em cada conversa${ajuda(`Uma vez por dia, de madrugada. A IA não dá opinião: responde sim ou não e copia o trecho da conversa que comprova. Lê texto, áudio transcrito e a descrição das fotos.`)}</h2></div></div>
+    <section class="secao"><div class="secao-cab"><div><h2>O que a IA confere em cada conversa${ajuda(`Uma vez por semana, domingo à noite, com tudo o que mudou na semana. A IA não dá opinião: responde sim ou não e copia o trecho da conversa que comprova. Lê texto, áudio transcrito e a descrição das fotos.`)}</h2></div></div>
       <div class="detalhe">
         <div class="cartao c-6"><div class="definicoes">
           ${def("neu", "Tipo da conversa", "Oportunidade de serviço novo, peça que já está na loja, vaga de emprego ou outro assunto. O checklist vale só pra oportunidade.")}
@@ -1352,7 +1352,7 @@ function desenharConfig() {
           </ol>
           <p class="nota-rodape">A primeira instância que mandar evento fica presa a esta unidade. Cada unidade tem o próprio endereço.</p>
         </div></div>
-      <div class="cartao">${cab("OpenAI (áudios, fotos e leitura da IA)", "Áudio transcrito e foto descrita assim que chegam. Checklist em lote, uma vez por dia, às 4h.")}
+      <div class="cartao">${cab("OpenAI (áudios, fotos e leitura da IA)", "Áudio transcrito e foto descrita assim que chegam. Checklist em lote, uma vez por semana, domingo às 23h.")}
         <div class="linhas-simples">
           ${ls("Áudios e fotos", aviso("transcricao"))}
           ${ls("Aguardando / com falha nesta unidade", `${n(c.midias_pendentes)} / ${n(c.midias_erro)}`)}
