@@ -803,12 +803,21 @@ function renderResultado(r, f, escopo) {
         ${linhaAdicionar(g, escopo)}
       </div>
     </div>`).join("") + (tarefas.length ? "" : `<p class="dica-vazia">${S.tarefas.some((t) => !escopo || escopo.has(t.lista_id)) ? "Nenhuma tarefa com esses filtros." : "Nenhuma tarefa ainda."}</p>`);
-  const campo = document.getElementById("add-titulo");
-  if (campo) {
-    campo.focus();
-    campo.setSelectionRange(campo.value.length, campo.value.length);
-  }
+  focarCampoAdd();
   renderBarraLote();
+}
+
+// O formulário de nova tarefa fica aberto depois de salvar, para lançar várias em seguida, e todo
+// re-render devolve o foco a ele. Sem preventScroll, cada check em outra tarefa puxava a tela até o
+// campo (em geral lá no topo). Quem precisa mostrar o formulário rola até ele de propósito.
+function focarCampoAdd() {
+  const campo = document.getElementById("add-titulo");
+  if (!campo) return;
+  campo.focus({ preventScroll: true });
+  campo.setSelectionRange(campo.value.length, campo.value.length);
+}
+function mostrarFormAdd() {
+  document.getElementById("form-add")?.scrollIntoView({ block: "nearest" });
 }
 
 function renderResultadoAtual() {
@@ -842,9 +851,15 @@ function renderQuadro(alvo, tarefas, escopo) {
       <div class="quadro-meta"><span class="prio ${t.prioridade}">${ICONES.bandeira}${NOME_PRIO[t.prioridade]}</span>
       ${botaoStatus(t)}</div>
     </article>`).join('') || '<p class="quadro-vazio">Nenhuma tarefa</p>'}</div>${linhaAdicionar(g, escopo)}</section>`).join('')}</div>`;
-  const campo = document.getElementById("add-titulo");
-  if (campo) { campo.focus(); campo.setSelectionRange(campo.value.length, campo.value.length); }
+  // O quadro é recriado a cada mudança e nasceria rolado para a primeira coluna: guarda a posição
+  // horizontal por local, para o check numa coluna da direita não jogar a tela de volta ao começo.
+  const quadro = alvo.querySelector(".quadro");
+  const chave = location.hash.split("?")[0];
+  quadro.scrollLeft = rolagemQuadro.get(chave) || 0;
+  quadro.addEventListener("scroll", () => rolagemQuadro.set(chave, quadro.scrollLeft), { passive: true });
+  focarCampoAdd();
 }
+const rolagemQuadro = new Map();
 
 function agrupar(tarefas, modo) {
   if (!modo) return [{ chave: "tudo", nome: "", itens: tarefas }];
@@ -945,6 +960,7 @@ function abrirAdicionar(chave) {
   if (!S.add.lista_id) S.add.lista_id = listaPadraoAdd(escopo);
   if (!opcoesListas(escopo).length) return toast("Crie uma lista antes de lançar tarefa.", true);
   renderResultadoAtual();
+  mostrarFormAdd();
   // Sem lista definida (pasta ou espaço), a primeira coisa é escolher onde a tarefa vai morar.
   if (!S.add.lista_id) document.getElementById("add-lista")?.click();
 }
@@ -1186,6 +1202,7 @@ async function salvarAdicionar(e) {
     if (destino) {
       a.grupo = destino.chave;
       renderResultadoAtual();
+      mostrarFormAdd();
     }
   }
   const visivel = S.ultimo && filtrar(S.ultimo.f, S.ultimo.escopo).some((t) => t.id === data.id);
@@ -1276,6 +1293,7 @@ async function abrirTarefa(id, semHash) {
 
 function fecharTarefa(semHash) {
   S.aberta = null;
+  delete document.getElementById("gaveta").dataset.tarefa; // reabrir começa do topo
   document.getElementById("app").classList.remove("gaveta-aberta");
   document.getElementById("gaveta").inert = true;
   if (!semHash) history.replaceState(null, "", location.hash.split("?")[0]);
@@ -1305,6 +1323,10 @@ function renderGaveta() {
     faixa = `<div class="faixa-atraso" style="background:#fff9ed;border-color:#e9d6a8;color:var(--amarelo)">${ICONES.alerta}<span>Vence hoje.</span></div>`;
   }
 
+  // A gaveta é redesenhada a cada mudança (check numa subtarefa, data, responsável) e o corpo
+  // nasceria rolado no topo. Mesma tarefa mantém a posição; outra tarefa abre do começo.
+  const rolagem = el.dataset.tarefa === t.id ? el.querySelector(".g-corpo")?.scrollTop || 0 : 0;
+  el.dataset.tarefa = t.id;
   el.innerHTML = `
     <div class="g-topo">
       <button class="check${t.situacao === "concluida" ? " feito" : ""}" style="--st:${esc(t.status_cor)}" data-menu onclick="menuStatusDoQuadrado(this,'${t.id}')" title="${esc(t.status_nome)} · trocar status" aria-label="Status: ${esc(t.status_nome)}. Trocar status">${ICONES.check}</button>
@@ -1413,6 +1435,7 @@ function renderGaveta() {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) el.querySelector("#form-comentario").requestSubmit();
   });
   renderComentarios();
+  if (rolagem) el.querySelector(".g-corpo").scrollTop = rolagem;
 }
 
 function calendarioDaTarefa(ancora, id, campo) {

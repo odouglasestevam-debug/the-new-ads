@@ -72,8 +72,7 @@ function renderPorLista(alvo, tarefas, escopo) {
   }).join("");
 
   alvo.innerHTML = blocos || `<p class="dica-vazia">${S.tarefas.some((t) => !escopo || escopo.has(t.lista_id)) ? "Nenhuma tarefa com esses filtros." : "Nenhuma tarefa ainda."}</p>`;
-  const campo = document.getElementById("add-titulo");
-  if (campo) { campo.focus(); campo.setSelectionRange(campo.value.length, campo.value.length); }
+  focarCampoAdd();
 }
 
 function linhaClickup(t) {
