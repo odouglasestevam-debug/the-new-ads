@@ -1,6 +1,6 @@
 {
   "_leia": "Clientes ativos. A coleta só chama a API destas contas. Meta: conferir no início de cada revisão contra clientes_meta_contas (projeto iklynyncffneuvutvgxa, ativo = true); se divergir, perguntar ao Douglas. Cliente que sai é removido daqui no mesmo dia.",
-  "atualizado_em": "2026-11-27",
+  "atualizado_em": "2026-12-01",
   "meta": [
     {
       "cliente": "Agari Drinks",
@@ -13,6 +13,10 @@
     {
       "cliente": "Arcan",
       "conta": "act_1713849396600716"
+    },
+    {
+      "cliente": "Chocolate da Zeza",
+      "conta": "act_455885363985138"
     },
     {
       "cliente": "Entretec",
