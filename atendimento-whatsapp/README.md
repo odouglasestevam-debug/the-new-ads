@@ -82,6 +82,14 @@ A saudação do anúncio da Meta ("Oi! Como podemos ajudar?") sai no mesmo minut
 - Não conta como resposta nem entra nas contas.
 - Sem isso, todo lead de anúncio aparecia respondido em 0 min.
 
+## Estado em 01/12/2026
+
+- **Primeira leitura da IA, fora do domingo:** a pedido do Douglas (quer a tela já com histórico e com a IA), lote manual com 331 atendimentos (Nações desde 21/10 e Anália de 16/11 a 26/11), `batch_6b0ed1affbf88190a8121907a263d1f1`, enviado às 10h54 de Brasília. A transcrição já tinha voltado (crédito na OpenAI): 115 mídias da Anália lidas.
+- **Rotina única `atendimento-refazer-historico`** (pg_cron, job 13, aos 15 e 45 de cada hora): quando não houver lote aberto, roda `fechar_semanas_desde('2026-10-19', true)` e se apaga. Assim as semanas já fechadas ganham a parte da IA e a Nações ganha as semanas de outubro.
+- **Disparar a IA na mão** (mesma chamada do cron, `{"acao":"previa"}` pra só conferir): `select net.http_post(url := 'https://xrvjlhseyqfgyvwwlwwb.supabase.co/functions/v1/atendimento-ia', headers := jsonb_build_object('Content-Type','application/json','x-cron-secret',(select decrypted_secret from vault.decrypted_secrets where name='atendimento_cron')), body := '{"acao":"enviar"}'::jsonb, timeout_milliseconds := 120000);` e ler a resposta em `net._http_response`.
+- **Histórico pela API da NeoGo** (doc em `https://api.neoai.systems/swagger/doc.json`, header `apikey` da instância): `GET /chat/list` e `GET /chat/messages/{chatJid}?limit=&offset=` devolvem o que a NeoGo guardou. Testado na instância do Douglas: da época antes da conexão ela guarda só a última mensagem de cada conversa, não a conversa inteira. Existe `POST /chat/history-sync-request` (`count` + `messageInfo` da mensagem mais antiga conhecida), que pede ao celular as mensagens anteriores daquela conversa; não testado. Os tokens das instâncias da Sapataria não estão no `.env`.
+- **Tela:** o texto "IA uma vez por semana" continua sem deploy (o deploy pelo Claude foi barrado pela permissão automática em 01/12).
+
 ## Estado em 30/11/2026
 
 - **Leitura da IA semanal** (0007): domingo 23:00 de Brasília, pedido do Douglas pra economizar tokens. Transcrição de áudio e foto segue a cada 5 min (custo por mídia, igual em qualquer frequência). Tela com o texto novo ainda precisa de deploy.
