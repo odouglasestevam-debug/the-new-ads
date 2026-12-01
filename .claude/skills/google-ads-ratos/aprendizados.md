@@ -55,3 +55,11 @@ O token atual da agência está com **explorer access**, que bloqueia `KeywordPl
 ## create.py rsa usa barra vertical como separador
 
 O subcomando `rsa` separa títulos e descrições por `|`. Um título com barra vertical ("Entretec | Site Oficial") vira dois títulos e empurra o último da lista pra fora do limite de 15, sem erro nenhum. Não usar `|` em texto de anúncio. Para anúncio com fixação de posição ou texto mais complexo, montar direto pelo SDK (`AdGroupAdService`, `AdTextAsset` com `pinned_field`) e validar tamanho, duplicidade e travessão antes de enviar.
+
+## Modelo de rastreamento na conta quebra sitelink com âncora (#)
+
+**Caso real na Agari (2026-12-01):** o padrão de UTM da agência é um modelo de rastreamento na conta (`{lpurl}?utm_source={_origem}&...`, igual ao da Entretec). Com sitelink de URL final `https://site.com.br#bar`, o `{lpurl}?utm...` gera `...#bar?utm_source=...`: a página não lê as UTMs (`location.search` vem vazio) e a rolagem até a âncora quebra. O Google orienta pôr os parâmetros na própria URL final, antes do `#` ([ajuda ValueTrack](https://support.google.com/google-ads/answer/6305348)).
+
+- Sitelink com `#`: URL final `https://site.com.br/?{ignore}utm_source=...&utm_term={keyword}&ad_id={creative}#ancora` e `tracking_url_template = "{lpurl}"` no próprio asset, pra o modelo da conta não colar as UTMs de novo.
+- Asset de sitelink aceita update de `final_urls` e `tracking_url_template` via `AssetService` (volta pra revisão).
+- Sitelink pra wa.me é reprovado (DESTINATION_MISMATCH), porque o domínio é diferente do anúncio.
