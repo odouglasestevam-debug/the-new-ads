@@ -17,10 +17,6 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 
 ## Sazonalidade
 
-- **SDF Anália:** a alta do custo por conversa na semana de 18/11 o Douglas atribui à Black
-  Friday (área de shopping concorrida). O custo por mil caiu nessa semana; o que piorou foi a
-  conversa por clique. Reavaliar depois de 01/12 antes de mexer.
-
 - **Nada de premissa genérica de sazonalidade aqui.** Em 27/11/2026 o Douglas mandou apagar a
   premissa da Black (escrita pelo Claude, não por ele). Só entra neste arquivo o que ele decidiu.
 
