@@ -12,6 +12,14 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   calculado para o saldo pré-pago durar até 12/12. Desde 30/11: SIMPLES R$ 32, VALIDADOS R$ 28,
   LONDRINA R$ 9 (R$ 69/dia; saldo R$ 870,87 em 30/11). Se houver recarga ou o saldo descolar do
   ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
+- **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
+  (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
+  WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
+  AD13/AD14 formatura (conjuntos prontos e pausados). Duas regras automáticas pausam o conjunto: sem cadastro depois de
+  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 16,30 sobre R$ 12,52 da
+  principal em 30 dias). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
+  × 1,3) e atualizar a regra 2179544266771516 se mudar mais de R$ 0,50. Quando a rodada fechar (os dois pausados ou com
+  R$ 40+ gastos cada), ligar a próxima dupla; vencedor (custo ≤ principal) vai para a campanha principal.
 - **Entretec (Meta), 30/11/2026:** a verba da Meta é R$ 250/dia (Douglas). Distribuição desde 30/11:
   TESTE_AD18_TUNEL_VD R$ 115, V2 R$ 100, TESTE_AD09_OSCAR_IMG R$ 35.
 
