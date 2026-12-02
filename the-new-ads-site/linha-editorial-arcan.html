@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arcan TCG · Linha editorial do Instagram</title>
+<meta name="description" content="Linha editorial dos posts estáticos da Arcan TCG no Instagram: pilares, ritmo, padrão visual e calendário de dezembro." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/logos/arcan-lobo.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --black:#141716;
+  --dark:#252d29;
+  --ink:#252621;
+  --muted:#66675f;
+  --line:#e6e6df;
+  --soft:#f5f5f0;
+  --paper:#ffffff;
+  --accent:#b64220;
+  --accent-d:#913217;
+  --accent-l:#e2774f;
+  --peach:#f5dbc7;
+  --lime:#e4edb9;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:min(1120px, 100% - 48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:#fff}
+.wrap{width:var(--wrap);margin:0 auto}
+h1,h2,h3,h4{font-family:var(--display);text-transform:uppercase;line-height:1;margin:0;letter-spacing:.01em}
+p{margin:0}
+strong{font-weight:700}
+
+/* Hero */
+.hero{background:var(--black);color:#fff;position:relative;overflow:hidden;padding:72px 0 64px}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(182,66,32,.32),transparent 68%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:56px}
+.hero-top img{width:104px;height:auto}
+.hero-tag{font-size:13px;color:rgba(255,255,255,.62);text-align:right;line-height:1.5}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-l)}
+.hero h1{font-size:clamp(46px,8.4vw,104px);font-weight:800;margin:14px 0 22px;max-width:12ch}
+.hero .lede{font-size:clamp(17px,2vw,20px);color:rgba(255,255,255,.78);max-width:58ch}
+.canais{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.canal{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;background:rgba(255,255,255,.03)}
+.canal .n{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--accent-l)}
+.canal h3{font-size:26px;margin:8px 0 10px}
+.canal p{font-size:14.5px;color:rgba(255,255,255,.72)}
+.canal .dest{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:rgba(255,255,255,.6)}
+.canal .dest b{color:#fff;font-weight:600}
+
+/* Índice */
+.indice{background:var(--dark);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.08)}
+.indice .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.indice .wrap::-webkit-scrollbar{display:none}
+.indice a{flex:none;color:rgba(255,255,255,.72);text-decoration:none;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:6px}
+.indice a:hover{background:rgba(255,255,255,.08);color:#fff}
+
+/* Seções */
+section{padding:88px 0;scroll-margin-top:52px}
+section.soft{background:var(--soft)}
+section.escuro{background:var(--dark);color:#fff}
+.sec-head{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:44px;align-items:start}
+.sec-num{font-family:var(--display);font-weight:800;font-size:72px;line-height:.85;color:var(--accent)}
+.escuro .sec-num{color:var(--accent-l)}
+.sec-head h2{font-size:clamp(36px,5vw,56px);font-weight:800}
+.sec-head p{margin-top:14px;font-size:17px;color:var(--muted);max-width:62ch}
+.escuro .sec-head p{color:rgba(255,255,255,.7)}
+
+.premissas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.premissa{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:24px}
+.premissa h3{font-size:24px;margin-bottom:10px}
+.premissa p{color:var(--muted)}
+
+/* Voz */
+.atributos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.atributo{border-top:3px solid var(--ink);padding-top:18px}
+.atributo .n{font-family:var(--display);font-weight:800;font-size:40px;color:var(--accent);line-height:1}
+.atributo h3{font-size:28px;margin:8px 0 10px}
+.atributo p{color:var(--muted);font-size:15.5px}
+.quem{font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:600;max-width:46ch;margin-bottom:40px}
+.quem em{font-style:normal;color:var(--accent)}
+.tom{background:var(--soft);border-radius:12px;padding:20px 24px;margin-bottom:28px;color:var(--muted)}
+.tom b{color:var(--ink)}
+.troca{display:grid;gap:10px}
+.troca-row{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;gap:12px}
+.troca-row div{border-radius:10px;padding:14px 18px;font-size:15.5px}
+.troca-row .nao{background:var(--soft);color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(182,66,32,.6)}
+.troca-row .sim{background:var(--paper);border:1px solid var(--line);font-weight:600}
+.troca-row .sim small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+.troca-row .seta{color:var(--accent);font-weight:800;text-align:center;font-size:20px}
+.troca-cab{display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;font-family:var(--display);font-weight:700;letter-spacing:.1em;font-size:14px;text-transform:uppercase;color:var(--muted)}
+
+/* Chips de pilar */
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:4px;white-space:nowrap;line-height:1.2}
+.c-leilao{background:var(--dark);color:#fff}
+.c-loja{background:var(--peach);color:var(--ink)}
+.c-live{background:var(--accent);color:#fff}
+.c-poke{background:var(--lime);color:var(--ink)}
+.c-tcg{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.c-inst{background:var(--soft);color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.c-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+
+/* Mix */
+.mix{margin-bottom:56px}
+.mix-grupos{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin-bottom:8px}
+.mix-grupos div{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding-bottom:6px;display:flex;justify-content:space-between}
+.mix-grupos div span{color:var(--accent)}
+.mix-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mix-bar div{border-radius:10px;padding:18px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.mix-bar .pct{font-family:var(--display);font-weight:800;font-size:40px;line-height:1}
+.mix-bar h4{font-size:21px;margin-bottom:6px}
+.mix-bar p{font-size:13.5px;opacity:.85;line-height:1.4}
+.mix-bar .b-leilao{background:var(--dark);color:#fff}
+.mix-bar .b-loja{background:var(--peach)}
+.mix-bar .b-live{background:var(--accent);color:#fff}
+.mix-bar .b-poke{background:var(--lime)}
+.mix-bar .b-tcg{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mix-nota{margin-top:18px;color:var(--muted);max-width:72ch}
+
+/* Pilares */
+.pilar{display:grid;grid-template-columns:330px 1fr;gap:40px;padding:44px 0;border-top:1px solid var(--line)}
+.pilar:first-of-type{border-top:0}
+.pilar-lado{align-self:start;position:sticky;top:76px}
+.pilar-lado h3{font-size:40px;font-weight:800;margin:14px 0 12px}
+.pilar-lado .obj{color:var(--muted);font-size:15.5px}
+.pilar-lado .cta{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px}
+.pilar-lado .cta b{display:block;font-family:var(--display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.pautas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pauta{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--paper)}
+.pauta h4{font-family:var(--body);text-transform:none;font-size:16px;font-weight:700;line-height:1.3;margin-bottom:6px;letter-spacing:0}
+.pauta p{font-size:14.5px;color:var(--muted);line-height:1.5}
+.pauta.fix{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pauta.fix h4::after{content:"fixado";margin-left:8px;font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;padding:2px 6px;border-radius:3px;vertical-align:2px}
+.nota{margin-top:14px;border-radius:12px;padding:16px 18px;font-size:14.5px;line-height:1.55}
+.nota b{font-family:var(--display);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.nota.insumo{background:var(--lime)}
+.nota.cuidado{background:#fbe9e2;color:#5b2413}
+.nota.cuidado b{color:var(--accent-d)}
+.fonte{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+/* Semana */
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:28px}
+.dia{border-radius:10px;padding:14px 12px;min-height:150px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.dia .d{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.dia p{font-size:13px;color:rgba(255,255,255,.65);line-height:1.4}
+.dia.on{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+.dia.vazio .d{color:rgba(255,255,255,.35)}
+.semana-info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.semana-info div{border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+.semana-info h4{font-size:22px;margin-bottom:8px;color:#fff}
+.semana-info p{color:rgba(255,255,255,.72);font-size:15px}
+
+/* Grade mock */
+.visual{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:56px;align-items:start}
+.perfil{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 24px 60px -30px rgba(37,38,33,.35)}
+.perfil-top{display:flex;align-items:center;gap:12px;padding:4px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.perfil-top .av{width:44px;height:44px;border-radius:50%;background:var(--black);display:grid;place-items:center}
+.perfil-top .av img{width:30px}
+.perfil-top b{font-size:15px;display:block}
+.perfil-top span{font-size:12.5px;color:var(--muted)}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;container-type:inline-size}
+.tile{aspect-ratio:4/5;min-width:0;position:relative;overflow:hidden;padding:2.3cqi;display:flex;flex-direction:column;justify-content:space-between}
+.tile .selo{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:2.5cqi;letter-spacing:.08em;text-transform:uppercase;padding:.6cqi 1.3cqi;border-radius:.7cqi;background:var(--accent);color:#fff;line-height:1.2;display:inline-flex;align-items:center;gap:1cqi}
+.tile .ph{flex:1;min-height:0;margin:2cqi 0;border:1.5px dashed currentColor;opacity:.32;border-radius:1.3cqi;display:grid;place-items:center;font-size:2.2cqi;font-weight:600;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.tile .ph.carta{flex:1;width:auto;aspect-ratio:63/88;align-self:center;margin:1.4cqi 0}
+.tile h4{font-size:3.8cqi;font-weight:800;line-height:.95}
+.tile .lobo{position:absolute;right:2cqi;bottom:2cqi;width:5cqi;opacity:.85}
+.t-leilao{background:var(--dark);color:#fff}
+.t-live{background:var(--black);color:#fff}
+.t-live .selo::before{content:"";width:1.3cqi;height:1.3cqi;border-radius:50%;background:#fff}
+.t-loja{background:var(--peach);color:var(--ink)}
+.t-poke{background:var(--soft);color:var(--ink)}
+.t-poke .selo{background:var(--lime);color:var(--ink)}
+.t-tcg{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.t-tcg .selo{background:var(--ink)}
+.t-loja .lobo,.t-poke .lobo,.t-tcg .lobo{filter:invert(1);opacity:.7}
+.tile h4{padding-right:5.5cqi}
+.legenda-grade{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+
+.fundos{display:grid;gap:10px;margin-bottom:28px}
+.fundo{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center}
+.fundo .sw{width:52px;height:52px;border-radius:10px}
+.fundo h4{font-family:var(--body);text-transform:none;font-size:15.5px;font-weight:700;letter-spacing:0;line-height:1.3}
+.fundo p{font-size:13.5px;color:var(--muted)}
+.fundo code{font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.specs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.specs li{padding-left:18px;position:relative;font-size:15px;color:var(--muted)}
+.specs li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--accent);border-radius:1px}
+.specs b{color:var(--ink)}
+
+/* Legenda */
+.legenda-wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-items:start}
+.passos{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:12px;font-size:15px;color:var(--muted)}
+.passos li::before{content:counter(p);font-family:var(--display);font-weight:800;font-size:26px;color:var(--accent);line-height:1}
+.passos b{color:var(--ink);display:block}
+.cap{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14.5px;line-height:1.55}
+.cap-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cap-head .av{width:32px;height:32px;border-radius:50%;background:var(--black);display:grid;place-items:center}
+.cap-head .av img{width:22px}
+.cap-head b{font-size:14px}
+.cap-head .chip{margin-left:auto}
+.cap p+p{margin-top:10px}
+.cap .gancho{font-weight:700}
+.cap .tags{color:#2f5e8e}
+.dica{margin-top:20px;font-size:14.5px;color:var(--muted)}
+
+/* Regras */
+.regras{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.regra{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15px;color:var(--muted)}
+.regra svg{width:22px;height:22px;color:var(--accent);margin-top:1px}
+.regra b{color:var(--ink)}
+.regra code{font-size:12.5px;background:var(--soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+
+/* Calendário */
+.cal{width:100%;border-collapse:collapse;font-size:14.5px}
+.cal th{text-align:left;font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--muted);padding:0 14px 10px;border-bottom:2px solid var(--ink)}
+.cal td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cal td.data{font-family:var(--display);font-weight:700;font-size:18px;white-space:nowrap;width:96px}
+.cal td.data small{display:block;font-size:13px;color:var(--muted);letter-spacing:.06em}
+.cal td.pil{width:130px}
+.cal td.ins{color:var(--muted);width:28%}
+.cal tr.semana-row td{background:var(--soft);font-family:var(--display);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;color:var(--ink);padding:10px 14px;border-bottom:0}
+.cal .fx{font-family:var(--display);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;padding:2px 6px;border-radius:3px;margin-right:6px;vertical-align:1px}
+.cal-nota{margin-top:18px;color:var(--muted);font-size:14.5px}
+
+/* Medir */
+.medir{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+.med{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.med h4{font-family:var(--body);text-transform:none;font-size:16px;font-weight:700;letter-spacing:0;line-height:1.3}
+.med p{font-size:14px;color:var(--muted)}
+.med .onde{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:10px}
+.revisao{background:var(--dark);color:#fff;border-radius:14px;padding:24px 28px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.revisao h4{font-size:26px;color:var(--accent-l)}
+.revisao p{color:rgba(255,255,255,.8)}
+
+/* Falta */
+.falta{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;counter-reset:f;list-style:none;margin:0 0 24px;padding:0}
+.falta li{counter-increment:f;display:grid;grid-template-columns:40px 1fr;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px 18px;font-size:15px;color:rgba(255,255,255,.82)}
+.falta li::before{content:counter(f, decimal-leading-zero);font-family:var(--display);font-weight:800;font-size:24px;color:var(--accent-l);line-height:1.05}
+.dep{border-left:4px solid var(--accent-l);background:rgba(226,119,79,.1);border-radius:0 12px 12px 0;padding:18px 22px;color:rgba(255,255,255,.85)}
+.dep b{color:#fff}
+
+footer{background:var(--black);color:rgba(255,255,255,.55);padding:40px 0;font-size:13px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer img{width:118px;opacity:.75}
+
+@media (max-width:1050px){
+  .pilar{grid-template-columns:1fr;gap:24px}
+  .pilar-lado{position:static}
+  .visual{grid-template-columns:1fr}
+  .perfil{max-width:520px}
+  .legenda-wrap{grid-template-columns:1fr 1fr}
+  .legenda-wrap .passos-box{grid-column:1/-1}
+  .medir{grid-template-columns:repeat(2,1fr)}
+  .mix-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .mix-bar p{display:none}
+  .semana{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:760px){
+  :root{--wrap:min(1120px, 100% - 32px)}
+  section{padding:64px 0}
+  .hero{padding:44px 0 48px}
+  .hero-top{margin-bottom:36px}
+  .hero-top img{width:80px}
+  .canais,.premissas,.atributos,.semana-info,.regras,.falta,.legenda-wrap,.pautas{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:8px;margin-bottom:32px}
+  .sec-num{font-size:48px}
+  .mix-grupos{grid-template-columns:1fr 1fr;gap:16px}
+  .mix-bar{grid-template-columns:1fr}
+  .mix-bar div{min-height:0;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 16px}
+  .mix-bar .pct{font-size:28px;order:2}
+  .mix-bar h4{font-size:19px;margin:0}
+  .mix-grupos.mobile{display:none}
+  .semana{grid-template-columns:1fr 1fr}
+  .dia{min-height:0}
+  .troca-row,.troca-cab{grid-template-columns:1fr}
+  .troca-cab{display:none}
+  .troca-row .seta{transform:rotate(90deg);line-height:1}
+  .medir{grid-template-columns:1fr}
+  .revisao{grid-template-columns:1fr;padding:22px}
+  .cal thead{display:none}
+  .cal,.cal tbody,.cal tr,.cal td{display:block;width:auto}
+  .cal tr{border-bottom:1px solid var(--line);padding:12px 0}
+  .cal tr.semana-row{padding:0;border:0;margin-top:10px}
+  .cal td{border:0;padding:3px 0}
+  .cal td.data,.cal td.pil{display:inline-block;width:auto;margin-right:10px;vertical-align:middle}
+  .cal td.ins{width:auto;font-size:13.5px}
+  .cal td.ins::before{content:"Insumo: ";font-weight:700;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <img src="/logos/arcan-marca.png" alt="Arcan TCG" width="223" height="189" />
+      <p class="hero-tag">Versão 1 · dezembro de 2026<br />Posts estáticos do Instagram</p>
+    </div>
+    <p class="eyebrow">Linha editorial · Instagram</p>
+    <h1>Como a Arcan aparece no feed</h1>
+    <p class="lede">A Arcan vende por três canais. O Instagram é a porta que leva para eles. Este documento define sobre o que a Arcan fala, com que voz, em que ritmo e com que cara.</p>
+
+    <div class="canais">
+      <div class="canal">
+        <span class="n">Canal 1</span>
+        <h3>Grupo de leilão</h3>
+        <p>O que já vende: leilão todo dia no WhatsApp, em 2 grupos e 3 turnos.</p>
+        <p class="dest">Post leva para: <b>página de entrada do grupo</b>, nunca o convite direto</p>
+      </div>
+      <div class="canal">
+        <span class="n">Canal 2</span>
+        <h3>Loja online</h3>
+        <p>Selados nacionais e importados com estoque real, Pix e 7 dias para devolver.</p>
+        <p class="dest">Post leva para: <b>arcantcg.com.br</b>, no produto ou na categoria</p>
+      </div>
+      <div class="canal">
+        <span class="n">Canal 3</span>
+        <h3>Lives na Jamble</h3>
+        <p>Venda ao vivo dentro do app, para quem já está lá comprando.</p>
+        <p class="dest">Post leva para: <b>perfil da Arcan na Jamble</b></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Seções">
+  <div class="wrap">
+    <a href="#premissas">Premissas</a>
+    <a href="#voz">Voz</a>
+    <a href="#pilares">Pilares</a>
+    <a href="#ritmo">Ritmo</a>
+    <a href="#visual">Visual</a>
+    <a href="#legenda">Legenda</a>
+    <a href="#regras">Regras</a>
+    <a href="#calendario">Dezembro</a>
+    <a href="#medir">Medir</a>
+    <a href="#comecar">Para começar</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="premissas" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <h2>Para que serve o feed</h2>
+        <p>Duas premissas guiam todas as escolhas deste documento.</p>
+      </div>
+    </div>
+    <div class="premissas">
+      <div class="premissa">
+        <h3>Post estático é vitrine e criativo</h3>
+        <p>Sozinho, o post estático tem alcance limitado, porque o Instagram distribui mais vídeo. Então o feed tem mais dois trabalhos: ser a vitrine que convence quem chega ao perfil vindo de anúncio, da Jamble ou do grupo, e ser banco de criativo. Post que vai bem no orgânico vira anúncio.</p>
+      </div>
+      <div class="premissa">
+        <h3>Um post, um destino</h3>
+        <p>Post que manda para o grupo, para a loja e para a live ao mesmo tempo não manda para lugar nenhum. Cada post tem uma chamada só.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voz">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <h2>Posicionamento e voz</h2>
+      </div>
+    </div>
+    <p class="quem">Colecionador que vende para colecionador. <em>Sabe o set, o número da carta, o idioma e a raridade</em>, mostra o produto real fotografado na própria mesa e explica sem pose de especialista.</p>
+
+    <div class="atributos">
+      <div class="atributo">
+        <span class="n">1</span>
+        <h3>Do meio</h3>
+        <p>Fala a língua da comunidade (pull, hit, full art, ETB, selado) e explica o termo quando o post é para quem está começando.</p>
+      </div>
+      <div class="atributo">
+        <span class="n">2</span>
+        <h3>Organizada</h3>
+        <p>Regra clara no leilão, prazo de pagamento, estoque real, devolução. Num nicho cheio de golpe e carta falsa, confiança é o que fecha a venda.</p>
+      </div>
+      <div class="atributo">
+        <span class="n">3</span>
+        <h3>Real</h3>
+        <p>Foto da carta e do produto que a Arcan tem na mão. Preço e estoque conferidos no dia do post.</p>
+      </div>
+    </div>
+
+    <p class="tom"><b>Tom:</b> direto, próximo, com o humor de quem coleciona. Sem caixa alta gritando, sem "imperdível", sem urgência inventada.</p>
+
+    <div class="troca">
+      <div class="troca-cab"><span>Em vez de</span><span></span><span>Escrever</span></div>
+      <div class="troca-row">
+        <div class="nao">"CORRE QUE TÁ ACABANDO!!!"</div>
+        <span class="seta" aria-hidden="true">→</span>
+        <div class="sim">"Restam 3 unidades do Mini BB Caos Ascendente."<small>com o estoque do dia</small></div>
+      </div>
+      <div class="troca-row">
+        <div class="nao">"Carta que vai valorizar muito"</div>
+        <span class="seta" aria-hidden="true">→</span>
+        <div class="sim">"Umbreon e Espeon da linha de 30 anos, em japonês."</div>
+      </div>
+      <div class="troca-row">
+        <div class="nao">"O melhor leilão do Brasil"</div>
+        <span class="seta" aria-hidden="true">→</span>
+        <div class="sim">"Leilão todo dia, em 2 grupos. Arrematou, tem 7 dias para pagar."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pilares" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <h2>Os 5 pilares</h2>
+        <p>Cada post pertence a um pilar. O pilar define o objetivo, a chamada e a cor do post.</p>
+      </div>
+    </div>
+
+    <div class="mix">
+      <div class="mix-grupos">
+        <div>Converter <span>60%</span></div>
+        <div>Atrair <span>40%</span></div>
+      </div>
+      <div class="mix-bar">
+        <div class="b-leilao"><span class="pct">20%</span><div><h4>Leilões</h4><p>converter e provar movimento</p></div></div>
+        <div class="b-loja"><span class="pct">20%</span><div><h4>Loja online</h4><p>converter</p></div></div>
+        <div class="b-live"><span class="pct">20%</span><div><h4>Lives Jamble</h4><p>1 post por live</p></div></div>
+        <div class="b-poke"><span class="pct">20%</span><div><h4>Pokémon</h4><p>alcance e comunidade</p></div></div>
+        <div class="b-tcg"><span class="pct">20%</span><div><h4>TCG</h4><p>autoridade e educação</p></div></div>
+      </div>
+      <p class="mix-nota">O peso alto de venda é de propósito: a base atual do perfil é de comprador (veio do grupo), e colecionador gosta de ver produto, então post de produto bem feito também é conteúdo. Revisar depois do primeiro mês, com dado.</p>
+    </div>
+
+    <div class="pilar">
+      <div class="pilar-lado">
+        <span class="chip c-leilao">Pilar 1</span>
+        <h3>Leilões</h3>
+        <p class="obj">Levar gente nova para o grupo e mostrar que o leilão é sério e movimentado.</p>
+        <p class="cta"><b>Chamada</b>"Entre no grupo pelo link da bio." O link vai sempre para a página de entrada do grupo, que tem pixel e mostra de onde veio cada pessoa. O convite direto do WhatsApp perde o rastreio e deixa o grupo aberto para qualquer um.</p>
+      </div>
+      <div>
+        <div class="pautas">
+          <div class="pauta fix"><h4>Como funciona o leilão da Arcan</h4><p>Carrossel: onde acontece, turnos e horários, como dar lance, quem ganha, 7 dias para pagar, envio.</p></div>
+          <div class="pauta"><h4>Arrematados da semana</h4><p>4 a 6 cartas com o valor final. Mostra movimento e a faixa de preço real.</p></div>
+          <div class="pauta"><h4>A carta fica guardada com a gente</h4><p>Quem arremata junta várias cartas e pede um envio só, pagando um frete. Benefício que já existe na operação.</p></div>
+          <div class="pauta"><h4>Prévia do leilão</h4><p>3 ou 4 cartas fortes que entram no próximo leilão.</p></div>
+          <div class="pauta"><h4>Quem está do outro lado</h4><p>Os vendedores dos turnos da manhã, da tarde e da noite, com autorização deles.</p></div>
+          <div class="pauta"><h4>Leilão com regra</h4><p>O que acontece com quem não paga (lista de bloqueio), contado como proteção para quem paga certo.</p></div>
+          <div class="pauta"><h4>Marco de número</h4><p>Leilão 200, 250 e assim por diante, com cartas especiais. A numeração passava de 180 em novembro.</p></div>
+          <div class="pauta"><h4>Depoimento de quem arrematou</h4><p>Print de conversa com autorização, sem nome completo e sem telefone.</p></div>
+          <div class="pauta"><h4>Retrospectiva</h4><p>Os números do ano: leilões feitos, cartas arrematadas, estados atendidos. Só com dado da planilha.</p></div>
+        </div>
+        <p class="nota insumo"><b>Insumo que já existe</b>Toda carta é fotografada para ir ao grupo. Reaproveitar essas fotos custa zero de produção. Basta os vendedores separarem as melhores da semana numa pasta.</p>
+      </div>
+    </div>
+
+    <div class="pilar">
+      <div class="pilar-lado">
+        <span class="chip c-loja">Pilar 2</span>
+        <h3>Loja online</h3>
+        <p class="obj">Venda no site e confiança para comprar de longe.</p>
+        <p class="cta"><b>Chamada</b>Um produto ou uma categoria por post, com o nome escrito por extenso para a pessoa achar no site.</p>
+      </div>
+      <div>
+        <div class="pautas">
+          <div class="pauta fix"><h4>Comprar na Arcan</h4><p>Pix, parcelamento, 7 dias para devolver com lacre intacto, envio para todo o Brasil, avaliações de quem comprou.</p></div>
+          <div class="pauta"><h4>Vitrine por faixa de preço</h4><p>Carrossel "até R$ 20", "até R$ 200", "para quem quer o topo". Em dezembro vira guia de presente.</p></div>
+          <div class="pauta"><h4>O que vem dentro</h4><p>Produto aberto, conteúdo à mostra: pacotes, cartas promocionais, pôster, acessórios. Só com o conteúdo confirmado pelo Lucas.</p></div>
+          <div class="pauta"><h4>Linha em destaque</h4><p>Celebração 30 anos: box com pôster, blister duplo e triplo, binder collection, booster box japonesa, Premium Deck Set Umbreon e Espeon.</p></div>
+          <div class="pauta"><h4>Últimas unidades</h4><p>Só com estoque real do dia. Hoje, por exemplo: Box Destinos Paradoxais Fogo Corrosão com 1 unidade, Mini BB Caos Ascendente com 3.</p></div>
+          <div class="pauta"><h4>Chegou</h4><p>Reposição ou lançamento, só depois de o produto estar no ar e alcançável pelo menu do site.</p></div>
+          <div class="pauta"><h4>Avaliação de cliente</h4><p>As avaliações reais da loja (8 no ar, todas nota 5), com a foto quando o cliente mandou.</p></div>
+          <div class="pauta"><h4>Nacional ou importado</h4><p>O mesmo tipo de produto em PT-BR, JP e US e o que muda para quem compra.</p></div>
+          <div class="pauta"><h4>Monte seu kit</h4><p>Produto principal mais acessório, por exemplo box com toploader magnético.</p></div>
+        </div>
+        <p class="nota insumo"><b>Oportunidade</b>Ligar a marcação de produto do Instagram (app Facebook e Instagram da Shopify, que depende do catálogo da Meta) para o post levar direto à página do produto.</p>
+      </div>
+    </div>
+
+    <div class="pilar">
+      <div class="pilar-lado">
+        <span class="chip c-live">Pilar 3</span>
+        <h3>Lives na Jamble</h3>
+        <p class="obj">Encher a live e trazer quem conhece a Arcan na Jamble para os canais próprios.</p>
+        <p class="cta"><b>Chamada</b>Ativar o lembrete da live e seguir a Arcan na Jamble.</p>
+        <p class="fonte">A Jamble é um app de venda ao vivo de colecionáveis e o Brasil é o principal mercado dela. Na live, quem assiste conversa no chat, faz oferta e compra na hora. Fontes: <a href="https://startupi.com.br/colecionadores-brasileiros-compraram-r-4-milhoes-em-abril-em-uma-plataforma-francesa-que-mistura-tv-das-vendas-com-pokemon/" target="_blank" rel="noopener">Startupi</a> e <a href="https://intercom.help/jamble-bb4bea116bbe/en/articles/10373431-how-to-join-a-live" target="_blank" rel="noopener">central de ajuda da Jamble</a>.</p>
+      </div>
+      <div>
+        <div class="pautas">
+          <div class="pauta fix"><h4>Lives da Arcan na Jamble</h4><p>Dias e horários fixos, como baixar o app, seguir a Arcan, ativar o lembrete e comprar na live, com prints reais do app.</p></div>
+          <div class="pauta"><h4>Live hoje</h4><p>Arte padrão com dia, hora e 3 destaques que vão aparecer. Publicar de manhã no dia da live.</p></div>
+          <div class="pauta"><h4>Melhor momento da última live</h4><p>A carta mais forte que saiu, o pull da noite.</p></div>
+          <div class="pauta"><h4>Agenda do mês</h4><p>Quando houver mais de uma live por semana.</p></div>
+          <div class="pauta"><h4>Live ou leilão do grupo?</h4><p>Post único que explica quando usar cada um, para o seguidor não confundir os dois.</p></div>
+        </div>
+        <p class="nota cuidado"><b>Cuidado</b>Conferir nas regras da Jamble se dá para citar o grupo ou o site durante a live. Marketplace costuma proibir desviar venda para fora. O caminho seguro é o Instagram levar gente para a live, e o perfil da Arcan na Jamble apontar para o Instagram, se a plataforma permitir.</p>
+      </div>
+    </div>
+
+    <div class="pilar">
+      <div class="pilar-lado">
+        <span class="chip c-poke">Pilar 4</span>
+        <h3>Universo Pokémon</h3>
+        <p class="obj">Alcance fora da base, comentário e compartilhamento. É o pilar que traz seguidor novo.</p>
+        <p class="cta"><b>Chamada</b>Comentar e compartilhar.</p>
+      </div>
+      <div class="pautas">
+        <div class="pauta"><h4>Qual você escolheria?</h4><p>Os iniciais de uma região lado a lado, voto nos comentários.</p></div>
+        <div class="pauta"><h4>Eeveelutions</h4><p>As 8 evoluções do Eevee em cartas da Arcan, com gancho no Premium Deck Set Umbreon e Espeon.</p></div>
+        <div class="pauta"><h4>30 anos de Pokémon</h4><p>Cartas e produtos que marcaram cada geração, com foto do que a Arcan tem.</p></div>
+        <div class="pauta"><h4>Arte da carta</h4><p>As ilustrações mais bonitas de uma coleção, com o nome do ilustrador.</p></div>
+        <div class="pauta"><h4>Pokémon da data</h4><p>Delibird no Natal, tipo fantasma no Halloween, Dia do Pokémon em 27/02.</p></div>
+        <div class="pauta"><h4>Sua primeira carta</h4><p>Memória afetiva, pergunta nos comentários.</p></div>
+        <div class="pauta"><h4>Lançamento do mês</h4><p>Coleção nova que chega ao Brasil, as cartas mais procuradas e o que a Arcan vai ter. Data e lista só de fonte oficial.</p></div>
+        <div class="pauta"><h4>Ranking da comunidade</h4><p>As cartas mais arrematadas do mês no leilão, cruzando com o pilar de leilões.</p></div>
+      </div>
+    </div>
+
+    <div class="pilar">
+      <div class="pilar-lado">
+        <span class="chip c-tcg">Pilar 5</span>
+        <h3>Universo TCG</h3>
+        <p class="obj">Autoridade. Post que a pessoa salva e manda para o amigo que está começando.</p>
+        <p class="cta"><b>Chamada</b>Salvar e mandar para um amigo.</p>
+      </div>
+      <div class="pautas">
+        <div class="pauta"><h4>Glossário do colecionador</h4><p>Booster, blister, mini box, ETB, booster box, selado. Bate com as categorias da loja.</p></div>
+        <div class="pauta"><h4>Raridades</h4><p>Comum, incomum, rara, holo, reverse, full art, ilustração especial, com foto real de cada uma.</p></div>
+        <div class="pauta"><h4>Como guardar cartas</h4><p>Sleeve, toploader, binder, caixa, umidade, com gancho nos acessórios da loja.</p></div>
+        <div class="pauta"><h4>Como identificar carta falsa</h4><p>Checklist com foto real comparando.</p></div>
+        <div class="pauta"><h4>Graduação de cartas</h4><p>O que é, o que as notas querem dizer, quando vale a pena.</p></div>
+        <div class="pauta"><h4>Como uma carta ganha preço</h4><p>Raridade, estado, idioma, demanda. Explica o mecanismo e nunca promete valorização.</p></div>
+        <div class="pauta"><h4>Jogar ou colecionar</h4><p>O que muda na hora de comprar.</p></div>
+        <div class="pauta"><h4>Cultura TCG geral</h4><p>Magic, One Piece, Lorcana e outros entram como contexto para o colecionador, no máximo 1 por mês, porque a Arcan vende Pokémon. Se a loja passar a vender outros jogos, esse peso sobe.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ritmo" class="escuro">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <h2>Ritmo da semana</h2>
+        <p>4 posts fixos por semana, mais 1 em cada dia de live.</p>
+      </div>
+    </div>
+    <div class="semana">
+      <div class="dia on"><span class="d">Seg</span><span class="chip c-poke">Pokémon</span><p>carrossel ou post único</p></div>
+      <div class="dia on"><span class="d">Ter</span><span class="chip c-leilao" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)">Leilão</span><p>carrossel</p></div>
+      <div class="dia on"><span class="d">Qua</span><span class="chip c-tcg">Guia TCG</span><p>carrossel educativo</p></div>
+      <div class="dia vazio"><span class="d">Qui</span></div>
+      <div class="dia on"><span class="d">Sex</span><span class="chip c-loja">Loja</span><p>carrossel de vitrine ou post único</p></div>
+      <div class="dia vazio"><span class="d">Sáb</span></div>
+      <div class="dia vazio"><span class="d">Dom</span></div>
+    </div>
+    <div class="semana-info">
+      <div>
+        <h4><span class="chip c-live">Ao vivo</span> Dia da live</h4>
+        <p>Post único com a arte padrão, em qualquer dia da semana em que houver live.</p>
+      </div>
+      <div>
+        <h4>Horário</h4>
+        <p>Testar 12h e 19h nas 4 primeiras semanas e fixar o que trouxer mais alcance. O Insights do perfil mostra quando os seguidores estão online.</p>
+      </div>
+      <div>
+        <h4>Fixados no topo</h4>
+        <p>Como funciona o leilão · Comprar na Arcan · Lives na Jamble. Quem chega ao perfil entende os três canais em três posts.</p>
+      </div>
+    </div>
+    <p style="margin-top:28px;color:rgba(255,255,255,.55);font-size:14.5px">Os stories ficam fora deste documento, mas sustentam o feed: leilão do dia, contagem para a live, enquete.</p>
+  </div>
+</section>
+
+<section id="visual">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <div>
+        <h2>Padrão visual</h2>
+        <p>Parte da identidade que já está no site da loja, mais a logo do lobo. Cada pilar tem um fundo, para a grade do perfil ficar legível de longe.</p>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div>
+        <div class="perfil" role="img" aria-label="Simulação da grade do perfil da Arcan com os posts de dezembro, cada pilar com seu fundo">
+          <div class="perfil-top">
+            <span class="av"><img src="/logos/arcan-lobo.png" alt="" /></span>
+            <div><b>Arcan TCG</b><span>simulação da grade, fim de dezembro</span></div>
+          </div>
+          <div class="grade">
+            <div class="tile t-tcg"><span class="selo">Guia TCG</span><div class="ph carta">foto real</div><h4>Como identificar carta falsa</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+            <div class="tile t-leilao"><span class="selo">Leilão</span><div class="ph">fotos reais</div><h4>2026 em números</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+            <div class="tile t-poke"><span class="selo">Pokémon</span><div class="ph carta">foto real</div><h4>Sua melhor carta de 2026?</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+            <div class="tile t-live"><span class="selo">Ao vivo</span><div class="ph">destaques</div><h4>Live hoje na Jamble</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+            <div class="tile t-tcg"><span class="selo">Guia TCG</span><div class="ph">foto real</div><h4>Nacional, JP ou US?</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+            <div class="tile t-leilao"><span class="selo">Leilão</span><div class="ph">fotos reais</div><h4>Prévia do leilão</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+            <div class="tile t-poke"><span class="selo">Pokémon</span><div class="ph carta">foto real</div><h4>Delibird, o Pokémon do Natal</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+            <div class="tile t-loja"><span class="selo">Loja</span><div class="ph">foto do produto</div><h4>Última chamada pro Natal</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+            <div class="tile t-tcg"><span class="selo">Guia TCG</span><div class="ph">foto real</div><h4>Como guardar suas cartas</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
+          </div>
+        </div>
+        <p class="legenda-grade">Simulação. Nos posts de verdade, o espaço tracejado é a foto real da carta ou do produto.</p>
+      </div>
+
+      <div>
+        <div class="fundos">
+          <div class="fundo"><span class="sw" style="background:var(--dark)"></span><div><h4>Leilões e lives: escuro, lobo em branco</h4><p><code>#252d29</code> ou o preto da logo, acento ferrugem <code>#b64220</code></p></div></div>
+          <div class="fundo"><span class="sw" style="background:var(--peach)"></span><div><h4>Loja: produto em fundo pêssego</h4><p><code>#f5dbc7</code>, o mesmo da página de produto do site, acento ferrugem</p></div></div>
+          <div class="fundo"><span class="sw" style="background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)"></span><div><h4>Universo Pokémon: claro, carta em destaque</h4><p><code>#f5f5f0</code>, acento lima <code>#e4edb9</code></p></div></div>
+          <div class="fundo"><span class="sw" style="background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)"></span><div><h4>Universo TCG: branco, cara de guia</h4><p><code>#ffffff</code>, texto grafite <code>#252621</code>, acento ferrugem</p></div></div>
+        </div>
+        <ul class="specs">
+          <li><b>Selo do pilar</b> no canto superior de todo post: LEILÃO, LOJA, AO VIVO, POKÉMON, GUIA TCG</li>
+          <li><b>Tipografia:</b> Barlow Condensed nos títulos, em caixa alta. Manrope no texto. São as do site</li>
+          <li><b>Tamanho:</b> 1080 x 1350 (4:5). Título e informação principal longe das bordas, porque a grade do perfil corta as laterais</li>
+          <li><b>Logo:</b> lobo pequeno no rodapé de todo post. Grande só em post institucional</li>
+          <li><b>Foto:</b> sempre a carta ou o produto real da Arcan, com luz boa e fundo neutro. Nunca arte oficial baixada da internet e nunca carta ou produto gerado por IA: o cliente compra o que vê</li>
+          <li><b>Texto na capa:</b> no máximo 12 palavras</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="legenda" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <div>
+        <h2>Legenda</h2>
+        <p>Nome da carta e da coleção sempre escritos por extenso: a busca do Instagram lê a legenda.</p>
+      </div>
+    </div>
+    <div class="legenda-wrap">
+      <div class="passos-box">
+        <ol class="passos">
+          <li><span><b>Primeira linha é o gancho</b>É o que aparece antes do "mais".</span></li>
+          <li><span><b>2 a 5 linhas de informação</b>Set, número da carta, idioma e preço, quando for loja.</span></li>
+          <li><span><b>Uma chamada só</b>Um destino por post.</span></li>
+          <li><span><b>Até 5 hashtags específicas</b>Por exemplo #pokemontcg #pokemontcgbrasil #colecionadorpokemon, mais a coleção do post.</span></li>
+        </ol>
+      </div>
+      <div class="cap">
+        <div class="cap-head"><span class="av"><img src="/logos/arcan-lobo.png" alt="" /></span><b>Arcan TCG</b><span class="chip c-leilao">Leilão</span></div>
+        <p class="gancho">Esse Charizard saiu por R$ ___ no leilão de terça.</p>
+        <p>Foram as 5 cartas mais disputadas da semana nos grupos da Arcan. Leilão todo dia, em 3 turnos. Arrematou, tem 7 dias para pagar, e a carta fica guardada até você pedir o envio.</p>
+        <p>Quer entrar no próximo? O link do grupo está na bio.</p>
+        <p class="tags">#pokemontcg #pokemontcgbrasil #leilaopokemon</p>
+      </div>
+      <div class="cap">
+        <div class="cap-head"><span class="av"><img src="/logos/arcan-lobo.png" alt="" /></span><b>Arcan TCG</b><span class="chip c-loja">Loja</span></div>
+        <p class="gancho">3 unidades do Mini BB Caos Ascendente no site.</p>
+        <p>Mini booster box em português, lacrada, R$ 249. Pix na hora, envio para todo o Brasil e 7 dias para devolver com o lacre intacto.</p>
+        <p>Procure "Mini BB Caos Ascendente" em arcantcg.com.br, link na bio.</p>
+        <p class="tags">#pokemontcg #pokemontcgbrasil #caosascendente</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="regras">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <div>
+        <h2>Regras</h2>
+        <p>Valem para todo post, de qualquer pilar.</p>
+      </div>
+    </div>
+    <div class="regras">
+      <div class="regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Preço, estoque e "últimas unidades"</b> só com o dado conferido na loja no dia do post.</span></div>
+      <div class="regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Nunca prometer valorização</b> nem tratar carta como investimento garantido.</span></div>
+      <div class="regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Produto só entra em post</b> se estiver no ar e alcançável pelo menu do site.</span></div>
+      <div class="regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cliente e arrematante:</b> sem nome completo, sem telefone, sem print sem autorização.</span></div>
+      <div class="regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Marca Pokémon:</b> o produto oficial fotografado aparece à vontade. A Arcan não usa o logo nem a arte oficial como peça própria e não sugere parceria oficial.</span></div>
+      <div class="regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Grupo de leilão:</b> sempre pela página de entrada, nunca pelo convite direto.</span></div>
+      <div class="regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Links da bio com UTM de orgânico</b>, separados do pago: <code>utm_source=instagram&amp;utm_medium=organico&amp;utm_campaign=bio&amp;utm_content=leilao</code> (ou loja, jamble).</span></div>
+      <div class="regra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Texto:</b> sem travessão, sem caixa alta no texto corrido, sem "imperdível".</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="calendario" class="soft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <div>
+        <h2>Calendário de dezembro</h2>
+        <p>Começa pelos três fixados e usa o Natal para puxar a loja. Além da tabela, um post "Live hoje" em cada dia de live.</p>
+      </div>
+    </div>
+    <table class="cal">
+      <thead><tr><th>Data</th><th>Pilar</th><th>Pauta</th><th>Insumo</th></tr></thead>
+      <tbody>
+        <tr class="semana-row"><td colspan="4">Abertura do perfil</td></tr>
+        <tr><td class="data">03/12<small>quinta</small></td><td class="pil"><span class="chip c-leilao">Leilão</span></td><td><span class="fx">Fixado</span>Como funciona o leilão da Arcan</td><td class="ins">regras atuais confirmadas pelo Lucas</td></tr>
+        <tr><td class="data">04/12<small>sexta</small></td><td class="pil"><span class="chip c-loja">Loja</span></td><td><span class="fx">Fixado</span>Comprar na Arcan: Pix, 7 dias, envio, avaliações</td><td class="ins">prazos de envio</td></tr>
+        <tr><td class="data">05/12<small>sábado</small></td><td class="pil"><span class="chip c-live">Jamble</span></td><td><span class="fx">Fixado</span>Lives da Arcan na Jamble</td><td class="ins">dias, horários e prints do app</td></tr>
+
+        <tr class="semana-row"><td colspan="4">Semana de 07/12</td></tr>
+        <tr><td class="data">07/12<small>segunda</small></td><td class="pil"><span class="chip c-poke">Pokémon</span></td><td>Iniciais: qual você escolheria?</td><td class="ins">fotos das cartas</td></tr>
+        <tr><td class="data">08/12<small>terça</small></td><td class="pil"><span class="chip c-leilao">Leilão</span></td><td>Arrematados da semana</td><td class="ins">planilha e fotos dos vendedores</td></tr>
+        <tr><td class="data">09/12<small>quarta</small></td><td class="pil"><span class="chip c-tcg">TCG</span></td><td>Glossário: booster, blister, mini box, ETB, booster box</td><td class="ins">fotos dos produtos da loja</td></tr>
+        <tr><td class="data">11/12<small>sexta</small></td><td class="pil"><span class="chip c-loja">Loja</span></td><td>Presentes de Natal por faixa de preço: Blister Caos Ascendente R$ 12,99 · Blister duplo 30 anos R$ 109 · Box 30 anos com pôster R$ 189 · Binder Collection 30 anos US R$ 500 · Booster box 30 anos JP R$ 1.799. Com a data limite para chegar no Natal</td><td class="ins">preço e estoque conferidos no dia, prazo de entrega</td></tr>
+
+        <tr class="semana-row"><td colspan="4">Semana de 14/12</td></tr>
+        <tr><td class="data">14/12<small>segunda</small></td><td class="pil"><span class="chip c-poke">Pokémon</span></td><td>Eeveelutions: as 8 evoluções do Eevee</td><td class="ins">fotos das cartas</td></tr>
+        <tr><td class="data">15/12<small>terça</small></td><td class="pil"><span class="chip c-leilao">Leilão</span></td><td>A carta fica guardada: junte e pague um frete só</td><td class="ins">regra confirmada pelo Lucas</td></tr>
+        <tr><td class="data">16/12<small>quarta</small></td><td class="pil"><span class="chip c-tcg">TCG</span></td><td>Como guardar suas cartas, com o toploader magnético (R$ 19) de gancho</td><td class="ins">fotos dos acessórios</td></tr>
+        <tr><td class="data">18/12<small>sexta</small></td><td class="pil"><span class="chip c-loja">Loja</span></td><td>Última chamada para chegar no Natal, Pix em destaque</td><td class="ins">data limite definida com o Lucas</td></tr>
+
+        <tr class="semana-row"><td colspan="4">Semana de 21/12</td></tr>
+        <tr><td class="data">21/12<small>segunda</small></td><td class="pil"><span class="chip c-poke">Pokémon</span></td><td>Delibird, o Pokémon do Natal</td><td class="ins">foto da carta</td></tr>
+        <tr><td class="data">22/12<small>terça</small></td><td class="pil"><span class="chip c-leilao">Leilão</span></td><td>Prévia: as cartas mais fortes do leilão da semana</td><td class="ins">fotos dos vendedores</td></tr>
+        <tr><td class="data">23/12<small>quarta</small></td><td class="pil"><span class="chip c-tcg">TCG</span></td><td>Nacional, japonês ou americano: o que muda</td><td class="ins">fotos de produtos nas três versões</td></tr>
+        <tr><td class="data">24/12<small>quinta</small></td><td class="pil"><span class="chip c-inst">Institucional</span></td><td>Feliz Natal, lobo e fotos do ano (opcional)</td><td class="ins">fotos do ano</td></tr>
+
+        <tr class="semana-row"><td colspan="4">Semana de 28/12</td></tr>
+        <tr><td class="data">28/12<small>segunda</small></td><td class="pil"><span class="chip c-poke">Pokémon</span></td><td>Qual foi a sua melhor carta de 2026?</td><td class="ins">nenhum</td></tr>
+        <tr><td class="data">29/12<small>terça</small></td><td class="pil"><span class="chip c-leilao">Leilão</span></td><td>2026 em números e as 5 cartas mais arrematadas do ano</td><td class="ins">planilha</td></tr>
+        <tr><td class="data">30/12<small>quarta</small></td><td class="pil"><span class="chip c-tcg">TCG</span></td><td>Como identificar carta falsa</td><td class="ins">foto de carta original e falsa</td></tr>
+      </tbody>
+    </table>
+    <p class="cal-nota">Sem post de loja em 25/12 e 01/01.</p>
+  </div>
+</section>
+
+<section id="medir">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">09</span>
+      <div>
+        <h2>Como medir</h2>
+        <p>Cada pilar tem uma métrica principal, que conversa com o objetivo dele.</p>
+      </div>
+    </div>
+    <div class="medir">
+      <div class="med"><span class="chip c-leilao">Leilões</span><h4>Cliques no link da bio e cadastros na página do grupo vindos do Instagram</h4><p class="onde">Insights do perfil e UTM da página</p></div>
+      <div class="med"><span class="chip c-loja">Loja</span><h4>Sessões vindas do Instagram e vendas</h4><p class="onde">Shopify Analytics</p></div>
+      <div class="med"><span class="chip c-live">Jamble</span><h4>Espectadores e vendas da live</h4><p class="onde">Painel da Jamble</p></div>
+      <div class="med"><span class="chip c-poke">Pokémon</span><h4>Alcance de não seguidores, compartilhamentos, seguidores ganhos</h4><p class="onde">Insights do perfil</p></div>
+      <div class="med"><span class="chip c-tcg">TCG</span><h4>Salvamentos e compartilhamentos</h4><p class="onde">Insights do perfil</p></div>
+    </div>
+    <div class="revisao">
+      <h4>Revisão mensal</h4>
+      <p>A pauta que menos rendeu em cada pilar sai, a que mais rendeu volta mais uma vez no mês. Post de conversão que for bem no orgânico entra em teste como anúncio. O primeiro candidato é o "Como funciona o leilão", quando a campanha do grupo voltar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="comecar" class="escuro">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">10</span>
+      <div>
+        <h2>O que falta para começar</h2>
+        <p>Com estes itens, os três fixados entram no ar na primeira semana.</p>
+      </div>
+    </div>
+    <ol class="falta">
+      <li>Dias e horários das lives na Jamble, e o perfil da Arcan lá</li>
+      <li>Regras atuais do leilão para o post fixado: turnos e horários, como dar lance, prazo, guarda da carta, envio e frete</li>
+      <li>Rotina de fotos: as melhores cartas da semana, já fotografadas para o grupo, numa pasta</li>
+      <li>Valor final das cartas de destaque toda segunda, tirado da planilha</li>
+      <li>Prazo real de entrega para definir a data limite do Natal</li>
+      <li>Quem aprova os posts antes de publicar</li>
+      <li>Regras da Jamble sobre citar canal externo</li>
+      <li>Capacidade de produção: se 4 posts por semana mais as lives não couberem, cair para 3, alternando Pokémon e TCG na segunda</li>
+    </ol>
+    <p class="dep"><b>Dependência da loja:</b> enquanto a recusa de cartão no checkout não estiver resolvida, post de loja põe o Pix na frente e não usa "6x sem juros" como chamada principal.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Linha editorial preparada para a Arcan TCG · dezembro de 2026</span>
+    <img src="/logos/tna-horizontal.png" alt="The New Ads" />
+  </div>
+</footer>
+
+</body>
+</html>
