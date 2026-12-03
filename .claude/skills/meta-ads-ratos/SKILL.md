@@ -252,6 +252,7 @@ O Claude DEVE seguir estas regras ao executar operacoes:
 6. **Orcamento com cuidado** -- ao alterar daily_budget ou lifetime_budget, confirmar o valor com o usuario. Valores sao em centavos (5000 = R$50,00)
 7. **Nunca hardcodar tokens** -- sempre usar a env var META_ADS_TOKEN
 8. **Nunca assumir origem de dados** -- ao mostrar insights no nivel da conta, SEMPRE quebrar por campanha antes de atribuir resultados a uma campanha especifica. Nunca dizer "esse gasto e da campanha X" sem ter confirmado com insights por campanha
+9. **WhatsApp: numero antes de tudo** -- antes de criar ou trocar QUALQUER anuncio de WhatsApp, inclusive num conjunto que ja esta rodando, saber o numero que os anuncios antigos daquela conta abrem. Fonte: campo `whatsapp_anuncios` do cliente no `contas.yaml`. Se o campo nao existir ou houver qualquer duvida, PERGUNTAR ao Douglas antes de criar. A API nao le o numero de anuncio feito no Gerenciador e a previa mostra o WhatsApp padrao da pagina, que pode ser outro (SDF Tiete: previa 98870-8859, real 94708-3030), entao previa nunca e prova. Gravar o numero no criativo (e no conjunto, se for conjunto novo), subir PAUSED e so ativar depois que o Douglas abrir o anuncio e confirmar o numero. Incidentes: Fatima Crianca (02/10/2026) e SDF Tiete (30/11/2026)
 
 ## Padroes de campanha (CRITICO)
 
