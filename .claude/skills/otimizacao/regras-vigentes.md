@@ -12,9 +12,10 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   calculado para o saldo pré-pago durar até 12/12. Desde 04/12: SIMPLES R$ 8, VALIDADOS R$ 22,
   LONDRINA R$ 6, VAGA 2 x R$ 5,21 (R$ 46,42/dia; restavam R$ 460,54 até o limite em 04/12). Se houver
   recarga ou o saldo descolar do ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
-- **Fabioli (Meta), 04/12/2026 (Douglas):** dezembro é data importante; ele pediu para estudar escala
-  (conjunto de público quente + mais verba no conjunto que funciona). Exceção à regra de sem aumento
-  só para a Fabioli, e só com a proposta aprovada por ele.
+- **Fabioli (Meta), 04/12/2026 (Douglas):** dezembro é data importante; escala aprovada em 04/12:
+  aberto R$ 26 (era R$ 20) e conjunto quente 00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO a R$ 10, pausado
+  até o Douglas conferir o número dos anúncios novos (R$ 36/dia com os dois). Mais aumento só com nova
+  aprovação dele.
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
@@ -56,8 +57,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   reativam na quinta 00h, e alternam o orçamento do QUARTA_DA_BARRA entre R$ 6 e R$ 16. Queda
   de gasto nesses dias é programada. O QUARTA_DA_BARRA é campanha de **barra de calça**: criativo
   dele tem que comunicar essa oferta (25/11). Em 03/12 o Douglas refez a campanha no Gerenciador
-  (conjuntos novos 52613763027205 SHOPPING_8KM e 52613763028405 QUARTA_DA_BARRA); as regras ainda
-  apontam para os antigos até ele decidir. A campanha antiga ficou para trás (04/12: "leads
+  (conjuntos novos 52613763027205 SHOPPING_8KM e 52613763028405 QUARTA_DA_BARRA); as 4 regras apontam
+  para os novos desde 04/12 (ordem do Douglas). A campanha antiga ficou para trás (04/12: "leads
   praticamente perdidos, olhar para frente"), não analisar mais.
 - **Agari (Meta):** o formulário do site dispara Lead e Purchase juntos (contagens iguais todo
   dia no pixel 1799355418166730). O teste de objetivo acabou em 25/11: a SITE_..._LEAD foi
