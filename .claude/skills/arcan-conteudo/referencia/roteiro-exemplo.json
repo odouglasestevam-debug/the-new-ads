@@ -1,0 +1,78 @@
+{
+  "titulo": "Blister, box ou ETB: o que vem em cada embalagem",
+  "pilar": "guia-tcg",
+  "data": "2026-12-09",
+  "fundo": "branco",
+  "slides": [
+    {
+      "tipo": "capa",
+      "titulo": "Blister, box\n[[ou ETB?]]",
+      "texto": "O que vem em cada embalagem de Pokémon TCG.",
+      "produtos": ["blister-triplo-caos-ascendente-pt-br", "etb-escuridao-absoluta-pt-br", "box-mega-lucario-ex-pt-br"]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O nome não diz\n[[o que tem dentro]]",
+      "tamanho": 74,
+      "paragrafos": [
+        "Um blister custa R$ 12,99 e uma booster box passa de R$ 1.000. A diferença está em três coisas: **quantos pacotes** vêm, se tem **carta promocional** e se vêm **acessórios**.",
+        "Cada slide a seguir mostra um formato, com um exemplo que está na loja hoje."
+      ],
+      "marcos": ["Blister", "Box", "ETB", "Mini box", "Booster box"]
+    },
+    {
+      "tipo": "destaque",
+      "titulo": "[[Blister]]",
+      "texto": "Pacotes lacrados numa cartela de plástico. O jeito mais barato de começar.",
+      "fatos": ["De 1 a 4 pacotes, conforme o modelo", "Alguns trazem carta promocional e moeda", "Bom para presente pequeno"],
+      "preco_texto": "R$ 12,99 a R$ 299",
+      "produto": "blister-duplo-celebracao-de-30-anos-pt-br"
+    },
+    {
+      "tipo": "destaque",
+      "titulo": "[[Box]]",
+      "texto": "Caixa de coleção montada em volta de um Pokémon.",
+      "fatos": ["Vários pacotes de booster", "Cartas promocionais à mostra na caixa", "Alguns trazem pôster"],
+      "preco_texto": "R$ 139 a R$ 499",
+      "produto": "box-mega-lucario-ex-pt-br"
+    },
+    {
+      "tipo": "destaque",
+      "titulo": "[[ETB]]",
+      "texto": "Elite Trainer Box, o Treinador Avançado. O kit de quem joga.",
+      "fatos": ["9 pacotes de booster", "Protetores, energias e dados", "Caixa para guardar o deck"],
+      "preco_texto": "R$ 349 a R$ 449",
+      "produto": "etb-escuridao-absoluta-pt-br"
+    },
+    {
+      "tipo": "destaque",
+      "titulo": "[[Mini box]]",
+      "texto": "Um combo de pacotes da mesma coleção, sem acessório. É para abrir.",
+      "fatos": ["Vários pacotes de uma coleção só", "Versão nacional e americana na loja", "Meio caminho até a booster box"],
+      "preco_texto": "R$ 199 a R$ 359",
+      "produto": "mini-bb-pitch-black-us"
+    },
+    {
+      "tipo": "destaque",
+      "titulo": "[[Booster box]]",
+      "tamanho": 88,
+      "texto": "A caixa fechada de fábrica, do jeito que chega na loja.",
+      "fatos": ["36 pacotes nas versões nacional e americana", "A japonesa vem em outro formato", "Para abrir em volume ou guardar lacrada"],
+      "preco_texto": "R$ 1.199 a R$ 1.799",
+      "produto": "bb-celebracao-de-30-anos-jp"
+    },
+    {
+      "tipo": "fechamento",
+      "titulo": "Achou o seu\n[[formato?]]",
+      "texto": "Salva este guia e confere o que tem em estoque no site.",
+      "cta": "Link na bio"
+    }
+  ],
+  "legenda": [
+    "Blister, box, ETB, mini box ou booster box? O nome da caixa não diz o que tem dentro.",
+    "Neste guia, cada formato com o que vem nele e quanto custa na Arcan hoje: do blister de R$ 12,99 à booster box japonesa da coleção de 30 anos.",
+    "Salva para consultar antes da próxima compra e manda para quem está começando a colecionar.",
+    "Todos os formatos em arcantcg.com.br, link na bio."
+  ],
+  "hashtags": ["#pokemontcg", "#pokemontcgbrasil", "#colecionadorpokemon", "#cartaspokemon", "#tcgbrasil"]
+}

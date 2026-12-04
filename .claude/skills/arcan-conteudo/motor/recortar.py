@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops
 SENT = (255, 0, 255)
 
 
-def recortar(src, dst, thresh=28):
+def recortar(src, dst, thresh=8):
     im = Image.open(src).convert("RGB")
     w, h = im.size
     work = im.copy()
