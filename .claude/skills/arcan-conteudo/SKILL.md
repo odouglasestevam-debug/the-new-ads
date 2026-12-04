@@ -94,6 +94,7 @@ Conferir o visual pela `_fonte/folha.png` de cada post (uma imagem por post, eco
 
 - `clientes/arcan/conteudo/<AAAA-MM>/LEIA-ME.md`: calendário do mês (data, post, fundo, slides), o que conferir no dia de postar e as pendências com o Lucas
 - Responder com o caminho completo da pasta do mês
+- **Drive do cliente** (quando o Douglas pedir): no conector do Google Drive, criar `Instagram - <Mês> <AAAA>` dentro da pasta `CLIENTES > Arcan TCG` (id `14NxHHDXEj9leY0fZrMPJKuoZd7cBrsOw`) e uma subpasta por carrossel (`1 - 04.12 - Tema`). Sobem só os slides, com nome por tema (`natal-01.png`), e a `legenda.txt`. `LEIA-ME`, `roteiro.json` e `_fonte/` não sobem. Upload com `base64Content` = `sha256:<hash>:<caminho absoluto>` e `disableConversionToGoogleType: true`. Conferir o tamanho de cada arquivo contra o local e anotar o link no LEIA-ME
 - Versão substituída vai para `clientes/arcan/conteudo/_versoes-anteriores/`, nunca apagada
 
 ## Arquivos do motor
