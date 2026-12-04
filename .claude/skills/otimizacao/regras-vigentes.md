@@ -34,7 +34,7 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   extensão de chamada desde 27/11.
 - **Entretec (Google):** a Entretec trabalha com backdrop (não negativar). Animador de festa não:
   "animador" e "animadores" estão na lista de negativas da conta desde 27/11.
-- **Fátima Esportes (Meta):** conta desligada pelo Douglas desde 23/11; segue assim até ele mandar.
+- **Fátima Esportes (Meta):** religada em 04/12/2026 por ordem do Douglas (estava desligada desde 23/11). Campanha 52577978647370 com AD27 a AD37 novos (Nimbus 27 a R$ 599,99 à vista e bolas Nike a R$ 199,99, tema Natal/presente/amigo secreto/pelada) nos 2 conjuntos, mais os 16 antigos que já estavam ativos. Orçamento mantido em R$ 29/dia (R$ 6 envolvimento + R$ 23 aberto). Primeira leitura dos criativos novos a partir de 08/12.
 
 - **SDF Tietê (Meta):** regras automáticas pausam o conjunto SHOPPING_8KM na segunda 00h e
   reativam na quinta 00h, e alternam o orçamento do QUARTA_DA_BARRA entre R$ 6 e R$ 16. Queda
