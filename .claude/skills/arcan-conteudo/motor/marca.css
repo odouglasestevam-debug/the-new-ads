@@ -1,0 +1,112 @@
+/* Arcan TCG · posts do Instagram gerados pela skill arcan-conteudo
+   Base: manual de marca v4 (clientes/arcan/docs/manual-de-marca.html): preto e branco chapados, Archivo, sem cor criada.
+   Regra do Douglas (03/12/2026): a arte NÃO tem cabeçalho nem rodapé. Sem selo de pilar, sem rótulo de série,
+   sem contador de slide, sem endereço do site e sem logo ou lobo pequeno nos cantos. Só conteúdo.
+   A logo aparece apenas no fechamento do carrossel (símbolo grande) e em post institucional. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block');
+
+:root{
+  --preto:#0A0A0A; --branco:#F2F2F2;
+  --cinza:#8F8F8A; --cinza-medio:#6B6B67; --grafite:#161616; --cinza-escuro:#2C2C2C; --cinza-claro:#D6D6D3;
+  --fonte:'Archivo',sans-serif; --m:84px;
+}
+.post{--fundo:var(--preto);--tinta:var(--branco);--apoio:var(--cinza);--divisoria:var(--cinza-escuro);--painel:var(--grafite);--sombra:rgba(0,0,0,.6)}
+.post.claro{--fundo:var(--branco);--tinta:var(--preto);--apoio:var(--cinza-medio);--divisoria:var(--cinza-claro);--painel:transparent;--sombra:rgba(0,0,0,.18)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--preto)}
+body{font-family:var(--fonte);font-stretch:100%;-webkit-font-smoothing:antialiased}
+.post{position:relative;width:1080px;height:1350px;overflow:hidden;display:flex;flex-direction:column;
+  padding:84px var(--m) 84px;background:var(--fundo);color:var(--tinta);isolation:isolate}
+.claro .logo{filter:invert(1)}
+
+/* tipografia: Archivo larga (112) no título, como o lettering da logo */
+.t1,.t2,.t3,h1,h2,h3{font-family:var(--fonte);font-stretch:112%;font-weight:800;text-transform:uppercase;letter-spacing:-.012em}
+.t1{font-size:104px;line-height:.98}
+.t3{font-size:44px;line-height:1.02;font-weight:700;letter-spacing:0}
+.etiqueta{display:inline-block;background:var(--tinta);color:var(--fundo);line-height:.92;padding:.07em .14em .02em;margin:.1em 0 0 -.02em}
+.texto{font-size:33px;line-height:1.42;font-weight:500;color:var(--tinta)}
+.texto b{font-weight:700}
+.cinza,.texto.cinza{color:var(--apoio)}
+.texto.cinza b{color:var(--tinta)}
+.dados{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;font-size:22px;line-height:1;font-weight:600;font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;color:var(--apoio)}
+.dados b{color:var(--tinta);font-weight:700}
+.dados i,.sep{display:inline-block;width:9px;height:9px;background:var(--divisoria);transform:rotate(45deg);flex:none}
+.losango{display:inline-block;width:11px;height:11px;background:var(--tinta);transform:rotate(45deg);flex:none}
+
+.cab{position:relative;z-index:3}
+.cab .dados{margin-bottom:26px}
+.cab .texto{margin-top:30px;max-width:860px}
+
+/* produto direto no fundo, só com a sombra curta de objeto real */
+.palco{position:relative;display:flex;justify-content:center;align-items:flex-end;min-width:0;min-height:0}
+.produto{display:block;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px var(--sombra))}
+
+/* lobo em marca d'água: gigante, cortado, quase invisível. Só em slide de texto */
+.lobo-agua{position:absolute;z-index:-1;pointer-events:none;width:1180px;right:-430px;top:330px;opacity:.06}
+.claro .lobo-agua{opacity:.045}
+
+/* CAPA */
+.capa .fila{position:absolute;left:var(--m);right:var(--m);bottom:84px;height:700px;display:flex;align-items:flex-end;justify-content:center;gap:0;z-index:1}
+.capa .fila .palco{flex:1 1 0;height:70%}
+.capa .fila .palco:first-child:not(.maior){margin-right:-70px;justify-content:flex-start}
+.capa .fila .palco:last-child:not(.maior){margin-left:-70px;justify-content:flex-end}
+.capa .fila .palco.maior{height:100%;flex:1.9 1 0;z-index:2}
+
+/* TEXTO */
+.texto-slide .paragrafos{margin-top:46px;display:grid;gap:30px;max-width:880px}
+.texto-slide .paragrafos .texto{font-size:42px}
+.numero{margin-top:auto;font-size:290px;text-transform:uppercase;line-height:.78;font-weight:800;font-stretch:112%;letter-spacing:-.045em;white-space:nowrap}
+.numero + .marcos{margin-top:40px}
+.marcos{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;font-size:26px;line-height:1;font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:.02em}
+
+/* PRODUTOS em painel */
+.pares{display:grid;gap:22px;margin-top:auto;padding-top:44px;min-height:0;flex:1}
+.pares.n1{grid-template-columns:1fr}
+.pares.n2{grid-template-columns:1fr 1fr}
+.pares.n3{grid-template-columns:1fr 1fr 1fr}
+.painel{background:var(--painel);border:2px solid var(--divisoria);border-radius:6px;display:flex;flex-direction:column;padding:28px 26px 28px;min-height:0;overflow:hidden}
+.painel .palco{flex:1;align-items:center;margin:6px 0 26px}
+.painel h3{font-size:29px;line-height:1.08;font-weight:800}
+.pares.n3{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:18px}
+.n3 .painel{flex-direction:row;align-items:center;gap:30px;padding:18px 30px}
+.n3 .painel .palco{flex:0 0 230px;height:100%;margin:0}
+.n3 .painel .info{flex:1;min-width:0}
+.n3 .painel h3{font-size:31px}
+.painel .linha-preco{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:16px}
+.painel .linha-preco .dados{font-size:18px;letter-spacing:.12em}
+.preco{display:flex;align-items:flex-start;font-weight:800;font-stretch:100%;line-height:.8;color:var(--tinta);letter-spacing:-.03em;white-space:nowrap}
+.preco small{font-size:26px;margin:5px 6px 0 0;color:var(--apoio);letter-spacing:0}
+.preco span{font-size:72px}
+.n3 .preco span{font-size:64px}
+
+/* LISTA numerada (guia e passo a passo) */
+.itens{margin-top:auto;display:grid;padding-top:40px}
+.item{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:26px 0;border-top:2px solid var(--divisoria)}
+.item:last-child{border-bottom:2px solid var(--divisoria)}
+.item .num{font-size:30px;line-height:1.3;font-weight:800;font-stretch:112%;color:var(--apoio);letter-spacing:.06em}
+.item h3{font-size:44px;line-height:1.05}
+.item p{font-size:30px;line-height:1.4;font-weight:500;color:var(--apoio);margin-top:10px}
+
+/* DESTAQUE: um produto grande e os fatos ao lado */
+.duo{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:44px;margin-top:44px}
+.duo .palco{height:100%;align-items:center}
+.duo .base{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end;padding-top:34px;border-top:2px solid var(--divisoria)}
+.fatos{display:grid;gap:18px}
+.fatos li{list-style:none;display:flex;gap:18px;align-items:baseline;font-size:31px;line-height:1.25;font-weight:600}
+.fatos li .losango{transform:rotate(45deg) translateY(-4px)}
+.faixa-preco{text-align:right}
+.faixa-preco .dados{margin-bottom:14px;justify-content:flex-end}
+.faixa-preco .valor{font-size:50px;line-height:1.05;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.faixa-preco .valor small{font-size:30px;color:var(--apoio);margin-right:6px;font-weight:700}
+
+/* FECHAMENTO: fundo invertido, símbolo, garantias e uma chamada */
+.fechamento{justify-content:center;align-items:center;text-align:center}
+.fechamento .simbolo{width:300px;margin-bottom:54px}
+.fechamento .t1{font-size:100px}
+.fechamento .texto{margin-top:30px;max-width:820px;color:var(--apoio)}
+.confianca{display:grid;gap:16px;font-size:29px;line-height:1.2;font-weight:600;margin:50px 0 56px;justify-items:start;text-align:left}
+.confianca span{display:flex;align-items:center;gap:16px}
+.cta{display:inline-flex;align-items:center;gap:16px;background:var(--tinta);color:var(--fundo);font-size:29px;line-height:1;font-weight:800;font-stretch:112%;letter-spacing:.06em;
+  text-transform:uppercase;padding:28px 34px 27px;border-radius:4px;white-space:nowrap}
+.cta svg{width:30px;height:30px;flex:none}
