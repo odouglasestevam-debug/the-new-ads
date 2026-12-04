@@ -148,8 +148,23 @@ Passar via `create.py creative --url-tags "..."` na criacao. Como criativo e
 imutavel, pra corrigir um ad ja existente usar `advanced.py swap-url-tags`
 (ver secao "Corrigir url_tags de ads existentes" no SKILL.md).
 
-> TODO: documentar o resto da config (objective, optimization_goal, promoted_object)
-> quando tivermos mais campanhas validadas alem da Agari Drinks.
+### Vendas para loja online, imagem estatica (Arcan, 04/12/2026)
+
+Criado pela API sem erro e com preview certo no feed e nos stories. A entrega ainda
+nao foi validada. Script retomavel de referencia:
+`clientes/arcan/conteudo/anuncios/2026-12-loja/_fonte/scripts/subir_meta.py`
+
+| Nivel | Config |
+|---|---|
+| Campanha | `OUTCOME_SALES`, CBO (`daily_budget` na campanha), `bid_strategy LOWEST_COST_WITHOUT_CAP`, `special_ad_categories []` |
+| Conjunto | `optimization_goal OFFSITE_CONVERSIONS`, `billing_event IMPRESSIONS`, `promoted_object {pixel_id, custom_event_type: PURCHASE}`, `attribution_spec` 7d clique + 1d view |
+| Criativo | `object_story_spec` so com `page_id` + `instagram_user_id`; `asset_feed_spec` com imagem 4:5 (label feed) e 9:16 (label vertical), `asset_customization_rules` por posicionamento, `link_urls [{website_url, display_url}]`, `call_to_action_types [SHOP_NOW]`, `url_tags` no padrao acima, DOF todo em OPT_OUT |
+| Anuncio | um por peca, `status PAUSED` |
+
+Regras criticas:
+- Antes de otimizar para PURCHASE, conferir se a compra chega de fato no pixel. Na Arcan o checkout e da Yampi e a integracao com o GTM estava desligada, entao o evento nunca chegaria
+- Upload de imagem em lote: `POST act/adimages` com ate 10 arquivos por chamada (a resposta vem indexada pelo nome do arquivo)
+- O preview da API em `INSTAGRAM_STORY` abre com o nome da pagina e o link sobrepostos no meio da arte. E a vinheta da previa, nao defeito do criativo
 
 ---
 
