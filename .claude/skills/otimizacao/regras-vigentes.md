@@ -9,9 +9,12 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   estável e melhorando. Desde 19/11/2026: "Sem escala por enquanto, cliente não quer investir
   mais." A seção "Escalar" fica fora do relatório.
 - **Exceção, Grupo Confiança (27/11/2026, ordem do Douglas):** depois da Black, o orçamento é
-  calculado para o saldo pré-pago durar até 12/12. Desde 30/11: SIMPLES R$ 32, VALIDADOS R$ 28,
-  LONDRINA R$ 9 (R$ 69/dia; saldo R$ 870,87 em 30/11). Se houver recarga ou o saldo descolar do
-  ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
+  calculado para o saldo pré-pago durar até 12/12. Desde 04/12: SIMPLES R$ 8, VALIDADOS R$ 22,
+  LONDRINA R$ 6, VAGA 2 x R$ 5,21 (R$ 46,42/dia; restavam R$ 460,54 até o limite em 04/12). Se houver
+  recarga ou o saldo descolar do ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
+- **Fabioli (Meta), 04/12/2026 (Douglas):** dezembro é data importante; ele pediu para estudar escala
+  (conjunto de público quente + mais verba no conjunto que funciona). Exceção à regra de sem aumento
+  só para a Fabioli, e só com a proposta aprovada por ele.
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
@@ -20,8 +23,10 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   principal em 30 dias). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
   × 1,3) e atualizar a regra 2179544266771516 se mudar mais de R$ 0,50. Quando a rodada fechar (os dois pausados ou com
   R$ 40+ gastos cada), ligar a próxima dupla; vencedor (custo ≤ principal) vai para a campanha principal.
-- **Entretec (Meta), 30/11/2026:** a verba da Meta é R$ 250/dia (Douglas). Distribuição desde 30/11:
-  TESTE_AD18_TUNEL_VD R$ 115, V2 R$ 100, TESTE_AD09_OSCAR_IMG R$ 35.
+- **Entretec (Meta), 30/11/2026:** a verba da Meta é R$ 250/dia (Douglas). Distribuição desde 04/12:
+  TESTE_AD18_TUNEL_VD R$ 135, V2 R$ 115; TESTE_AD09_OSCAR_IMG pausado em 04/12 (1 orçamento em 13 leads).
+- **Entretec (Google), 04/12/2026:** CONFRA R$ 180, INTERATIVIDADE R$ 370, EQUIPAMENTOS R$ 210 (soma
+  da conta segue R$ 1.400). JOGOS fica em R$ 200: o Douglas não quis cortar.
 
 ## Sazonalidade
 
@@ -32,6 +37,17 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 
 - **Vet&Pet (Google):** o telefone do hospital é (48) 99630-0202 (o mesmo do WhatsApp), usado na
   extensão de chamada desde 27/11.
+- **Vet&Pet (Google):** não negativar nomes de concorrentes (pro pet, petnautas, aus pet etc.).
+  Decisão do Douglas em 04/12/2026. Busca de atendimento gratuito sim ("hospital veterinario publico"
+  negativado em frase em 04/12).
+- **Fabioli (Meta):** a otimização segue por conversa, mas toda revisão traz também o custo por lead
+  do rastreio (`fabioli_tracking`, origem `mensagem_direto`; `link_bio` é orgânico e fica de fora),
+  por anúncio quando der. O Douglas prefere manter esse custo baixo (04/12/2026).
+- **Grupo Confiança (Meta):** não produzimos criativo para o Confiança. Criativo novo só reaproveitando
+  os validados da central (04/12/2026). A SIMPLES segue rodando para achar outro criativo dentro dela;
+  se não achar, volta o AD01_VD_5_MOTIVOS (pausado pelo Douglas em 03/12).
+- **Fisiolaser:** pix da recarga mandado ao cliente em 02/12. Saldo tratado como resolvido até o
+  Douglas pedir para cobrar de novo (04/12/2026): não repetir o alerta de saldo.
 - **Entretec (Google):** a Entretec trabalha com backdrop (não negativar). Animador de festa não:
   "animador" e "animadores" estão na lista de negativas da conta desde 27/11.
 - **Fátima Esportes (Meta):** religada em 04/12/2026 por ordem do Douglas (estava desligada desde 23/11). Campanha 52577978647370 com AD27 a AD37 novos (Nimbus 27 a R$ 599,99 à vista e bolas Nike a R$ 199,99, tema Natal/presente/amigo secreto/pelada) nos 2 conjuntos, mais os 16 antigos que já estavam ativos. Orçamento mantido em R$ 29/dia (R$ 6 envolvimento + R$ 23 aberto). Primeira leitura dos criativos novos a partir de 08/12.
@@ -39,7 +55,10 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **SDF Tietê (Meta):** regras automáticas pausam o conjunto SHOPPING_8KM na segunda 00h e
   reativam na quinta 00h, e alternam o orçamento do QUARTA_DA_BARRA entre R$ 6 e R$ 16. Queda
   de gasto nesses dias é programada. O QUARTA_DA_BARRA é campanha de **barra de calça**: criativo
-  dele tem que comunicar essa oferta (25/11).
+  dele tem que comunicar essa oferta (25/11). Em 03/12 o Douglas refez a campanha no Gerenciador
+  (conjuntos novos 52613763027205 SHOPPING_8KM e 52613763028405 QUARTA_DA_BARRA); as regras ainda
+  apontam para os antigos até ele decidir. A campanha antiga ficou para trás (04/12: "leads
+  praticamente perdidos, olhar para frente"), não analisar mais.
 - **Agari (Meta):** o formulário do site dispara Lead e Purchase juntos (contagens iguais todo
   dia no pixel 1799355418166730). O teste de objetivo acabou em 25/11: a SITE_..._LEAD foi
   pausada e a SITE_..._PURCHASE ficou sozinha com R$ 60. Não propor religar a de cadastro só
