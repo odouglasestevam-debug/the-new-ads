@@ -19,7 +19,7 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
-  AD13/AD14 formatura (conjuntos prontos e pausados). Duas regras automáticas pausam o conjunto: sem cadastro depois de
+  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Duas regras automáticas pausam o conjunto: sem cadastro depois de
   R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 16,30 sobre R$ 12,52 da
   principal em 30 dias). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
   × 1,3) e atualizar a regra 2179544266771516 se mudar mais de R$ 0,50. Quando a rodada fechar (os dois pausados ou com
@@ -28,6 +28,7 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   TESTE_AD18_TUNEL_VD R$ 135, V2 R$ 115; TESTE_AD09_OSCAR_IMG pausado em 04/12 (1 orçamento em 13 leads).
 - **Entretec (Google), 04/12/2026:** CONFRA R$ 180, INTERATIVIDADE R$ 370, EQUIPAMENTOS R$ 210 (soma
   da conta segue R$ 1.400). JOGOS fica em R$ 200: o Douglas não quis cortar.
+  Desde 07/12: GERAL_DESCOBERTA R$ 80 (era R$ 120), soma da conta R$ 1.360.
 
 ## Sazonalidade
 
@@ -47,18 +48,18 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Grupo Confiança (Meta):** não produzimos criativo para o Confiança. Criativo novo só reaproveitando
   os validados da central (04/12/2026). A SIMPLES segue rodando para achar outro criativo dentro dela;
   se não achar, volta o AD01_VD_5_MOTIVOS (pausado pelo Douglas em 03/12).
-- **Fisiolaser:** pix da recarga mandado ao cliente em 02/12. Saldo tratado como resolvido até o
-  Douglas pedir para cobrar de novo (04/12/2026): não repetir o alerta de saldo.
+- **Fisiolaser (Meta):** recarga paga e confirmada na conta em 07/12/2026 (saldo R$ 999,99).
 - **Entretec (Google):** a Entretec trabalha com backdrop (não negativar). Animador de festa não:
-  "animador" e "animadores" estão na lista de negativas da conta desde 27/11.
-- **Fátima Esportes (Meta):** religada em 04/12/2026 por ordem do Douglas (estava desligada desde 23/11). Campanha 52577978647370 com AD27 a AD37 novos (Nimbus 27 a R$ 599,99 à vista e bolas Nike a R$ 199,99, tema Natal/presente/amigo secreto/pelada) nos 2 conjuntos, mais os 16 antigos que já estavam ativos. Orçamento mantido em R$ 29/dia (R$ 6 envolvimento + R$ 23 aberto). Primeira leitura dos criativos novos a partir de 08/12.
+  "animador" e "animadores" estão na lista de negativas da conta desde 27/11. Também não aluga
+  karaokê, máquina de soco nem cassino (Douglas, 07/12/2026): negativados na mesma lista.
+- **Fátima Esportes (Meta):** religada em 04/12/2026 por ordem do Douglas (estava desligada desde 23/11). Campanha 52577978647370 com AD27 a AD37 novos (Nimbus 27 a R$ 599,99 à vista e bolas Nike a R$ 199,99, tema Natal/presente/amigo secreto/pelada) nos 2 conjuntos, mais os 16 antigos que já estavam ativos. Orçamento mantido em R$ 29/dia (R$ 6 envolvimento + R$ 23 aberto). Primeira leitura dos criativos novos a partir de 08/12. Desde 07/12: envolvimento pausado e aberto com os R$ 29.
 
 - **SDF Tietê (Meta):** regras automáticas pausam o conjunto SHOPPING_8KM na segunda 00h e
   reativam na quinta 00h, e alternam o orçamento do QUARTA_DA_BARRA entre R$ 6 e R$ 16. Queda
   de gasto nesses dias é programada. O QUARTA_DA_BARRA é campanha de **barra de calça**: criativo
   dele tem que comunicar essa oferta (25/11). Em 03/12 o Douglas refez a campanha no Gerenciador
   (conjuntos novos 52613763027205 SHOPPING_8KM e 52613763028405 QUARTA_DA_BARRA); as 4 regras apontam
-  para os novos desde 04/12 (ordem do Douglas). A campanha antiga ficou para trás (04/12: "leads
+  para os novos desde 04/12 (ordem do Douglas). Desde 07/12 as duas de verba não têm filtro de impressões. A campanha antiga ficou para trás (04/12: "leads
   praticamente perdidos, olhar para frente"), não analisar mais.
 - **Agari (Meta):** o formulário do site dispara Lead e Purchase juntos (contagens iguais todo
   dia no pixel 1799355418166730). O teste de objetivo acabou em 25/11: a SITE_..._LEAD foi
