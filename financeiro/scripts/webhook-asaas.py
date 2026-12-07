@@ -25,7 +25,7 @@ EVENTOS = [
 
 def chamar(metodo, caminho, corpo=None):
     env = (RAIZ / ".env").read_text(encoding="utf-8")
-    token = re.search(r"^ASAS_ACCESS_TOKEN\s*=\s*(.+)$", env, re.M).group(1).strip().strip("'\"")
+    token = re.search(r"^ASAAS_API_KEY\s*=\s*(.+)$", env, re.M).group(1).strip().strip("'\"")
     req = urllib.request.Request("https://api.asaas.com/v3" + caminho, method=metodo,
                                  data=json.dumps(corpo).encode("utf-8") if corpo else None,
                                  headers={"access_token": token, "User-Agent": "TNA-Financeiro", "Content-Type": "application/json"})

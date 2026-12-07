@@ -27,6 +27,8 @@ Workspace de operação da The New Ads, agência de marketing de performance de 
 
 **O que não está no Git:** `clientes/`, `conteudo/`, `contratos/`, `briefings/` e `dados/*.json` estão no `.gitignore` por conterem dado real de cliente. Eles existem só no disco, então mover ou apagar ali não tem desfazer pelo histórico.
 
+**Nomes no `.env` da raiz:** agência é `SERVICO_TIPO` (`ASAAS_API_KEY`), cliente é `CLIENTE_SERVICO_TIPO` (`ARCAN_NEOGO_TOKEN`). Variável nova entra no grupo certo, com comentário.
+
 ## Sobre o negócio
 
 Agência de marketing digital de performance. Serviços: Google Ads, Meta Ads, tracking avançado (GTM/GA4/CAPI), landing pages, automações (n8n, Evolution API, Chatwoot), dashboards (Looker Studio) e copywriting. Atende clientes locais em segmentos como advocacia, clínicas, imobiliárias, construção civil, estética e e-commerce.

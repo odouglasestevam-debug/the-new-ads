@@ -119,7 +119,7 @@ where pa.nome = '<Nome do cliente>' group by l.nome order by l.nome;
 
 ## Passo 5 — Asaas: assinatura recorrente
 
-Projeto já usa Asaas pra tudo (token em `.env`, `ASAS_ACCESS_TOKEN`). **Sempre conferir antes de criar qualquer coisa:**
+Projeto já usa Asaas pra tudo (token em `.env`, `ASAAS_API_KEY`). **Sempre conferir antes de criar qualquer coisa:**
 
 1. `GET /v3/customers?cpfCnpj=<cnpj-ou-cpf-sem-formatacao>` — se já existir cliente, pular criação.
 2. `GET /v3/subscriptions?customer=<id>` — se já existir assinatura (qualquer status ativo), **não criar outra**. Reportar a existente (valor, ciclo, vencimento) e seguir pro próximo passo sem tocar no Asaas.

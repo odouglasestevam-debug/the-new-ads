@@ -2,7 +2,7 @@
 """
 Agendamento Calendar - gera refresh token OAuth2 com escopo Google Calendar.
 
-Reaproveita o mesmo OAuth Client (CLIENT_ID / CLIENTE_SECRET) que ja existe
+Reaproveita o mesmo OAuth Client (GOOGLE_OAUTH_CLIENT_ID / GOOGLE_OAUTH_CLIENT_SECRET) que ja existe
 no .env da raiz do workspace (usado hoje pelo google-ads-ratos). So precisa
 que a Calendar API esteja habilitada no mesmo projeto do Google Cloud.
 
@@ -67,11 +67,11 @@ def main():
         sys.exit(1)
 
     root_env = load_env_file(ROOT_ENV_PATH)
-    client_id = root_env.get("CLIENT_ID", "").strip()
-    client_secret = root_env.get("CLIENTE_SECRET", "").strip()
+    client_id = root_env.get("GOOGLE_OAUTH_CLIENT_ID", "").strip()
+    client_secret = root_env.get("GOOGLE_OAUTH_CLIENT_SECRET", "").strip()
 
     if not client_id or not client_secret:
-        print(f"ERRO: CLIENT_ID / CLIENTE_SECRET nao encontrados em {ROOT_ENV_PATH}")
+        print(f"ERRO: GOOGLE_OAUTH_CLIENT_ID / GOOGLE_OAUTH_CLIENT_SECRET nao encontrados em {ROOT_ENV_PATH}")
         sys.exit(1)
 
     port = find_free_port()

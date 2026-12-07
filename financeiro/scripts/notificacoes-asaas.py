@@ -5,7 +5,7 @@ Uso (da raiz do workspace):
   python -I financeiro/scripts/notificacoes-asaas.py --desligar      # dia da virada: desliga WhatsApp e SMS
   python -I financeiro/scripts/notificacoes-asaas.py --religar ARQ   # desfaz, a partir do backup gerado no --desligar
 
-O backup vai para dados/ (fora do Git, tem id de cliente). Chave: ASAS_ACCESS_TOKEN no .env da raiz.
+O backup vai para dados/ (fora do Git, tem id de cliente). Chave: ASAAS_API_KEY no .env da raiz.
 """
 import json
 import re
@@ -22,9 +22,9 @@ BASE = "https://api.asaas.com/v3"
 
 def token():
     env = (RAIZ / ".env").read_text(encoding="utf-8")
-    m = re.search(r"^ASAS_ACCESS_TOKEN\s*=\s*(.+)$", env, re.M)
+    m = re.search(r"^ASAAS_API_KEY\s*=\s*(.+)$", env, re.M)
     if not m:
-        sys.exit("ASAS_ACCESS_TOKEN não está no .env")
+        sys.exit("ASAAS_API_KEY não está no .env")
     return m.group(1).strip().strip("'\"")
 
 
