@@ -47,6 +47,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   por anúncio quando der. O Douglas prefere manter esse custo baixo (04/12/2026).
 - **Grupo Confiança (Meta):** não produzimos criativo para o Confiança. Criativo novo só reaproveitando
   os validados da central (04/12/2026). A SIMPLES segue rodando para achar outro criativo dentro dela;
+  Em 08/12/2026 o AD05_C_01_VD_MOTO_OU_BIZ entrou no VALIDADOS (ad 120250059519840046, mesmo post do da
+  central, número 99635-0160 gravado no criativo e conferido pelo Douglas), dividindo os R$ 22 com o AD02.
   se não achar, volta o AD01_VD_5_MOTIVOS (pausado pelo Douglas em 03/12).
 - **Fisiolaser (Meta):** recarga paga e confirmada na conta em 07/12/2026 (saldo R$ 999,99).
 - **Entretec (Google):** a Entretec trabalha com backdrop (não negativar). Animador de festa não:
