@@ -1,0 +1,524 @@
+[
+  {
+    "publicId": "GTM-5VG8G7F",
+    "path": "accounts/6005170454/containers/53654757",
+    "conta": "Thermalli",
+    "nome": "[Web] thermalli",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-PVZXK5NW",
+    "path": "accounts/6005170454/containers/198290734",
+    "conta": "Thermalli",
+    "nome": "[SERVER] Thermalli (Stape)",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-PJK8JKC",
+    "path": "accounts/6051450723/containers/90023960",
+    "conta": "Nandi Sports",
+    "nome": "[WEB] Nandi Sport Center",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-55XK8H53",
+    "path": "accounts/6051450723/containers/188067728",
+    "conta": "Nandi Sports",
+    "nome": "[SERVER] Nandi Sports (Stape.io)",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-TPC33FWD",
+    "path": "accounts/6202323879/containers/169289767",
+    "conta": "Entretec Ativo",
+    "nome": "Entretec",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-5TG3TXV3",
+    "path": "accounts/6202323879/containers/225073536",
+    "conta": "Entretec Ativo",
+    "nome": "[WEB] - Entretec",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-WV8TWH5F",
+    "path": "accounts/6202323879/containers/236619312",
+    "conta": "Entretec Ativo",
+    "nome": "[SERVER] - Entretec",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-PCBZ4KCW",
+    "path": "accounts/6217698335/containers/177788847",
+    "conta": "Imobiliária Volpato",
+    "nome": "[WEB Volpato",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-TLWQC4GZ",
+    "path": "accounts/6217698335/containers/180721397",
+    "conta": "Imobiliária Volpato",
+    "nome": "[SERVER] VOLPATO (Google Cloud",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-MV2RBZFT",
+    "path": "accounts/6223160804/containers/180814246",
+    "conta": "Tubarão Ads",
+    "nome": "[WEB] Tubarão Ads",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-P282GQ4Q",
+    "path": "accounts/6223160804/containers/195006187",
+    "conta": "Tubarão Ads",
+    "nome": "[SERVER] TubarãoAds (Stape.io)",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-WR2QL8HV",
+    "path": "accounts/6247144013/containers/194021400",
+    "conta": "Fisio Laser",
+    "nome": "[WEB ]Fisio Laser",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-MPCLVNWN",
+    "path": "accounts/6247144013/containers/194560237",
+    "conta": "Fisio Laser",
+    "nome": "[SERVER] Fisiolaser (stape.io)",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-TVPKS4W6",
+    "path": "accounts/6247144013/containers/266304551",
+    "conta": "Fisio Laser",
+    "nome": "[SERVER] - FisioLaser",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "G-KGTTZD29R7",
+    "path": "accounts/6051470235/containers/90034498",
+    "conta": "Site Nandi Sport",
+    "nome": "Site Nandi Sport",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-WVJW5ZQC",
+    "path": "accounts/6274082692/containers/209880208",
+    "conta": "Fabioli Ferreira",
+    "nome": "[WEB] - Fabioli Ferreira",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-M545F6TX",
+    "path": "accounts/6274082692/containers/209889306",
+    "conta": "Fabioli Ferreira",
+    "nome": "[SERVER] Fabioli Ferreira",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "G-SLWMRZ1LLH",
+    "path": "accounts/6096951752/containers/115079674",
+    "conta": "Jcdeletronics – GA4",
+    "nome": "Jcdeletronics – GA4",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-PTRM5BWC",
+    "path": "accounts/6296533545/containers/220822229",
+    "conta": "Megawatts Energia Solar",
+    "nome": "[WEB] Megawatts",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-KLG7RL5W",
+    "path": "accounts/6296533545/containers/231729323",
+    "conta": "Megawatts Energia Solar",
+    "nome": "[SERVER] - Megawatts",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-592887SH",
+    "path": "accounts/6298971116/containers/222168970",
+    "conta": "Regularize Bens Imóveis",
+    "nome": "[WEB] - Regularize Bens",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "G-ZZXVXWQSCV",
+    "path": "accounts/6298554621/containers/221944592",
+    "conta": "Psicóloga Alexandra",
+    "nome": "Psicóloga Alexandra",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-PTFQ73PF",
+    "path": "accounts/6302369217/containers/224057601",
+    "conta": "Alexandra Psicóloga",
+    "nome": "[WEB] - Alexandra Psicóloga",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "G-S3N6W04W8B",
+    "path": "accounts/6301973959/containers/223835186",
+    "conta": "Regularize Bens",
+    "nome": "Regularize Bens",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "G-GTJPKXC0WB",
+    "path": "accounts/6295015033/containers/219977957",
+    "conta": "Gimara Store",
+    "nome": "Gimara Store",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-PKC252V6",
+    "path": "accounts/6314241923/containers/230652063",
+    "conta": "Thais Advogada Pinheiro",
+    "nome": "advogadopinheiro.com.br/",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-NWT9J5WM",
+    "path": "accounts/6317211642/containers/232293167",
+    "conta": "TargetWork",
+    "nome": "[WEB] TargetWork",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-T8MNRDBL",
+    "path": "accounts/6317211642/containers/232697839",
+    "conta": "TargetWork",
+    "nome": "[SERVER] - TargetWork",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "AW-946276684",
+    "path": "accounts/6208546987/containers/172720245",
+    "conta": "TargetWork",
+    "nome": "TargetWork",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-NTJ7TTZ7",
+    "path": "accounts/6320329268/containers/233202089",
+    "conta": "Mazuco Advocacia",
+    "nome": "[WEB] Mazuco Advocacia",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-WTGWDFCG",
+    "path": "accounts/6320329268/containers/233206322",
+    "conta": "Mazuco Advocacia",
+    "nome": "[SERVER] - Mazuco Advocacia",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-5GBGCPDX",
+    "path": "accounts/6321295059/containers/233732494",
+    "conta": "Playlist Infinita",
+    "nome": "[WEB] - Playlist Infinita",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-WS954DH2",
+    "path": "accounts/6321295059/containers/233735781",
+    "conta": "Playlist Infinita",
+    "nome": "[SERVER] - Playlist Infinita",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-PL3BH8BR",
+    "path": "accounts/6321571825/containers/233889696",
+    "conta": "Sicob 01",
+    "nome": "[WEB] -  sICOB",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-MX67KC4T",
+    "path": "accounts/6321574098/containers/233883409",
+    "conta": "Celso Afiliado",
+    "nome": "[WEB] - Celso Afiliado",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-PMG2GHZB",
+    "path": "accounts/6322372623/containers/234330633",
+    "conta": "Movie Core",
+    "nome": "[WEB] - Movie Core",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "G-991P354DTB",
+    "path": "accounts/6260697675/containers/201605893",
+    "conta": "CM Maia Digital Marketing",
+    "nome": "CM Maia Digital Marketing",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-WQSTK67B",
+    "path": "accounts/6325021443/containers/235793249",
+    "conta": "Douglas Estevam SharkCrew",
+    "nome": "[SERVER] - Douglas Estevam Shark",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-WPWMMR3S",
+    "path": "accounts/6325021443/containers/235795636",
+    "conta": "Douglas Estevam SharkCrew",
+    "nome": "[WEB] - Douglas Estevam Shark",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-NG7GZS93",
+    "path": "accounts/6325778898/containers/236210892",
+    "conta": "Izabela - Trackeamento avançado (Douglas Tracker)",
+    "nome": "[SERVER] - Izabela Paoli",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-MLJWS3FW",
+    "path": "accounts/6325778898/containers/236211189",
+    "conta": "Izabela - Trackeamento avançado (Douglas Tracker)",
+    "nome": "[WEB] - Izabela Paoli",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-54DV99MC",
+    "path": "accounts/6337765218/containers/242730553",
+    "conta": "Dr. Michael Linné",
+    "nome": "[WEB] - Dr. Michael Linné",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "G-GPGWQF6S6E",
+    "path": "accounts/6337793038/containers/242744869",
+    "conta": "Dr. Michael Linné",
+    "nome": "Dr. Michael Linné",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-MPJR7DXP",
+    "path": "accounts/6347527208/containers/248126253",
+    "conta": "Grupo Murana",
+    "nome": "[WEB] - Grupo Murana",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-KRX5CBSR",
+    "path": "accounts/6347527208/containers/266155535",
+    "conta": "Grupo Murana",
+    "nome": "[SERVIDOR] - Grupo Murana",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-T4X4X4C5",
+    "path": "accounts/6349131469/containers/249004318",
+    "conta": "Hospital Veterinário Vet&Pet",
+    "nome": "[WEB] - Hospital Veterinário Vet&Pet",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "AW-18045992279",
+    "path": "accounts/6349880266/containers/249413143",
+    "conta": "Especial Pie",
+    "nome": "Especial Pie",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-T5ST5WWG",
+    "path": "accounts/6349873498/containers/249422456",
+    "conta": "Special Pie",
+    "nome": "[WEB] - Special Pie",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-59WTGWGC",
+    "path": "accounts/6354048024/containers/251726358",
+    "conta": "Grupo Confiança",
+    "nome": "[SERVER] - Grupo Confiança",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-WGZ63D6C",
+    "path": "accounts/6354048024/containers/251733131",
+    "conta": "Grupo Confiança",
+    "nome": "[WEB] - Grupo Confiança",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-MCHQBP9Q",
+    "path": "accounts/6361067777/containers/255585505",
+    "conta": "[LP] - Arcantcg",
+    "nome": "[WEB] - Arcantcg",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-KRMHQDRW",
+    "path": "accounts/6361067777/containers/255657203",
+    "conta": "[LP] - Arcantcg",
+    "nome": "[SERVER] - Arcantcg",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-NKCXM9JW",
+    "path": "accounts/6365422325/containers/259077759",
+    "conta": "[LOJA] - Arcantcg",
+    "nome": "[SERVER] - Arcantcg - ecommerce",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-MF36FSFV",
+    "path": "accounts/6365422325/containers/288710331",
+    "conta": "[LOJA] - Arcantcg",
+    "nome": "[WEB] - Arcan Tcg Shopify",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-TTVX4XT7",
+    "path": "accounts/6365422325/containers/288724485",
+    "conta": "[LOJA] - Arcantcg",
+    "nome": "[SERVIDOR] - Arcan Tcg Shopify",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-NLHXGR9X",
+    "path": "accounts/6371923829/containers/261512929",
+    "conta": "Agari Drinks",
+    "nome": "[WEB] - Agari Drinks",
+    "uso": [
+      "web"
+    ]
+  },
+  {
+    "publicId": "GTM-PWM8WQ63",
+    "path": "accounts/6371923829/containers/263109316",
+    "conta": "Agari Drinks",
+    "nome": "[SERVER] - Agari Drinks",
+    "uso": [
+      "server"
+    ]
+  },
+  {
+    "publicId": "GTM-MZHSP9NV",
+    "path": "accounts/6380254516/containers/265932370",
+    "conta": "Fátima Criança",
+    "nome": "[WEB] - Fátima Criança",
+    "uso": [
+      "web"
+    ]
+  }
+]
