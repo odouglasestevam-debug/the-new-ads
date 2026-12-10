@@ -34,6 +34,9 @@ tarefas.md
 # Contratos gerados (dados reais de cliente — nunca commitar)
 contratos/
 
+# Acervo antigo trazido de Documentos (containers e fluxos com IDs e dados de cliente)
+acervo/
+
 # Projeto de software separado (movido pra Projetos/agenda-cilios)
 agenda-cilios/
 
