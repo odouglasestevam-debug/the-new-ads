@@ -14,7 +14,9 @@ Workspace de operação da The New Ads, agência de marketing de performance de 
 - `conteudo/` — produção de conteúdo (copy, posts, roteiros)
 - `briefings/` — briefings recebidos
 - `dados/` — drop zone pra CSVs e planilhas a analisar. Não é lugar de template nem de entrega
-- `ferramentas/` — scripts operacionais (ex: OAuth do Google Calendar)
+- `ferramentas/` — scripts operacionais (ex: OAuth do Google Calendar). `ferramentas/backup-hd/` faz o backup diário do projeto pro HD externo HEBERT (tarefa "TNA Backup HD", 12:30, só copia, nunca apaga)
+- `acervo/` — material antigo e de referência trazido de Documentos (containers GTM por plataforma, n8n antigos, cursos, prospecção). Não é padrão, fora do Git
+- `marca/icones-ferramentas/` — ícones das ferramentas (GA4, Google Ads, GTM, Looker Studio, Meta) pra entregas visuais
 - `tarefas.md` — lista de tarefas corrente
 - `templates/skills/` — templates de skills prontos pra personalizar com `/mapear`
 - `templates/ferramentas/catalogo.md` — APIs e ferramentas disponíveis pra usar em skills
