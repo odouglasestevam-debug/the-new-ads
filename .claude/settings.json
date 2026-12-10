@@ -123,8 +123,8 @@
     ],
     "additionalDirectories": [
       "C:\\Users\\odoug\\AppData\\Local\\Packages\\Claude_pzs8sxrjxfjjc\\LocalCache\\Roaming\\Claude\\local-agent-mode-sessions\\76fca591-79a1-4205-8b39-983a6c06e1a4\\aa24127f-27fd-46b8-b525-0d32a6e05a21\\local_386be040-ccfc-4557-99ff-496088a4afdc\\outputs",
-      "C:\\Users\\odoug\\OneDrive\\Documentos\\the new ads\\.claude\\skills",
-      "c:\\Users\\odoug\\OneDrive\\Documentos\\the new ads\\.claude\\skills",
+      "D:\\the new ads\\.claude\\skills",
+      "d:\\the new ads\\.claude\\skills",
       "C:\\Users\\odoug"
     ]
   },
@@ -135,16 +135,6 @@
           {
             "type": "command",
             "command": "bash -c 'git rev-parse --git-dir >/dev/null 2>&1 || exit 0; git remote get-url origin >/dev/null 2>&1 || exit 0; LOG=\"$(git rev-parse --show-toplevel)/.claude/auto-sync.log\"; git add -A >/dev/null 2>&1; git diff --staged --quiet && exit 0; COMMIT_OUT=$(git commit -m \"auto-sync: $(date +\"%Y-%m-%d %H:%M\")\" 2>&1); if [ $? -ne 0 ]; then echo \"[$(date -Iseconds)] COMMIT FALHOU: $COMMIT_OUT\" >> \"$LOG\"; exit 0; fi; PUSH_OUT=$(git push 2>&1); if [ $? -ne 0 ]; then echo \"[$(date -Iseconds)] PUSH FALHOU: $PUSH_OUT\" >> \"$LOG\"; fi; true'"
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash -c 'F=\"clientes/entretec/relatorios/_ultimo.md\"; [ -f \"$F\" ] || exit 0; echo \"===== RELATORIO ENTRETEC (Google Ads) =====\"; sed -n \"1,14p\" \"$F\"; grep -E \"^## (Alertas|Sugestoes) \\(\" \"$F\"; echo \"\"; echo \"Completo em $F. Peca \\\"abre o relatorio da Entretec\\\" para detalhar.\"'"
           }
         ]
       }

@@ -11,7 +11,7 @@ import datetime
 import collections
 import traceback
 
-RAIZ = r"C:\Users\odoug\OneDrive\Documentos\the new ads"
+RAIZ = r"D:\the new ads"
 sys.path.insert(0, os.path.join(RAIZ, ".claude", "skills", "google-ads-ratos", "scripts"))
 SAIDA = os.path.join(RAIZ, "clientes", "entretec", "relatorios")
 LOG = os.path.join(SAIDA, "_execucoes.log")
