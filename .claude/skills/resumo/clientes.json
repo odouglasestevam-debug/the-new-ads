@@ -1,0 +1,24 @@
+{
+  "_leia": "Quem recebe resumo semanal. nome = como aparece pro cliente. agencia = quem assina (The New Ads ou Tubarão Ads). pasta = clientes/<pasta>. pasta_gestor = nome da pasta no gestor de tarefas. carteira = nome em .claude/skills/otimizacao/carteira.json (null se não tem conta de anúncio lá). destinatario = primeiro nome de quem lê (null = Douglas preenche). grupo = clientes com o mesmo grupo e destinatário saem num texto só. Cliente que sai: ativo false no mesmo dia.",
+  "atualizado_em": "2026-12-11",
+  "clientes": [
+    {"nome": "Agari Drinks", "agencia": "The New Ads", "pasta": "agari-drinks", "pasta_gestor": "Agari Drinks", "carteira": "Agari Drinks", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Arcan", "agencia": "The New Ads", "pasta": "arcan", "pasta_gestor": "Arcan", "carteira": "Arcan", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Bennu Print", "agencia": "The New Ads", "pasta": "bennu-print", "pasta_gestor": "Bennu Print", "carteira": null, "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Chocolate da Zeza", "agencia": "The New Ads", "pasta": "chocolate-da-zeza", "pasta_gestor": null, "carteira": "Chocolate da Zeza", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Entretec", "agencia": "The New Ads", "pasta": "entretec", "pasta_gestor": "Entretec", "carteira": "Entretec", "destinatario": "Jéssica", "grupo": null, "ativo": true},
+    {"nome": "Fabioli Ferreira", "agencia": "The New Ads", "pasta": "fabioli-ferreira", "pasta_gestor": "Fabioli Ferreira", "carteira": "Fabioli Ferreira", "destinatario": "Fabioli", "grupo": null, "ativo": true},
+    {"nome": "Fátima Criança", "agencia": "The New Ads", "pasta": "fatima-crianca", "pasta_gestor": "Fátima Criança", "carteira": "Fátima Criança", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Fátima Esportes", "agencia": "The New Ads", "pasta": "fatima-esportes", "pasta_gestor": "Fátima Esportes", "carteira": "Fátima Esportes", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Grupo Confiança", "agencia": "The New Ads", "pasta": "grupo-confianca", "pasta_gestor": "Grupo Confiança", "carteira": "Grupo Confiança", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Orbya", "agencia": "The New Ads", "pasta": "orbya", "pasta_gestor": "Orbya", "carteira": null, "destinatario": "Allan", "grupo": null, "ativo": true},
+    {"nome": "Regularize Imóveis", "agencia": "The New Ads", "pasta": "regularize-imoveis", "pasta_gestor": "Regularize Imóveis", "carteira": "Regularize", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Sapataria do Futuro Anália Franco", "agencia": "The New Ads", "pasta": "sapataria-do-futuro-analia-franco", "pasta_gestor": "SDF - Anália Franco", "carteira": "SDF Anália Franco", "destinatario": "Renita", "grupo": "sapataria", "ativo": true},
+    {"nome": "Sapataria do Futuro Nações", "agencia": "The New Ads", "pasta": "sapataria-do-futuro-nacoes", "pasta_gestor": "SDF - Nações", "carteira": "SDF Nações", "destinatario": "Renita", "grupo": "sapataria", "ativo": true},
+    {"nome": "Sapataria do Futuro Tietê", "agencia": "The New Ads", "pasta": "sapataria-do-futuro-tiete", "pasta_gestor": "SDF - Tietê", "carteira": "SDF Tietê", "destinatario": "Renita", "grupo": "sapataria", "ativo": true},
+    {"nome": "Vet&Pet", "agencia": "The New Ads", "pasta": "vet-e-pet", "pasta_gestor": "Vet&Ppet", "carteira": "Vet&Pet", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Aline Paixão Imóveis", "agencia": "Tubarão Ads", "pasta": "aline-paixao", "pasta_gestor": "Aline Paixão", "carteira": "Aline Paixão (imoveis-paixao)", "destinatario": "Aline", "grupo": null, "ativo": true},
+    {"nome": "Fisiolaser", "agencia": "Tubarão Ads", "pasta": "fisiolaser", "pasta_gestor": "Fisiolaser", "carteira": "Fisiolaser", "destinatario": null, "grupo": null, "ativo": true},
+    {"nome": "Suítes Meu Farol", "agencia": "Tubarão Ads", "pasta": "suites-meu-farol", "pasta_gestor": "Suítes Meu Farol", "carteira": "Suítes Meu Farol", "destinatario": null, "grupo": null, "ativo": true}
+  ]
+}

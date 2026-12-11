@@ -1,0 +1,43 @@
+# O que nunca dizer, por cliente
+
+Ler inteiro antes de escrever qualquer resumo. Correção do Douglas que vale pra sempre entra
+aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md, não aqui.
+
+## Todos da Tubarão Ads (Aline Paixão, Fisiolaser, Suítes Meu Farol)
+- Assinar `Douglas | Tubarão Ads`. Nunca citar The New Ads, thenewads.com.br nem outro cliente
+  da TNA. (11/12/2026)
+
+## Entretec
+- Não citar a CZL Plush nem a disputa no termo "entretec", a não ser que o Douglas peça. Nunca
+  dizer que o lance da campanha de marca foi subido antes de 05/11/2026. (memória
+  entretec-marca-czl-plush)
+- Conversão offline do Google e autotag desligada até 06/11 não entram (problema de
+  configuração, não é "melhoria"). (memória entretec-autotag-gclid-offline)
+- Custo da campanha GRUA nunca entra como número bom: o lead é misto. (memória
+  entretec-grua-lead-misto)
+
+## Regularize Imóveis
+- Nunca citar herança, filhos ou inventário, nem como tema de criativo. (13/10/2026)
+
+## Fisiolaser
+- Rastreio caiu junto com o servidor em 05/12/2026: nenhum número de 05/12 em diante até o
+  Douglas confirmar que voltou. Problema de servidor não entra enquanto estiver aberto.
+
+## Agari Drinks
+- Google Ads sem imprimir / verificação de anunciante: só entra quando resolvido.
+- Purchase do pixel contou menos que Lead de 08 a 11/12/2026: semana com medição errada, sem
+  número de compra desse período.
+
+## Grupo Confiança
+- Venda só a da lista que o cliente manda (não a do tracking). VENDAS_ZAP não é deles.
+  (memória grupo-confianca-relatorio-regras)
+
+## Sapataria do Futuro (Anália, Nações, Tietê)
+- A Renita é dona das 3: um texto só com uma seção por unidade.
+- Monitor de atendimento do WhatsApp pode ser citado pra Renita (ela pediu), nunca com nota de
+  funcionário ou unidade no resumo.
+- Não confundir números de WhatsApp das lojas. (memória whatsapp-numeros-lojas-confundiveis)
+
+## Fabioli Ferreira
+- Cliente é a esposa do Douglas: confirmar com ele se quer resumo pra ela antes de gerar o
+  primeiro.

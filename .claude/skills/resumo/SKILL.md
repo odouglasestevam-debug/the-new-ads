@@ -1,0 +1,178 @@
+---
+name: resumo
+description: >
+  Monta o resumo semanal do que foi feito em cada conta, um texto de WhatsApp por cliente, para
+  mostrar ao cliente que a conta está sendo trabalhada mesmo quando o Douglas fala pouco com ele.
+  Junta as revisões de otimização da semana com as tarefas concluídas no gestor, reescreve em
+  linguagem de cliente e passa por um filtro de segurança que corta tudo o que pode comprometer
+  o Douglas. Por enquanto só gera rascunho: nada é enviado. Use quando o Douglas disser "resumo",
+  "resumo semanal", "/resumo", "o que foi feito na semana pros clientes", "monta o resumo dos
+  clientes" ou "resumo do cliente X".
+---
+
+# Resumo semanal por cliente
+
+Objetivo: o cliente que quase não conversa com o Douglas ver, toda semana, que a conta dele foi
+trabalhada. É um texto de confiança, não relatório de performance. Relatório com número completo
+é a skill `relatorio-cliente`.
+
+**Nesta fase nada é enviado.** A skill gera os rascunhos, salva e mostra. Não chamar Gmail,
+NeoGo, WhatsApp Business nem qualquer envio, mesmo se o texto parecer pronto. Quando o Douglas
+decidir enviar, isso vira uma etapa nova desta skill, combinada com ele.
+
+## Arquivos da skill
+
+| Arquivo | Para quê |
+|---|---|
+| `clientes.json` | Quem recebe resumo: nome que aparece pro cliente, agência que assina, pasta local, pasta no gestor, nome na carteira da otimização, destinatário. |
+| `regras-por-cliente.md` | O que nunca dizer a cada cliente (assunto sensível, combinado, problema aberto). Ler sempre, inteiro. |
+
+## Período
+
+Semana fechada de segunda a domingo. Rodando de segunda a quinta: semana anterior. Rodando na
+sexta, sábado ou domingo: a semana corrente até hoje. Se o Douglas disser um período, usar o dele.
+Anunciar o período em uma linha e seguir sem perguntar.
+
+## Passo a passo
+
+### 1. Juntar o que foi feito (sem perguntar nada)
+
+Para cada cliente de `clientes.json` com `ativo: true`:
+
+**a) Revisões de otimização.** Ler todos os `.claude/skills/otimizacao/historico/AAAA-MM-DD.md`
+com data dentro do período. Do bloco do cliente, aproveitar só:
+- tabela **Aplicado** (o que de fato mudou na conta);
+- **Tarefas lançadas** que já foram concluídas;
+- **Conferir na próxima revisão**, só para saber o que está em acompanhamento.
+
+Nunca aproveitar a tabela **Proposto e não aplicado** (proposta recusada, sem resposta ou
+retirada não existe para o cliente).
+
+**b) Tarefas concluídas no gestor** (conector `supabase-app`, `execute_sql`):
+
+```sql
+select p.nome espaco, pa.nome pasta, l.nome lista, t.titulo, t.descricao, t.concluida_em::date
+from tarefas.tarefas t
+join tarefas.listas l on l.id = t.lista_id
+join tarefas.projetos p on p.id = l.projeto_id
+left join tarefas.pastas pa on pa.id = l.pasta_id
+where t.concluida_em >= '<início>' and t.concluida_em < '<fim + 1 dia>'
+  and p.nome in ('The New Ads', 'Tubarão Ads')
+order by pa.nome, t.concluida_em;
+```
+
+Espaços `Churn` e `Modelos` nunca entram. Casar a pasta com `pasta_gestor` de `clientes.json`.
+Pasta concluindo tarefa que não está em `clientes.json`: listar no fim pro Douglas decidir, não
+gerar resumo.
+
+**c) Números (só para decidir se entram).** Se houver revisão da otimização na semana, os dados
+estão em `%TEMP%/otimizacao/<data>/analise.txt`; se não houver, não buscar número e fazer o resumo
+só com ações.
+
+**d) Memórias e contexto do cliente.** Abrir as memórias do MEMORY.md que citam o cliente e o
+`clientes/<pasta>/CLAUDE.md` se existir. Servem pra entender, nunca pra copiar para o texto.
+
+### 2. Transformar em texto de cliente
+
+Agrupar por tema, não por tarefa. Rotina repetida vira uma linha só:
+- "Revisão diária de orçamento e performance" x3 → "Acompanhamos a conta em 3 revisões na semana
+  (segunda, quarta e sexta)".
+- "Responder avaliações do Google" + "Fazer uma postagem no perfil do Google" → "Respondemos as
+  avaliações e publicamos no perfil do Google da empresa".
+
+Ação de anúncio é traduzida para o efeito, sem jargão:
+- "AD01 pausado, R$ 7,33 contra R$ 4,43" → "Pausamos o anúncio que estava trazendo conversa mais
+  cara e concentramos a verba nos que rendem mais".
+- "Conjunto teste AD14 ativo" → "Colocamos um criativo novo em teste".
+- Ajuste de regra, nome de anúncio, ID, acionador do GTM → só entra se tiver efeito que o cliente
+  entende ("corrigimos a medição das compras no site"), senão sai.
+
+### 3. Filtro de segurança (obrigatório, item por item)
+
+Cada frase só passa se nenhuma regra abaixo a barrar. Na dúvida, corta e lista em "Cortado" pro
+Douglas ver (passo 5).
+
+**Sempre cortar:**
+1. Proposta recusada, sem resposta ou retirada, e o motivo.
+2. Erro que foi nosso, mesmo corrigido: anúncio subido errado, número trocado, campanha com
+   configuração errada, "julguei por pouco tempo". Correção de erro nosso não vira "melhoria".
+3. Problema técnico ainda aberto (pixel parado, servidor fora, rastreio caído, conta bloqueada,
+   verificação pendente). Problema técnico **já resolvido** e que não foi erro nosso pode entrar
+   como "identificamos e corrigimos X".
+4. Bastidor: "API", "Claude", "IA", "PH Machado", nome de regra automática, ID, nome técnico de
+   campanha/conjunto/anúncio, nome de ferramenta interna (n8n, NeoGo, Supabase, Stape, gestor).
+5. Valor de verba, teto, lance ou limite que o cliente não definiu com o Douglas. Gasto da semana
+   não entra.
+6. Promessa ou previsão: "vai baixar o custo", "deve vender mais", "esperamos dobrar". Pode dizer
+   o que está sendo acompanhado, nunca o resultado esperado.
+7. Tarefa interna da agência: nota fiscal, cobrança, recarga de saldo, contrato, organização
+   interna, teste de ferramenta nossa.
+8. Qualquer coisa de outro cliente, inclusive comparação ("em outro cliente funcionou").
+9. Concorrente citado por nome.
+10. O que estiver em `regras-por-cliente.md` para aquele cliente.
+
+**Números (decisão do Douglas em 11/12/2026): só quando melhoraram.**
+- Pode entrar no máximo 1 ou 2 números, e só se melhoraram contra a semana anterior **e** contra
+  a média de 30 dias da otimização. Melhora dentro da oscilação normal (veredito `OSCILAÇÃO`,
+  `volume pequeno, conclusão fraca`, `sem base`) não entra.
+- Número de lead/conversa só se vier da fonte que o cliente reconhece (planilha ou CRM dele); se
+  for só "resultado" da Meta, preferir não usar. Ver [[padrao-metricas-leads-dashboard]].
+- Semana ruim: o resumo sai só com ações, sem justificar ausência de número.
+- Nunca número de semana com medição quebrada (ver `regras-por-cliente.md` e a seção
+  "Conferir na próxima revisão").
+
+**Pendência do cliente (decisão do Douglas): cobrar em tom leve.** Se uma ação depende do
+cliente (foto, vídeo, aprovação, acesso, resposta, estoque), fechar o resumo com
+"Pra seguir avançando, precisamos de: ...". Sem cobrança de prazo, sem culpa, uma linha por item.
+Só entra pendência que o Douglas de fato pediu ao cliente; se não houver registro de que foi
+pedida, listar em "Cortado" com a pergunta "isso já foi pedido a ele?".
+
+### 4. Formato do texto (WhatsApp)
+
+```
+Oi, <primeiro nome do destinatário>! Resumo da semana de <dd/mm> a <dd/mm> na <nome do cliente>:
+
+*O que fizemos*
+• ...
+• ...
+
+*Em acompanhamento*
+• ...
+
+*Pra seguir avançando, precisamos de:*
+• ...
+
+<assinatura>
+```
+
+- 5 a 10 linhas no total. Seções vazias somem (sem "Em acompanhamento" se não houver nada).
+- Negrito do WhatsApp com `*um asterisco*`, bullet `•`. Sem emoji, sem hashtag, sem markdown de
+  título.
+- Assinatura pela agência de `clientes.json`: `Douglas | The New Ads` ou `Douglas | Tubarão Ads`.
+  Cliente da Tubarão Ads nunca vê "The New Ads".
+- Tom: primeira pessoa do plural, concreto, sem "seguimos firmes", "com muito carinho",
+  "estamos sempre buscando". **Nunca travessão (—).**
+- Destinatário sem nome em `clientes.json`: começar com "Oi!" e marcar no fim pro Douglas
+  preencher.
+- Cliente com `grupo` igual (ex.: as 3 Sapatarias): um texto só, uma seção por unidade, se o
+  `destinatario` for o mesmo.
+
+### 5. Revisar, salvar e mostrar
+
+1. Reler cada texto procurando: travessão, número sem regra 3 cumprida, palavra da regra 4,
+   promessa. Corrigir antes de mostrar.
+2. Salvar cada rascunho em `clientes/<pasta>/relatorios/resumo-semanal/AAAA-MM-DD.md` (data =
+   último dia do período), criando a pasta se não existir. Dentro do arquivo: o texto pronto no
+   topo e, abaixo de uma linha `---`, a seção **Cortado** com o que ficou de fora e por quê.
+3. Mostrar no chat, cliente por cliente: o texto pronto em bloco de código (pra copiar sem
+   quebrar o negrito) e, logo abaixo, "Cortado: ..." em uma ou duas linhas.
+4. No fim: clientes sem nada na semana (dizer, não inventar resumo), pastas do gestor fora do
+   cadastro e destinatários sem nome.
+
+O Douglas revisa. Correção dele que vale pra sempre ("nunca fala X pra esse cliente") entra
+em `regras-por-cliente.md` no mesmo momento, com a data.
+
+## Cliente novo ou que saiu
+
+- Novo: adicionar em `clientes.json` (ver `carteira.json` da otimização e a pasta do gestor).
+- Saiu (churn): `ativo: false` no mesmo dia. Resumo nunca é gerado nem citado pra ex-cliente.
