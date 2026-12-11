@@ -3,7 +3,7 @@
 Ler inteiro antes de escrever qualquer resumo. Correção do Douglas que vale pra sempre entra
 aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md, não aqui.
 
-## Todos da Tubarão Ads (Aline Paixão, Fisiolaser, Suítes Meu Farol)
+## Todos da Tubarão Ads (Aline Paixão, Fisiolaser, Suítes Meu Farol, Chocolate da Zeza)
 - Nunca citar The New Ads, thenewads.com.br nem outro cliente
   da TNA. (11/12/2026)
 
@@ -33,11 +33,8 @@ aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md
   (memória grupo-confianca-relatorio-regras)
 
 ## Sapataria do Futuro (Anália, Nações, Tietê)
-- A Renita é dona das 3: um texto só com uma seção por unidade.
+- A Renita é dona das 3: um texto só com uma seção por unidade, no privado. Bennu Print também é
+  dela, mas sai em texto separado.
 - Monitor de atendimento do WhatsApp pode ser citado pra Renita (ela pediu), nunca com nota de
   funcionário ou unidade no resumo.
 - Não confundir números de WhatsApp das lojas. (memória whatsapp-numeros-lojas-confundiveis)
-
-## Fabioli Ferreira
-- Cliente é a esposa do Douglas: confirmar com ele se quer resumo pra ela antes de gerar o
-  primeiro.

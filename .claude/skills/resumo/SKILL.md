@@ -153,8 +153,12 @@ pedida, listar em "Cortado" com a pergunta "isso já foi pedido a ele?".
   nunca vê "The New Ads" em nenhuma parte do texto.
 
 **Canal (`canal` em `clientes.json`)**
-- `privado`: vai pro WhatsApp do dono. Abre com "Oi, <destinatario>!".
-- `grupo`: vai pro grupo do cliente, onde a equipe lê. Abre com "Oi, pessoal!". Cuidado extra:
+- `privado`: vai pro WhatsApp de quem está em `destinatario`. Abre com "Oi, <destinatario>!".
+  Os clientes da Tubarão Ads (e a Zeza) vão pro Igor, sócio da Tubarão: abre com "Oi, Igor!" e
+  o texto passa pelo mesmo filtro, porque ele pode repassar ao cliente.
+- `nenhum`: não gera resumo (Fabioli, decisão de 11/12/2026).
+- `grupo`: vai pro grupo do cliente, onde a equipe lê. Abre com "Oi, <destinatario>!" (ex.:
+  "Oi, equipe!", "Oi, Jéssica e Allan!") ou "Oi, pessoal!" se estiver vazio. Cuidado extra:
   nada que exponha funcionário ou unidade (atendimento, nota, demora pra responder lead),
   nada de valor financeiro, e a pendência é pedida ao grupo, nunca a uma pessoa pelo nome.
   Assunto que só o dono deve saber vai pra "Cortado" com a observação "só no privado".
