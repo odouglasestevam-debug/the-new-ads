@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa do Claude comercial Entretec</title>
+<meta name="claude:search" content="Mapa de projeto de uma implementação de IA no comercial de uma empresa de eventos. Mostra num diagrama como os sistemas de vendas, um intermediário de acesso, as máquinas da gestora e dos vendedores e as automações de servidor se ligam. Traz tabelas de demandas, quem vê o quê, régua de follow-up, fases e pendências. Parecido com um blueprint ou documento de arquitetura de projeto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: documento de projeto pra ler e decidir, tom de engenharia
+   IDEA a planta de um sistema, como um blueprint de projeto entregue ao cliente
+   PICTURE diagrama do fluxo: sistemas da Entretec, intermediário, 3 máquinas e o servidor 24h
+   COLOUR fundo branco, tinta azul-marinho Entretec #1C1C56, roxo #8D00D4 pro que é novo, cinza frio de apoio
+   TYPE Montserrat 700 títulos + Inter texto
+   LAYOUT faixa azul com título e conclusão, diagrama largo logo abaixo, seções em tabelas; no celular empilha e o diagrama rola de lado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e26);--ink:light-dark(#1c1c56,#e9e8f6);--sub:light-dark(#55557a,#a9a8c8);--line:light-dark(#dcdcea,#2a2a52);--soft:light-dark(#f4f3fa,#17173a);--acc:light-dark(#8d00d4,#c07bff);--band:light-dark(#1c1c56,#17173a);--ok:light-dark(#0a7a4b,#5fd49b);--warn:light-dark(#a35a00,#ffb75e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top p{max-width:68ch;color:#d9d8f0;font-size:17px;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:26px}
+.figs div{border-top:2px solid #8d00d4;padding-top:8px}
+.figs b{display:block;font:700 clamp(24px,3vw,32px)/1.1 Montserrat,sans-serif;color:#fff}
+.figs span{font-size:14px;color:#c9c8e6}
+.scroll{overflow-x:auto}
+figure{margin:0}
+.dia{min-width:760px;width:100%;height:auto;display:block;color:var(--ink)}
+.dia text{font:500 13px Inter,sans-serif;fill:currentColor}
+.dia .t{font:700 14px Montserrat,sans-serif}
+.dia .s{fill:var(--sub);font-size:12px}
+.dia .box{fill:var(--bg);stroke:currentColor;stroke-width:1.4}
+.dia .new{fill:color-mix(in srgb,var(--acc) 10%,var(--bg));stroke:var(--acc);stroke-width:2}
+.dia .zone{fill:var(--soft);stroke:none}
+.dia .ar{stroke:currentColor;stroke-width:1.4;fill:none}
+.dia .arn{stroke:var(--acc);stroke-width:2;fill:none}
+figcaption{color:var(--sub);font-size:14px;margin-top:10px;max-width:80ch}
+section+section{border-top:1px solid var(--line)}
+p{max-width:72ch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--sub);font-size:14px;border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td:first-child{font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.bd{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.wt{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.rule{display:grid;gap:8px}
+.rule div{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:12px}
+.rule i{display:block;height:28px;border-radius:4px;background:var(--acc);font:600 13px/28px Inter;color:#fff;padding-left:10px;font-style:normal;white-space:nowrap}
+.rule span{font-weight:600;white-space:nowrap}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.phase>div{background:var(--soft);border-radius:8px;padding:18px}
+.phase h3{font-size:18px;margin-bottom:8px}
+.phase ul,.list{margin:0;padding-left:18px}
+.phase li,.list li{margin-bottom:6px}
+.note{color:var(--sub);font-size:14px}
+footer{color:var(--sub);font-size:13px}
+@media(max-width:820px){.two,.phase{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--sub);text-align:left}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <h1>Claude no comercial da Entretec: mapa do projeto</h1>
+  <p>Cada pessoa do comercial ganha um Claude com o contexto de venda da Entretec. A Jéssica vê tudo e audita. Os lembretes de follow-up e de datas próximas caem no Google Agenda e no WhatsApp de cada vendedor, gerados por uma automação que roda sozinha todo dia.</p>
+  <div class="figs">
+    <div><b>3</b><span>máquinas: Jéssica e 2 vendedores</span></div>
+    <div><b>2</b><span>sistemas lidos: MeEventos e MeChat</span></div>
+    <div><b>1</b><span>intermediário que guarda as chaves</span></div>
+    <div><b>10</b><span>demandas do briefing cobertas</span></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>Como as peças se ligam</h2>
+  <figure>
+    <div class="scroll">
+    <svg class="dia" viewBox="0 0 1000 540" role="img" aria-label="MeEventos e MeChat passam pelo intermediário, que entrega tudo à Jéssica e só os dados de cada um aos vendedores; uma automação diária lê o MeEventos e cria lembretes no Google Agenda e no WhatsApp.">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+        <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8d00d4"/></marker>
+      </defs>
+      <rect class="zone" x="10" y="355" width="980" height="175" rx="10"/>
+      <text class="s" x="26" y="380">Servidor, roda sozinho todo dia (n8n)</text>
+
+      <rect class="box" x="30" y="60" width="180" height="70" rx="8"/>
+      <text class="t" x="46" y="90">MeEventos</text><text class="s" x="46" y="112">orçamentos, datas, vendedor</text>
+      <rect class="box" x="30" y="190" width="180" height="70" rx="8"/>
+      <text class="t" x="46" y="220">MeChat</text><text class="s" x="46" y="242">conversas do WhatsApp</text>
+
+      <rect class="new" x="320" y="105" width="220" height="110" rx="8"/>
+      <text class="t" x="338" y="138">Intermediário TNA</text>
+      <text class="s" x="338" y="162">guarda a chave da empresa</text>
+      <text class="s" x="338" y="182">um token por pessoa</text>
+      <text class="s" x="338" y="202">filtra por vendedor</text>
+
+      <rect class="new" x="320" y="265" width="220" height="60" rx="8"/>
+      <text class="t" x="338" y="291">Base de venda central</text>
+      <text class="s" x="338" y="311">serviços, preço, processo</text>
+
+      <rect class="box" x="680" y="30" width="290" height="80" rx="8"/>
+      <text class="t" x="698" y="60">Claude da Jéssica</text>
+      <text class="s" x="698" y="82">vende + vê tudo, audita e classifica</text>
+      <rect class="box" x="680" y="135" width="290" height="62" rx="8"/>
+      <text class="t" x="698" y="162">Claude do vendedor 1</text><text class="s" x="698" y="182">só os clientes dele</text>
+      <rect class="box" x="680" y="222" width="290" height="62" rx="8"/>
+      <text class="t" x="698" y="249">Claude do vendedor 2</text><text class="s" x="698" y="269">só os clientes dele</text>
+
+      <path class="ar" d="M210 95H260V140H318" marker-end="url(#a)"/>
+      <path class="ar" d="M210 225H260V180H318" marker-end="url(#a)"/>
+      <path class="arn" d="M540 130H610V70H678" marker-end="url(#b)"/>
+      <path class="arn" d="M540 160H678" marker-end="url(#b)"/>
+      <path class="arn" d="M540 190H610V253H678" marker-end="url(#b)"/>
+      <text x="572" y="62">tudo</text><text x="560" y="152">só os dele</text><text x="560" y="245">só os dele</text>
+      <path class="ar" d="M540 305H640V284" stroke-dasharray="4 4"/>
+      <text class="s" x="560" y="345">só leitura, atualiza as 3 máquinas</text>
+
+      <rect class="new" x="320" y="400" width="220" height="100" rx="8"/>
+      <text class="t" x="338" y="430">Rotina diária 7h</text>
+      <text class="s" x="338" y="454">orçamentos abertos por data</text>
+      <text class="s" x="338" y="474">régua de follow-up</text>
+      <text class="s" x="338" y="494">quem não teve contato</text>
+      <path class="ar" d="M120 130V450H318" marker-end="url(#a)"/>
+      <text x="132" y="440">lê todo dia</text>
+
+      <rect class="box" x="680" y="395" width="135" height="56" rx="8"/>
+      <text class="t" x="694" y="420">Google Agenda</text><text class="s" x="694" y="439">evento + aviso</text>
+      <rect class="box" x="835" y="395" width="135" height="56" rx="8"/>
+      <text class="t" x="849" y="420">WhatsApp</text><text class="s" x="849" y="439">resumo do dia</text>
+      <rect class="box" x="680" y="466" width="290" height="50" rx="8"/>
+      <text class="t" x="694" y="489">Follow-up ao cliente</text><text class="s" x="694" y="507">template do MeChat, vendedor aprova</text>
+      <path class="arn" d="M540 425H678" marker-end="url(#b)"/>
+      <path class="arn" d="M610 425V375H902V393" marker-end="url(#b)"/>
+      <path class="arn" d="M540 480H610V491H678" marker-end="url(#b)"/>
+    </svg>
+    </div>
+    <figcaption>Roxo é o que será construído. A chave do MeEventos e do MeChat nunca fica na máquina de ninguém: cada Claude pede os dados ao intermediário, que só devolve o que aquela pessoa pode ver.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Cada demanda do briefing tem lugar certo</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Demanda</th><th>Como resolve</th><th>Onde</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr><td>Mapear datas próximas</td><td>Orçamentos abertos ordenados pela data do evento, em faixas de até 15, 30 e 60 dias</td><td>Rotina diária + Claude da Jéssica</td><td><span class="tag ok">base pronta</span></td></tr>
+      <tr><td>Alertar o vendedor</td><td>Evento no Google Agenda com o vendedor convidado, aviso no celular, e resumo no WhatsApp às 7h</td><td>Rotina diária</td><td><span class="tag bd">construir</span></td></tr>
+      <tr><td>Lembrar o follow-up</td><td>Quanto mais perto a data, menor o prazo sem contato. Some da agenda quando o vendedor registra o retorno no MeEventos</td><td>Rotina diária</td><td><span class="tag bd">construir</span></td></tr>
+      <tr><td>Follow-up automático</td><td>Mensagem por template do MeChat. Começa com o vendedor aprovando cada envio</td><td>Servidor</td><td><span class="tag ok">base em teste</span></td></tr>
+      <tr><td>Treinar a IA na venda</td><td>Base central com serviços, processo de venda, objeções e perfil da agência de eventos</td><td>Base central</td><td><span class="tag wt">depende de material</span></td></tr>
+      <tr><td>Treinar vendedores</td><td>Claude simula uma agência pedindo orçamento e pergunta sobre os serviços</td><td>Claude de cada um</td><td><span class="tag bd">construir</span></td></tr>
+      <tr><td>Acompanhar atendimento</td><td>Revisão no dia seguinte do que faltou em cada conversa. Tempo real fica pra fase 2</td><td>Claude da Jéssica</td><td><span class="tag bd">construir</span></td></tr>
+      <tr><td>Classificar Ruim, Bom, Ótimo</td><td>Checklist sim ou não com o trecho da conversa; a nota é conta, não opinião da IA</td><td>Só no Claude da Jéssica</td><td><span class="tag ok">modelo pronto</span></td></tr>
+      <tr><td>Relatório de atendimento</td><td>Por vendedor e por semana, com perdas e oportunidades. Cada vendedor vê o próprio</td><td>Claude de cada um</td><td><span class="tag ok">modelo pronto</span></td></tr>
+      <tr><td>Ajudar na precificação</td><td>Tabela de referência montada do histórico de orçamentos e eventos fechados, aprovada pela Jéssica</td><td>Base central</td><td><span class="tag wt">tabela a montar</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">"Base pronta" e "modelo pronto" são peças que a TNA já roda hoje, na Entretec ou em outro cliente, e serão adaptadas.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Quem vê o quê</h2>
+    <table class="stack">
+      <thead><tr><th>Pessoa</th><th>Dados</th><th>Pode</th></tr></thead>
+      <tbody>
+        <tr><td>Jéssica</td><td>Todos os orçamentos e conversas</td><td>Vender, auditar, classificar, relatório geral, alterar a base de venda</td></tr>
+        <tr><td>Vendedor 1</td><td>Só os orçamentos e conversas dele</td><td>Vender, consultar preço, treinar, ver o próprio relatório</td></tr>
+        <tr><td>Vendedor 2</td><td>Só os orçamentos e conversas dele</td><td>Vender, consultar preço, treinar, ver o próprio relatório</td></tr>
+      </tbody>
+    </table>
+    <p class="note">O que cada vendedor ensina ao Claude dele fica só como preferência pessoal. Preço e regra comercial só mudam na base central.</p>
+  </div>
+  <div>
+    <h2>Régua de follow-up</h2>
+    <p>Prazo máximo sem contato, pela distância até o evento:</p>
+    <div class="rule">
+      <div><span>até 15 dias</span><i style="width:100%">a cada 2 dias</i></div>
+      <div><span>16 a 30 dias</span><i style="width:62%">a cada 4 dias</i></div>
+      <div><span>31 a 60 dias</span><i style="width:36%">semanal</i></div>
+      <div><span>mais de 60</span><i style="width:22%">quinzenal</i></div>
+    </div>
+    <p class="note">Ponto de partida. Os prazos finais saem do histórico: em quantos dias antes do evento a Entretec costuma fechar.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Em três fases, começando pelo diagnóstico</h2>
+  <div class="phase">
+    <div><h3>0. Diagnóstico</h3><ul>
+      <li>Orçamentos abertos: quantos têm data, follow-up e evento em menos de 30 dias</li>
+      <li>Auditoria dos últimos 15 dias de atendimento</li>
+      <li>Tabela de preço de referência a partir do histórico</li>
+    </ul></div>
+    <div><h3>1. Implantação</h3><ul>
+      <li>Intermediário com acesso por pessoa</li>
+      <li>Claude nas 3 máquinas com a base central</li>
+      <li>Rotina diária: Google Agenda e WhatsApp</li>
+      <li>Classificação e relatórios</li>
+      <li>Precificação e treinamento</li>
+    </ul></div>
+    <div><h3>2. Evolução</h3><ul>
+      <li>Follow-up automático sem aprovação, depois de validado</li>
+      <li>Acompanhamento durante o atendimento</li>
+      <li>Skill nova conforme o uso</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>O que precisamos da Jéssica</h2>
+    <ul class="list">
+      <li>E-mail do Google Agenda e WhatsApp dos 2 vendedores e da Jéssica</li>
+      <li>Qual conta Google será dona da agenda de follow-ups</li>
+      <li>Material de venda que já existe: apresentação, catálogo, respostas padrão</li>
+      <li>Computador de cada um (Windows ou Mac) e se já têm plano do Claude</li>
+      <li>Confirmar o que significa "eventos pastéis" no briefing</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Combinados antes de ligar</h2>
+    <ul class="list">
+      <li>Vendedor finaliza a conversa no MeChat ao terminar. Hoje 94 das 100 mais recentes estão abertas, o que distorce a classificação</li>
+      <li>Todo orçamento nasce com a data do evento preenchida</li>
+      <li>Retorno feito é registrado no MeEventos, senão o lembrete volta no dia seguinte</li>
+      <li>Achado extra: o MeEventos avisa que os e-mails saem sem servidor próprio. Se as propostas vão por ali, podem cair no spam das agências</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Mapa de projeto preparado pela The New Ads para a Entretec, dezembro de 2026. Prazos da régua e escopo das fases são proposta inicial, a fechar com a Jéssica.</div></footer>
+
+</body>
+</html>
