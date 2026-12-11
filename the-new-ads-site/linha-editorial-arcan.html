@@ -9,23 +9,23 @@
 <link rel="icon" href="/logos/arcan-lobo.png" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --black:#141716;
-  --dark:#252d29;
-  --ink:#252621;
-  --muted:#66675f;
+  --black:#0A0A0A;
+  --dark:#0A0A0A;
+  --ink:#0A0A0A;
+  --muted:#6B6B67;
   --line:#e6e6df;
   --soft:#f5f5f0;
   --paper:#ffffff;
-  --accent:#b64220;
-  --accent-d:#913217;
-  --accent-l:#e2774f;
-  --peach:#f5dbc7;
-  --lime:#e4edb9;
-  --display:'Barlow Condensed','Arial Narrow',sans-serif;
-  --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --accent:#0A0A0A;
+  --accent-d:#000000;
+  --accent-l:#8F8F8A;
+  --peach:#F2F2F2;
+  --lime:#d6d6d1;
+  --display:'Archivo','Arial',sans-serif;
+  --body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
   --wrap:min(1120px, 100% - 48px);
 }
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ a{color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 ::selection{background:var(--accent);color:#fff}
 .wrap{width:var(--wrap);margin:0 auto}
-h1,h2,h3,h4{font-family:var(--display);text-transform:uppercase;line-height:1;margin:0;letter-spacing:.01em}
+h1,h2,h3,h4{font-family:var(--display);font-stretch:112%;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.01em}
 p{margin:0}
 strong{font-weight:700}
 
@@ -299,6 +299,30 @@ footer img{width:118px;opacity:.75}
   .cal td.ins{width:auto;font-size:13.5px}
   .cal td.ins::before{content:"Insumo: ";font-weight:700;color:var(--ink)}
 }
+.atalhos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.atalho{display:flex;flex-direction:column;padding:12px 18px;border:1px solid rgba(255,255,255,.28);border-radius:8px;color:#fff;text-decoration:none;min-width:190px}
+.atalho b{font-size:15px;font-stretch:112%;text-transform:uppercase;letter-spacing:.02em}
+.atalho span{font-size:13px;color:rgba(255,255,255,.62)}
+.atalho:hover{background:#fff;color:#0A0A0A}.atalho:hover span{color:#6B6B67}
+.grade-real{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+.grade-real img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.carro{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.carro-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.carro-head .data{font-weight:800;font-size:20px;font-stretch:112%}
+.carro-head .data small{display:block;font-size:12px;font-weight:500;color:var(--muted);font-stretch:100%}
+.carro-head h3{font-size:clamp(18px,2.2vw,24px);flex:1;min-width:220px}
+.carro-head .fx{display:inline-block;font-size:11px;letter-spacing:.08em;background:#0A0A0A;color:#fff;padding:3px 7px;border-radius:4px;margin-right:10px;vertical-align:middle}
+.carro-meta{font-size:13px;color:var(--muted)}
+.slides{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.slides img{width:min(260px,70vw);aspect-ratio:4/5;object-fit:cover;flex:none;scroll-snap-align:start;border-radius:4px;border:1px solid var(--line)}
+.leg{margin-top:10px;font-size:14.5px;color:var(--muted)}
+.leg summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.leg p{margin:8px 0 0}
+.confirmar{border:2px solid #0A0A0A;border-radius:12px;padding:20px 22px;margin:26px 0;background:var(--paper)}
+.confirmar h3{font-size:20px;margin-bottom:10px}
+.confirmar ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.banco{margin-top:10px}
+.banco summary{cursor:pointer;font-weight:700;font-size:15px;padding:10px 0}
 </style>
 </head>
 <body>
@@ -307,11 +331,17 @@ footer img{width:118px;opacity:.75}
   <div class="wrap">
     <div class="hero-top">
       <img src="/logos/arcan-marca.png" alt="Arcan TCG" width="223" height="189" />
-      <p class="hero-tag">Versão 1 · dezembro de 2026<br />Posts estáticos do Instagram</p>
+      <p class="hero-tag">Versão 2 · 11/12/2026<br />Posts estáticos do Instagram</p>
     </div>
     <p class="eyebrow">Linha editorial · Instagram</p>
     <h1>Como a Arcan aparece no feed</h1>
     <p class="lede">A Arcan vende por três canais. O Instagram é a porta que leva para eles. Este documento define sobre o que a Arcan fala, com que voz, em que ritmo e com que cara.</p>
+
+    <div class="atalhos">
+      <a class="atalho" href="#calendario"><b>Dezembro</b><span>os 4 carrosséis prontos</span></a>
+      <a class="atalho" href="/manual-arcan"><b>Manual de marca</b><span>abrir no navegador</span></a>
+      <a class="atalho" href="/arcan/manual-de-marca-arcan.pdf"><b>Manual em PDF</b><span>para baixar</span></a>
+    </div>
 
     <div class="canais">
       <div class="canal">
@@ -346,6 +376,7 @@ footer img{width:118px;opacity:.75}
     <a href="#legenda">Legenda</a>
     <a href="#regras">Regras</a>
     <a href="#calendario">Dezembro</a>
+    <a href="/manual-arcan">Manual de marca</a>
     <a href="#medir">Medir</a>
     <a href="#comecar">Para começar</a>
   </div>
@@ -563,7 +594,7 @@ footer img{width:118px;opacity:.75}
       <span class="sec-num">04</span>
       <div>
         <h2>Ritmo da semana</h2>
-        <p>4 posts fixos por semana, mais 1 em cada dia de live.</p>
+        <p>O ritmo ideal: 4 posts fixos por semana, mais 1 em cada dia de live. Em dezembro o perfil começa com 4 carrosséis no mês e sobe conforme a produção de fotos acompanhar.</p>
       </div>
     </div>
     <div class="semana">
@@ -599,45 +630,34 @@ footer img{width:118px;opacity:.75}
       <span class="sec-num">05</span>
       <div>
         <h2>Padrão visual</h2>
-        <p>Parte da identidade que já está no site da loja, mais a logo do lobo. Cada pilar tem um fundo, para a grade do perfil ficar legível de longe.</p>
+        <p>Tudo parte da logo: preto e branco, como o lobo. O detalhe completo está no <a href="/manual-arcan">manual de marca</a> (<a href="/arcan/manual-de-marca-arcan.pdf">PDF</a>).</p>
       </div>
     </div>
 
     <div class="visual">
       <div>
-        <div class="perfil" role="img" aria-label="Simulação da grade do perfil da Arcan com os posts de dezembro, cada pilar com seu fundo">
+        <div class="perfil">
           <div class="perfil-top">
-            <span class="av"><img src="/logos/arcan-lobo.png" alt="" /></span>
-            <div><b>Arcan TCG</b><span>simulação da grade, fim de dezembro</span></div>
+            <span class="av"><img src="/arcan/manual/img/avatar-perfil.jpg" alt="" style="width:44px;border-radius:50%" /></span>
+            <div><b>Arcan TCG</b><span>as capas de dezembro, na ordem do feed</span></div>
           </div>
-          <div class="grade">
-            <div class="tile t-tcg"><span class="selo">Guia TCG</span><div class="ph carta">foto real</div><h4>Como identificar carta falsa</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-            <div class="tile t-leilao"><span class="selo">Leilão</span><div class="ph">fotos reais</div><h4>2026 em números</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-            <div class="tile t-poke"><span class="selo">Pokémon</span><div class="ph carta">foto real</div><h4>Sua melhor carta de 2026?</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-            <div class="tile t-live"><span class="selo">Ao vivo</span><div class="ph">destaques</div><h4>Live hoje na Jamble</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-            <div class="tile t-tcg"><span class="selo">Guia TCG</span><div class="ph">foto real</div><h4>Nacional, JP ou US?</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-            <div class="tile t-leilao"><span class="selo">Leilão</span><div class="ph">fotos reais</div><h4>Prévia do leilão</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-            <div class="tile t-poke"><span class="selo">Pokémon</span><div class="ph carta">foto real</div><h4>Delibird, o Pokémon do Natal</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-            <div class="tile t-loja"><span class="selo">Loja</span><div class="ph">foto do produto</div><h4>Última chamada pro Natal</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-            <div class="tile t-tcg"><span class="selo">Guia TCG</span><div class="ph">foto real</div><h4>Como guardar suas cartas</h4><img class="lobo" src="/logos/arcan-lobo.png" alt="" /></div>
-          </div>
+          <div class="grade grade-real"><img src="/arcan/dezembro/01-presentes-de-natal/01.jpg" alt="Capa: Presentes de Natal" loading="lazy" /><img src="/arcan/dezembro/02-blister-box-ou-etb/01.jpg" alt="Capa: Blister, box ou ETB?" loading="lazy" /><img src="/arcan/dezembro/03-como-funciona-o-leilao/01.jpg" alt="Capa: Como funciona o leilão" loading="lazy" /><img src="/arcan/dezembro/04-charizard/01.jpg" alt="Capa: O dragão que não é dragão" loading="lazy" /></div>
         </div>
-        <p class="legenda-grade">Simulação. Nos posts de verdade, o espaço tracejado é a foto real da carta ou do produto.</p>
+        <p class="legenda-grade">Artes reais de dezembro. Um post de fundo branco, um de fundo preto: na grade vira um xadrez.</p>
       </div>
 
       <div>
         <div class="fundos">
-          <div class="fundo"><span class="sw" style="background:var(--dark)"></span><div><h4>Leilões e lives: escuro, lobo em branco</h4><p><code>#252d29</code> ou o preto da logo, acento ferrugem <code>#b64220</code></p></div></div>
-          <div class="fundo"><span class="sw" style="background:var(--peach)"></span><div><h4>Loja: produto em fundo pêssego</h4><p><code>#f5dbc7</code>, o mesmo da página de produto do site, acento ferrugem</p></div></div>
-          <div class="fundo"><span class="sw" style="background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)"></span><div><h4>Universo Pokémon: claro, carta em destaque</h4><p><code>#f5f5f0</code>, acento lima <code>#e4edb9</code></p></div></div>
-          <div class="fundo"><span class="sw" style="background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)"></span><div><h4>Universo TCG: branco, cara de guia</h4><p><code>#ffffff</code>, texto grafite <code>#252621</code>, acento ferrugem</p></div></div>
+          <div class="fundo"><span class="sw" style="background:#0A0A0A"></span><div><h4>Preto</h4><p><code>#0A0A0A</code>, texto branco e cinza <code>#8F8F8A</code></p></div></div>
+          <div class="fundo"><span class="sw" style="background:#F2F2F2;box-shadow:inset 0 0 0 1px var(--line)"></span><div><h4>Branco</h4><p><code>#F2F2F2</code>, texto preto e cinza <code>#6B6B67</code></p></div></div>
         </div>
         <ul class="specs">
-          <li><b>Selo do pilar</b> no canto superior de todo post: LEILÃO, LOJA, AO VIVO, POKÉMON, GUIA TCG</li>
-          <li><b>Tipografia:</b> Barlow Condensed nos títulos, em caixa alta. Manrope no texto. São as do site</li>
-          <li><b>Tamanho:</b> 1080 x 1350 (4:5). Título e informação principal longe das bordas, porque a grade do perfil corta as laterais</li>
-          <li><b>Logo:</b> lobo pequeno no rodapé de todo post. Grande só em post institucional</li>
-          <li><b>Foto:</b> sempre a carta ou o produto real da Arcan, com luz boa e fundo neutro. Nunca arte oficial baixada da internet e nunca carta ou produto gerado por IA: o cliente compra o que vê</li>
+          <li><b>Feed alternado:</b> um post de fundo preto, um de fundo branco. Antes de publicar, olhar o último post</li>
+          <li><b>A única cor do post é a do produto.</b> Sem cor de destaque, brilho, degradê ou neon. O destaque é a etiqueta invertida</li>
+          <li><b>Arte limpa:</b> sem selo de pilar, contador de slide, endereço do site ou logo nos cantos. A logo aparece só no fechamento do carrossel</li>
+          <li><b>Tipografia:</b> Archivo, a mesma família do lettering da logo. Larga e em caixa alta no título</li>
+          <li><b>Tamanho:</b> 1080 x 1350 (4:5), com margem nas laterais porque a grade do perfil corta as bordas</li>
+          <li><b>Foto:</b> sempre a carta ou o produto real da Arcan. Nunca arte oficial baixada da internet e nunca imagem gerada por IA: o cliente compra o que vê</li>
           <li><b>Texto na capa:</b> no máximo 12 palavras</li>
         </ul>
       </div>
@@ -708,12 +728,45 @@ footer img{width:118px;opacity:.75}
     <div class="sec-head">
       <span class="sec-num">08</span>
       <div>
-        <h2>Calendário de dezembro</h2>
-        <p>Começa pelos três fixados e usa o Natal para puxar a loja. Além da tabela, um post "Live hoje" em cada dia de live.</p>
+        <h2>Dezembro: 4 carrosséis</h2>
+        <p>Prontos para postar, com preço e estoque conferidos na loja. Um de cada pilar de conteúdo, alternando fundo branco e preto. Arraste os slides para o lado.</p>
       </div>
     </div>
-    <table class="cal">
-      <thead><tr><th>Data</th><th>Pilar</th><th>Pauta</th><th>Insumo</th></tr></thead>
+    
+    <article class="carro">
+      <div class="carro-head"><span class="data">04/12<small>sexta</small></span><span class="chip c-loja">Loja</span><h3>Presentes de Natal</h3><span class="carro-meta">fundo branco · 8 slides</span></div>
+      <div class="slides"><img src="/arcan/dezembro/01-presentes-de-natal/01.jpg" alt="Presentes de Natal, slide 1" loading="lazy" /><img src="/arcan/dezembro/01-presentes-de-natal/02.jpg" alt="Presentes de Natal, slide 2" loading="lazy" /><img src="/arcan/dezembro/01-presentes-de-natal/03.jpg" alt="Presentes de Natal, slide 3" loading="lazy" /><img src="/arcan/dezembro/01-presentes-de-natal/04.jpg" alt="Presentes de Natal, slide 4" loading="lazy" /><img src="/arcan/dezembro/01-presentes-de-natal/05.jpg" alt="Presentes de Natal, slide 5" loading="lazy" /><img src="/arcan/dezembro/01-presentes-de-natal/06.jpg" alt="Presentes de Natal, slide 6" loading="lazy" /><img src="/arcan/dezembro/01-presentes-de-natal/07.jpg" alt="Presentes de Natal, slide 7" loading="lazy" /><img src="/arcan/dezembro/01-presentes-de-natal/08.jpg" alt="Presentes de Natal, slide 8" loading="lazy" /></div>
+      <details class="leg"><summary>Legenda</summary><p>Vai dar Pokémon de presente e não sabe a diferença entre blister, box e ETB? Este guia é para você.</p><p>Separamos os presentes por faixa de preço, do blister de R$ 12,99 à booster box japonesa da coleção de 30 anos. Tudo original, lacrado e com estoque na loja.</p><p>Frete grátis para todo o Brasil, até 6x sem juros e 7 dias para devolver com o lacre intacto. O prazo de entrega aparece no checkout pelo CEP, então compre cedo para chegar antes do Natal.</p><p>Coleciona? Manda este post para quem vai te dar presente.</p><p>Tudo em arcantcg.com.br, link na bio.</p><p>#pokemontcg #pokemontcgbrasil #presentedenatal #colecionadorpokemon #cartaspokemon</p></details>
+    </article>
+    <article class="carro">
+      <div class="carro-head"><span class="data">09/12<small>quarta</small></span><span class="chip c-tcg">Guia TCG</span><h3>Blister, box ou ETB?</h3><span class="carro-meta">fundo preto · 8 slides</span></div>
+      <div class="slides"><img src="/arcan/dezembro/02-blister-box-ou-etb/01.jpg" alt="Blister, box ou ETB?, slide 1" loading="lazy" /><img src="/arcan/dezembro/02-blister-box-ou-etb/02.jpg" alt="Blister, box ou ETB?, slide 2" loading="lazy" /><img src="/arcan/dezembro/02-blister-box-ou-etb/03.jpg" alt="Blister, box ou ETB?, slide 3" loading="lazy" /><img src="/arcan/dezembro/02-blister-box-ou-etb/04.jpg" alt="Blister, box ou ETB?, slide 4" loading="lazy" /><img src="/arcan/dezembro/02-blister-box-ou-etb/05.jpg" alt="Blister, box ou ETB?, slide 5" loading="lazy" /><img src="/arcan/dezembro/02-blister-box-ou-etb/06.jpg" alt="Blister, box ou ETB?, slide 6" loading="lazy" /><img src="/arcan/dezembro/02-blister-box-ou-etb/07.jpg" alt="Blister, box ou ETB?, slide 7" loading="lazy" /><img src="/arcan/dezembro/02-blister-box-ou-etb/08.jpg" alt="Blister, box ou ETB?, slide 8" loading="lazy" /></div>
+      <details class="leg"><summary>Legenda</summary><p>Blister, box, ETB, mini box ou booster box? O nome da caixa não diz o que tem dentro.</p><p>Neste guia, cada formato com o que vem nele e quanto custa na Arcan hoje: do blister de R$ 12,99 à booster box japonesa da coleção de 30 anos.</p><p>Salva para consultar antes da próxima compra e manda para quem está começando a colecionar.</p><p>Todos os formatos em arcantcg.com.br, link na bio.</p><p>#pokemontcg #pokemontcgbrasil #colecionadorpokemon #cartaspokemon #tcgbrasil</p></details>
+    </article>
+    <article class="carro">
+      <div class="carro-head"><span class="data">15/12<small>terça</small></span><span class="chip c-leilao">Leilão</span><h3><span class="fx">Fixar no topo do perfil</span>Como funciona o leilão</h3><span class="carro-meta">fundo branco · 6 slides</span></div>
+      <div class="slides"><img src="/arcan/dezembro/03-como-funciona-o-leilao/01.jpg" alt="Como funciona o leilão, slide 1" loading="lazy" /><img src="/arcan/dezembro/03-como-funciona-o-leilao/02.jpg" alt="Como funciona o leilão, slide 2" loading="lazy" /><img src="/arcan/dezembro/03-como-funciona-o-leilao/03.jpg" alt="Como funciona o leilão, slide 3" loading="lazy" /><img src="/arcan/dezembro/03-como-funciona-o-leilao/04.jpg" alt="Como funciona o leilão, slide 4" loading="lazy" /><img src="/arcan/dezembro/03-como-funciona-o-leilao/05.jpg" alt="Como funciona o leilão, slide 5" loading="lazy" /><img src="/arcan/dezembro/03-como-funciona-o-leilao/06.jpg" alt="Como funciona o leilão, slide 6" loading="lazy" /></div>
+      <details class="leg"><summary>Legenda</summary><p>Nunca entrou num leilão de cartas? Em 2 minutos você entende como funciona o da Arcan.</p><p>Leilão todo dia, em 2 grupos no WhatsApp e 3 turnos: manhã, tarde e noite. Quem tiver o maior lance no fechamento leva a carta e tem 7 dias para pagar.</p><p>Pagou, a carta fica guardada com a gente até você pedir o envio. Junta várias e paga um frete só.</p><p>Quer entrar no próximo? O link do grupo está na bio.</p><p>#pokemontcg #pokemontcgbrasil #leilaopokemon #cartaspokemon #colecionadorpokemon</p></details>
+    </article>
+    <article class="carro">
+      <div class="carro-head"><span class="data">21/12<small>segunda</small></span><span class="chip c-poke">Pokémon</span><h3>O dragão que não é dragão</h3><span class="carro-meta">fundo preto · 7 slides</span></div>
+      <div class="slides"><img src="/arcan/dezembro/04-charizard/01.jpg" alt="O dragão que não é dragão, slide 1" loading="lazy" /><img src="/arcan/dezembro/04-charizard/02.jpg" alt="O dragão que não é dragão, slide 2" loading="lazy" /><img src="/arcan/dezembro/04-charizard/03.jpg" alt="O dragão que não é dragão, slide 3" loading="lazy" /><img src="/arcan/dezembro/04-charizard/04.jpg" alt="O dragão que não é dragão, slide 4" loading="lazy" /><img src="/arcan/dezembro/04-charizard/05.jpg" alt="O dragão que não é dragão, slide 5" loading="lazy" /><img src="/arcan/dezembro/04-charizard/06.jpg" alt="O dragão que não é dragão, slide 6" loading="lazy" /><img src="/arcan/dezembro/04-charizard/07.jpg" alt="O dragão que não é dragão, slide 7" loading="lazy" /></div>
+      <details class="leg"><summary>Legenda</summary><p>Asas, cara de dragão e nenhum tipo Dragão. Charizard é Fogo e Voador desde 1996.</p><p>Só a Mega Evolução X muda isso: vira Fogo e Dragão. A Y continua Fogo e Voador. E na série Mega Evolução do TCG, os Mega voltaram como Pokémon ex.</p><p>E você, é time X ou time Y? Responde nos comentários.</p><p>Os boxes do Charizard estão em arcantcg.com.br, link na bio.</p><p>#pokemontcg #pokemontcgbrasil #charizard #megaevolucao #colecionadorpokemon</p></details>
+    </article>
+
+    <div class="confirmar">
+      <h3>Para o Lucas confirmar</h3>
+      <ul>
+        <li><b>Leilão (15/12):</b> turnos manhã, tarde e noite, todo dia · cobrança no WhatsApp privado com a lista e o valor, prazo de 7 dias · carta paga fica guardada sem prazo e várias vão num frete só · quem não paga depois de 3 cobranças sai e o aviso vai para os grupos: pode citar isso num post público?</li>
+        <li><b>Embalagens (09/12):</b> o blister de R$ 12,99 tem 1 pacote, e os maiores trazem carta promocional e moeda? O Treinador Avançado (ETB) nacional vem com 9 pacotes?</li>
+        <li><b>Presentes (04/12):</b> qual o prazo real de entrega até o Natal? Hoje o slide fala em "prazo no checkout pelo CEP, compre cedo"</li>
+      </ul>
+    </div>
+
+    <details class="banco">
+      <summary>Banco de pautas para os próximos meses</summary>
+      <table class="cal">
+      <thead><tr><th>Data sugerida</th><th>Pilar</th><th>Pauta</th><th>Insumo</th></tr></thead>
       <tbody>
         <tr class="semana-row"><td colspan="4">Abertura do perfil</td></tr>
         <tr><td class="data">03/12<small>quinta</small></td><td class="pil"><span class="chip c-leilao">Leilão</span></td><td><span class="fx">Fixado</span>Como funciona o leilão da Arcan</td><td class="ins">regras atuais confirmadas pelo Lucas</td></tr>
@@ -743,8 +796,8 @@ footer img{width:118px;opacity:.75}
         <tr><td class="data">29/12<small>terça</small></td><td class="pil"><span class="chip c-leilao">Leilão</span></td><td>2026 em números e as 5 cartas mais arrematadas do ano</td><td class="ins">planilha</td></tr>
         <tr><td class="data">30/12<small>quarta</small></td><td class="pil"><span class="chip c-tcg">TCG</span></td><td>Como identificar carta falsa</td><td class="ins">foto de carta original e falsa</td></tr>
       </tbody>
-    </table>
-    <p class="cal-nota">Sem post de loja em 25/12 e 01/01.</p>
+      </table>
+    </details>
   </div>
 </section>
 
