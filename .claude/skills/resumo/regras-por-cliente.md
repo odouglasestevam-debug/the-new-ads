@@ -4,7 +4,7 @@ Ler inteiro antes de escrever qualquer resumo. Correção do Douglas que vale pr
 aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md, não aqui.
 
 ## Todos da Tubarão Ads (Aline Paixão, Fisiolaser, Suítes Meu Farol)
-- Assinar `Douglas | Tubarão Ads`. Nunca citar The New Ads, thenewads.com.br nem outro cliente
+- Nunca citar The New Ads, thenewads.com.br nem outro cliente
   da TNA. (11/12/2026)
 
 ## Entretec

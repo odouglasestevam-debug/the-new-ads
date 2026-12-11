@@ -75,8 +75,11 @@ só com ações.
 ### 2. Transformar em texto de cliente
 
 Agrupar por tema, não por tarefa. Rotina repetida vira uma linha só:
-- "Revisão diária de orçamento e performance" x3 → "Acompanhamos a conta em 3 revisões na semana
-  (segunda, quarta e sexta)".
+- "Revisão diária de orçamento e performance" (qualquer quantidade) → "Fizemos o acompanhamento
+  diário da conta durante toda a semana". Nunca citar quantas revisões nem os dias de
+  otimização: o cliente leria que só se trabalhou naqueles dias. O ritmo de mudanças é 3 vezes
+  por semana porque mudança precisa de anúncio rodando pra mostrar efeito (e não há verba pra
+  mexer todo dia), mas isso é bastidor e não vai pro texto. (Douglas, 11/12/2026)
 - "Responder avaliações do Google" + "Fazer uma postagem no perfil do Google" → "Respondemos as
   avaliações e publicamos no perfil do Google da empresa".
 
@@ -130,7 +133,7 @@ pedida, listar em "Cortado" com a pergunta "isso já foi pedido a ele?".
 ### 4. Formato do texto (WhatsApp)
 
 ```
-Oi, <primeiro nome do destinatário>! Resumo da semana de <dd/mm> a <dd/mm> na <nome do cliente>:
+<abertura conforme o canal> Resumo da semana de <dd/mm> a <dd/mm> na <nome do cliente>:
 
 *O que fizemos*
 • ...
@@ -141,18 +144,24 @@ Oi, <primeiro nome do destinatário>! Resumo da semana de <dd/mm> a <dd/mm> na <
 
 *Pra seguir avançando, precisamos de:*
 • ...
-
-<assinatura>
 ```
 
 - 5 a 10 linhas no total. Seções vazias somem (sem "Em acompanhamento" se não houver nada).
 - Negrito do WhatsApp com `*um asterisco*`, bullet `•`. Sem emoji, sem hashtag, sem markdown de
   título.
-- Assinatura pela agência de `clientes.json`: `Douglas | The New Ads` ou `Douglas | Tubarão Ads`.
-  Cliente da Tubarão Ads nunca vê "The New Ads".
+- **Sem assinatura**: a mensagem já sai do número do Douglas. (11/12/2026) Cliente da Tubarão Ads
+  nunca vê "The New Ads" em nenhuma parte do texto.
+
+**Canal (`canal` em `clientes.json`)**
+- `privado`: vai pro WhatsApp do dono. Abre com "Oi, <destinatario>!".
+- `grupo`: vai pro grupo do cliente, onde a equipe lê. Abre com "Oi, pessoal!". Cuidado extra:
+  nada que exponha funcionário ou unidade (atendimento, nota, demora pra responder lead),
+  nada de valor financeiro, e a pendência é pedida ao grupo, nunca a uma pessoa pelo nome.
+  Assunto que só o dono deve saber vai pra "Cortado" com a observação "só no privado".
+- `null`: perguntar ao Douglas na primeira vez e gravar em `clientes.json`.
 - Tom: primeira pessoa do plural, concreto, sem "seguimos firmes", "com muito carinho",
   "estamos sempre buscando". **Nunca travessão (—).**
-- Destinatário sem nome em `clientes.json`: começar com "Oi!" e marcar no fim pro Douglas
+- Canal privado sem nome do dono em `clientes.json`: começar com "Oi!" e marcar no fim pro Douglas
   preencher.
 - Cliente com `grupo` igual (ex.: as 3 Sapatarias): um texto só, uma seção por unidade, se o
   `destinatario` for o mesmo.
