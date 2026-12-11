@@ -26,6 +26,9 @@ decidir enviar, isso vira uma etapa nova desta skill, combinada com ele.
 |---|---|
 | `clientes.json` | Quem recebe resumo: nome que aparece pro cliente, agência que assina, pasta local, pasta no gestor, nome na carteira da otimização, destinatário. |
 | `regras-por-cliente.md` | O que nunca dizer a cada cliente (assunto sensível, combinado, problema aberto). Ler sempre, inteiro. |
+| `registro/AAAA-Www.md` | Ações da semana por cliente, uma linha cada, gravadas pelas conversas. Fonte principal. Fora do Git. |
+| `registro/bruto/` | Cópia do que cada conversa fez, gravada pelo hook Stop (`scripts/registrar.py`). Rede de segurança. |
+| `scripts/sessoes.py` | Lista pedidos e ações das conversas do Claude num período. |
 
 ## Período
 
@@ -39,16 +42,35 @@ Anunciar o período em uma linha e seguir sem perguntar.
 
 Para cada cliente de `clientes.json` com `ativo: true`:
 
-**a) Revisões de otimização.** Ler todos os `.claude/skills/otimizacao/historico/AAAA-MM-DD.md`
-com data dentro do período. Do bloco do cliente, aproveitar só:
-- tabela **Aplicado** (o que de fato mudou na conta);
-- **Tarefas lançadas** que já foram concluídas;
-- **Conferir na próxima revisão**, só para saber o que está em acompanhamento.
+Fontes, na ordem de peso (decisão do Douglas, 11/12/2026): **o que foi feito aqui dentro do
+Claude é a base principal; o gestor de tarefas complementa.** Ação que está só no Claude entra;
+ação que está só no gestor entra também. Juntar as duas e tirar o que for repetido.
 
-Nunca aproveitar a tabela **Proposto e não aplicado** (proposta recusada, sem resposta ou
-retirada não existe para o cliente).
+**a) Registro da semana (principal).** `registro/AAAA-Www.md` da semana do período: uma linha por
+ação, gravada pelas próprias conversas (regra no CLAUDE.md). A coluna de detalhe interno avisa o
+que é erro nosso, problema aberto ou proposta: usar no filtro do passo 3, nunca copiar pro texto.
 
-**b) Tarefas concluídas no gestor** (conector `supabase-app`, `execute_sql`):
+**b) Conversas do Claude (conferência e lacunas).** Sempre rodar, pra pegar ação que alguma
+conversa esqueceu de registrar:
+
+```bash
+python .claude/skills/resumo/scripts/sessoes.py <início> <fim> > "%TEMP%/resumo-sessoes.txt"
+```
+
+Lê os registros de conversa das pastas de projeto deste workspace (a atual em D: e a antiga do
+OneDrive) e lista, por conversa, os pedidos do Douglas e as ações. Os registros do Claude duram
+cerca de 30 dias; `registro/bruto/` guarda uma cópia de cada conversa (hook Stop), então rodar
+sobre ela se a semana for antiga. Ignorar conversa pessoal do Douglas (casa, computador,
+estudos), financeiro (Asaas, fatura) e organização interna. O que for de cliente e não estiver no
+registro: acrescentar a linha no `registro/AAAA-Www.md` antes de escrever o resumo.
+
+**c) Revisões de otimização.** Os `.claude/skills/otimizacao/historico/AAAA-MM-DD.md` do período
+detalham o que mudou nas contas. Aproveitar só a tabela **Aplicado**, as **Tarefas lançadas** já
+concluídas e o **Conferir na próxima revisão** (só pra saber o que está em acompanhamento). Nunca
+aproveitar **Proposto e não aplicado** (proposta recusada, sem resposta ou retirada não existe
+para o cliente).
+
+**d) Tarefas concluídas no gestor (complemento).** (conector `supabase-app`, `execute_sql`):
 
 ```sql
 select p.nome espaco, pa.nome pasta, l.nome lista, t.titulo, t.descricao, t.concluida_em::date
@@ -65,11 +87,11 @@ Espaços `Churn` e `Modelos` nunca entram. Casar a pasta com `pasta_gestor` de `
 Pasta concluindo tarefa que não está em `clientes.json`: listar no fim pro Douglas decidir, não
 gerar resumo.
 
-**c) Números (só para decidir se entram).** Se houver revisão da otimização na semana, os dados
+**e) Números (só para decidir se entram).** Se houver revisão da otimização na semana, os dados
 estão em `%TEMP%/otimizacao/<data>/analise.txt`; se não houver, não buscar número e fazer o resumo
 só com ações.
 
-**d) Memórias e contexto do cliente.** Abrir as memórias do MEMORY.md que citam o cliente e o
+**f) Memórias e contexto do cliente.** Abrir as memórias do MEMORY.md que citam o cliente e o
 `clientes/<pasta>/CLAUDE.md` se existir. Servem pra entender, nunca pra copiar para o texto.
 
 ### 2. Transformar em texto de cliente

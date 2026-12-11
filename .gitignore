@@ -64,3 +64,6 @@ node_modules/
 
 # assets de cliente usados no Remotion (dado real de cliente)
 remotion/public/regularize/
+
+# Registro semanal de ações da skill resumo (tem dado de cliente)
+.claude/skills/resumo/registro/
