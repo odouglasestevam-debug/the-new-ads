@@ -14,14 +14,14 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   recarga ou o saldo descolar do ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
 - **Fabioli (Meta), 04/12/2026 (Douglas):** dezembro é data importante; escala aprovada em 04/12:
   aberto R$ 26 (era R$ 20) e conjunto quente 00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO a R$ 10, ligado em
-  09/12 com AD20/AD14/AD17/AD16 (número 9829-1012 gravado) por ordem do Douglas (R$ 36/dia com os dois). Mais aumento só com nova
-  aprovação dele.
+  09/12 com AD20/AD14/AD17/AD16 (número 9829-1012 gravado) por ordem do Douglas. Em 09/12 o Douglas subiu o aberto para R$ 40
+  (confirmado em 11/12: "eu decidi subir a verba"), R$ 50/dia com o quente. Mais aumento só com nova aprovação dele.
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
-  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele; AD14 entra quando o AD11 fechar. Duas regras automáticas pausam o conjunto: sem cadastro depois de
-  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 16,97 sobre R$ 13,05 da
-  principal em 30 dias, atualizado em 09/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
+  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele. Em 09/12 a regra pausou o AD11 (R$ 20,20 por cadastro); em 11/12 o AD14 formatura nativo entrou na vaga (rodada 3: AD13 x AD14). Duas regras automáticas pausam o conjunto: sem cadastro depois de
+  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 17,49 sobre R$ 13,45 da
+  principal em 30 dias, atualizado em 11/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
   × 1,3) e atualizar a regra 2179544266771516 se mudar mais de R$ 0,50. Quando a rodada fechar (os dois pausados ou com
   R$ 40+ gastos cada), ligar a próxima dupla; vencedor (custo ≤ principal) vai para a campanha principal.
 - **Entretec (Meta), 30/11/2026:** a verba da Meta é R$ 250/dia (Douglas). Distribuição desde 04/12:
@@ -31,6 +31,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   Desde 07/12: GERAL_DESCOBERTA R$ 80 (era R$ 120), soma da conta R$ 1.360.
   Desde 09/12: CONFRA (24475366793) pausada por ordem do Douglas, sem realocar a verba; soma ativa R$ 1.180,
   para o limite semanal cobrir segunda a sexta.
+  **JOGOS é a campanha principal da Entretec (Douglas, 11/12/2026):** não propor corte; precisa de atenção e verba.
+  Proposta de verba para ela entra mesmo com a regra geral de não escalar.
 
 ## Sazonalidade
 
@@ -49,13 +51,14 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   por anúncio quando der. O Douglas prefere manter esse custo baixo (04/12/2026).
 - **Grupo Confiança (Meta):** não produzimos criativo para o Confiança. Criativo novo só reaproveitando
   os validados da central (04/12/2026). A SIMPLES segue rodando para achar outro criativo dentro dela;
-  Em 08/12/2026 o AD05_C_01_VD_MOTO_OU_BIZ entrou no VALIDADOS (ad 120250059519840046, mesmo post do da
-  central, número 99635-0160 gravado no criativo e conferido pelo Douglas), dividindo os R$ 22 com o AD02.
+  Em 08/12/2026 o AD05_C_01_VD_MOTO_OU_BIZ entrou no VALIDADOS (ad 120250059519840046) e foi pausado em 11/12
+  por ordem do Douglas (R$ 45,02 para 2 conversas contra R$ 5,87 do AD02); os R$ 22 voltaram só para o AD02.
   se não achar, volta o AD01_VD_5_MOTIVOS (pausado pelo Douglas em 03/12).
 - **Fisiolaser (Meta):** recarga paga e confirmada na conta em 07/12/2026 (saldo R$ 999,99).
 - **Entretec (Google):** a Entretec trabalha com backdrop (não negativar). Animador de festa não:
   "animador" e "animadores" estão na lista de negativas da conta desde 27/11. Também não aluga
   karaokê, máquina de soco nem cassino (Douglas, 07/12/2026): negativados na mesma lista. Escape room e painel de LED também (frase, 09/12/2026).
+  Negativar pouco: "audiovisual para eventos" fica (11/12/2026), só sai o que a Entretec com certeza não faz.
 - **Fátima Esportes (Meta):** religada em 04/12/2026 por ordem do Douglas (estava desligada desde 23/11). Campanha 52577978647370 com AD27 a AD37 novos (Nimbus 27 a R$ 599,99 à vista e bolas Nike a R$ 199,99, tema Natal/presente/amigo secreto/pelada) nos 2 conjuntos, mais os 16 antigos que já estavam ativos. Orçamento mantido em R$ 29/dia (R$ 6 envolvimento + R$ 23 aberto). Primeira leitura dos criativos novos a partir de 08/12. Desde 07/12: envolvimento pausado e aberto com os R$ 29.
 
 - **SDF Tietê (Meta):** regras automáticas pausam o conjunto SHOPPING_8KM na segunda 00h e
@@ -65,6 +68,9 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   (conjuntos novos 52613763027205 SHOPPING_8KM e 52613763028405 QUARTA_DA_BARRA); as 4 regras apontam
   para os novos desde 04/12 (ordem do Douglas). Desde 07/12 as duas de verba não têm filtro de impressões. A campanha antiga ficou para trás (04/12: "leads
   praticamente perdidos, olhar para frente"), não analisar mais.
+- **Agari (Meta):** em 11/12/2026 o Douglas mandou religar a tag [Meta Ads] 3 | Purchase (GTM v17, acionador 35, o mesmo do
+  Lead); a v16 de 08/12 tinha deixado ela pausada e o pixel passou a contar ~35% menos Purchase que Lead (08 a 10/12).
+  Na leitura de custo por compra, descontar 08 a 11/12.
 - **Agari (Meta):** o formulário do site dispara Lead e Purchase juntos (contagens iguais todo
   dia no pixel 1799355418166730). O teste de objetivo acabou em 25/11: a SITE_..._LEAD foi
   pausada e a SITE_..._PURCHASE ficou sozinha com R$ 60. Não propor religar a de cadastro só
