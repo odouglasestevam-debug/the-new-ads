@@ -104,6 +104,7 @@ O app consulta só a nossa base (`faro/base/faro.db`). Os outros sites apenas a 
 |---|---|---|
 | 1 | `1_coletar.py` | Baixa as fontes. Se uma cair, vale a cópia anterior |
 | 2 | `2_consolidar.py` | Registra cada fonte, junta repetidos, guarda a origem de cada fato, marca conflito. Recusa fonte que encolher mais de 15% |
+| 2b | `2b_regioes.py` | Diz o bairro, a cidade e o condado de cada ponto, acha a referência mais próxima e gera os nomes, divisas e rodovias do mapa |
 | 3 | `3_condicoes.py` | Extrai quem pode fazer (Jason, Lucia) e o horário, sempre com o trecho que prova. Encontro do GTA Town só entra se duas leituras independentes concordarem |
 | Apoio | `apoio_mcp.py` | Uso manual. Os MCPs ficam fora do app |
 | 4 | `4_dicas.py` | Escreve dicas em português só do que mudou, com auditoria e teto de gasto |
@@ -111,6 +112,8 @@ O app consulta só a nossa base (`faro/base/faro.db`). Os outros sites apenas a 
 | Todas | `atualizar.py` | Roda de 1 a 5, sem publicar. Tarefa do Windows "Faro Atualizar Base", todo dia às 13:15 |
 
 **Cobertura:** 10.297 itens. 9.942 com ponto. Das 139 missões secundárias e tarefas, **34 têm ponto exato** e 105 ficam na lista "sem ponto". 9 itens têm conflito de capítulo e usam o capítulo mais tardio.
+
+**Regiões (13/12):** os nomes vêm da lista da GTA Wiki e a localização vem de 4.625 prédios etiquetados da GTA VI Landmarks Data (gtadb.org, CC BY 4.0). Escondendo cada prédio e pedindo para o método adivinhar, ele acerta o bairro em 98,1% dos casos. **As divisas tracejadas são calculadas por nós**: o jogo não publica a linha, e o app avisa isso na tela Você. Todo ponto do mapa tem região.
 
 **Testes que mudaram decisões:**
 - Lugar citado no texto da missão acertou 5 de 9 posições conhecidas (até 25 m) e errou as outras por 362 m a 6,6 km. Mesmo nome no mapa acertou 1 de 3. Os dois viram candidato guardado à parte, nunca marcador.
@@ -192,16 +195,18 @@ Decisão de 13/12: **mapa completo e ponto exato desde o início.** A proteção
 
 Nome, personagem, recompensa e solução nunca vão para o celular antes do pedido.
 
-### 7.4 Dica em degraus (exemplo fictício)
+### 7.4 Dica em degraus (exemplo fictício, regra de 13/12)
 
 O nível 0 diz **o lugar e que existe algo a ganhar**. Aviso vago ("tem algo nesta parte do mapa") não resolve a sensação de estar perdendo coisas.
 
 | Nível | O que entrega | Texto |
 |---|---|---|
-| 0 | Lugar, tipo, e que vale a pena | "Explore esta casa com calma. Dá para desbloquear algo aqui." |
-| 1 | O que observar | "Repare nos objetos com que dá para interagir." |
-| 2 | O que é e como começar | "É o cofre do quarto. A combinação está em um bilhete na casa." |
-| 3 | Solução e recompensa, após confirmar | Passo a passo completo |
+| 0 | Tipo e bairro | "Algo acontece de vez em quando neste trecho de Little Cuba. Explore com calma." |
+| 1, onde procurar | Bairro e uma referência real perto | "Explore Little Cuba, a uns 60 m ao sul do posto." |
+| 2, o que procurar | A pessoa ou a coisa, sem dizer o que acontece | "Procure um homem de terno ao lado de um carro quebrado." |
+| 3, mostrar tudo | Nome, solução e recompensa, após confirmar | Passo a passo completo |
+
+Se a auditoria achar a dica 2 invasiva, entra uma versão mais vaga. Descrição de pessoa só existe quando a fonte conta: nada de aparência inventada. O nome de evento, segredo e desbloqueio só aparece no nível 3.
 
 Gerar os quatro textos em lote traz três ganhos: um segundo modelo audita se o nível 0 revela algo do 3, a resposta sai instantânea e o custo por dica é zero.
 
@@ -430,10 +435,12 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 | 13/12 | Nível 0 diz o lugar e que existe algo a ganhar |
 | 12/12 | Só fontes gratuitas. A API paga da vice-city.app está descartada |
 | 12/12 | Base própria; o app nunca consulta site de terceiro em tempo de uso. MCP só nos bastidores |
-
 | 12/12 | Endereço de projeto da Cloudflare (`meu-faro.pages.dev`) |
 | 12/12 | Visual com cores, tema e ícones no idioma do GTA 6 |
 | 12/12 | Evento mostra quem (Jason ou Lucia) e horário já no nível 0 |
+| 13/12 | Nomes de condado, cidade e bairro e divisas no mapa, com filtro por qualquer um deles |
+| 13/12 | Dica 1 diz onde procurar, dica 2 diz quem ou o que procurar |
+| 13/12 | Visual do mapa impresso de Leonida (mar turquesa, terra verde, cidade cinza) com ícones chapados de contorno preto e painéis cor de ameixa. Tudo desenhado por nós, sem arquivo da Rockstar ou da IGN |
 
 **Em aberto:** deixar a tarefa diária republicar o app sozinha quando a base mudar.
 
@@ -454,6 +461,7 @@ Cada fase termina em algo que você usa jogando, e a seguinte só começa com se
 - [x] Mapa no ponto exato, filtros, perto daqui, busca, já fiz, guardar, "Antes de avançar".
 - [x] Dicas para 6.509 itens, com US$ 1,30 de OpenAI. 78 reprovadas na auditoria por afirmar algo sem base, e descartadas.
 - [ ] Marcador próprio do jogador, para cravar as missões sem ponto.
+- [x] Nomes, divisas, filtro por área, dicas concretas e visual diurno (13/12): 1.252 dicas refeitas com US$ 2,67 de OpenAI, 25 testes do portão passando, zoom a 57 quadros por segundo no celular simulado.
 - [x] Publicar.
 - [ ] Usar numa sessão real. *Aceite: não precisar de outro site.*
 

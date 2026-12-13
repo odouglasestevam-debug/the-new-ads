@@ -1,20 +1,21 @@
-// Mapa: fundo em pedaços do Open GTA 6 Map e pontos desenhados em canvas (são quase 10 mil).
+// Mapa: fundo recolorido (fundo.js), ícones, nomes, divisas e placas de rodovia desenhados em canvas (são quase 10 mil pontos).
 import { GLIFO } from "/icones.js";
+import { fundo } from "/fundo.js";
 export const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const TILES = "https://fbritoferreira.github.io/gta6/tiles/night/{z}/{z},{y},{x}.webp";
-const TINTA = "#17172b", ROSA = "#ffa3c7", TEAL = "#63d2c6", ROXO = "#b9a0ff", AMARELO = "#ffdc6b", LARANJA = "#ffa95e", CORAL = "#ff8d88", CIANO = "#86dcff", VERDE = "#a9e08c", LAVANDA = "#cfcdf5";
+const TINTA = "#17101f", BRANCO = "#ffffff", ROSA = "#ff9fc6", CORAL = "#ff9480", LARANJA = "#ffb347", AMARELO = "#ffcf4a", VERDE = "#66d873", TEAL = "#2fd9bb", AZUL = "#a9c0ff", ROXO = "#bd9bff", PELE = "#ffc9b8";
 
-// tipo: [nome no filtro, cor da placa, símbolo, prioridade, ligado de início]
+// tipo: [nome no filtro, cor, símbolo, prioridade, ligado de início, forma]
+// forma: quadro, circulo, losango ou solto (o próprio símbolo com contorno, sem placa)
 export const TIPO = {
-  missao_secundaria: ["Missões secundárias", ROSA, "diario", 9, 1], tarefa: ["Tarefas", ROSA, "lista", 8, 1],
-  desbloqueio: ["Algo para desbloquear", LARANJA, "chave", 8, 1], segredo: ["Segredos", ROXO, "lupa", 7, 1],
-  evento: ["Eventos aleatórios", CORAL, "exclama", 6, 1], casa: ["Esconderijos e garagens", TEAL, "casa", 6, 1],
-  veiculo_raro: ["Veículos raros", CIANO, "carro", 5, 0],
-  tesouro: ["Tesouros", AMARELO, "bau", 4, 0], arma: ["Armas", AMARELO, "arma", 4, 0], cofre: ["Cofres", VERDE, "cofre", 4, 0],
-  saque: ["Coisas para pegar", VERDE, "sacola", 3, 0], carta: ["Cartas", AMARELO, "cartas", 3, 0], colecionavel: ["Colecionáveis", AMARELO, "estrela", 3, 0],
-  manobra: ["Manobras", LAVANDA, "velocimetro", 2, 0], atividade: ["Atividades", LAVANDA, "haltere", 2, 0], crime: ["Crimes", VERDE, "dinheiro", 2, 0],
-  comercio: ["Lojas e serviços", LAVANDA, "loja", 1, 0], lugar: ["Lugares", LAVANDA, "pino", 1, 0],
-  futuro: ["Mais para a frente", "#8f8db8", "cadeado", 0, 0], missao_principal: ["História", ROSA, "diario", 9, 0],
+  missao_secundaria: ["Missões secundárias", ROSA, "diario", 9, 1, "quadro"], tarefa: ["Tarefas", ROSA, "lista", 8, 1, "quadro"],
+  desbloqueio: ["Algo para desbloquear", LARANJA, "chave", 8, 1, "losango"], segredo: ["Segredos", ROXO, "lupa", 7, 1, "circulo"],
+  evento: ["Eventos aleatórios", CORAL, "exclama", 6, 1, "quadro"], casa: ["Esconderijos e garagens", TEAL, "casa", 6, 1, "quadro"],
+  veiculo_raro: ["Veículos raros", AMARELO, "carro", 5, 0, "solto"],
+  tesouro: ["Tesouros", AMARELO, "bau", 4, 0, "quadro"], arma: ["Armas", PELE, "arma", 4, 0, "quadro"], cofre: ["Cofres", BRANCO, "cofre", 4, 0, "quadro"],
+  saque: ["Coisas para pegar", VERDE, "sacola", 3, 0, "solto"], carta: ["Cartas", AMARELO, "baralho", 3, 0, "solto"], colecionavel: ["Colecionáveis", BRANCO, "estrela", 3, 0, "solto"],
+  manobra: ["Manobras", BRANCO, "rampa", 2, 0, "solto"], atividade: ["Atividades", AZUL, "haltere", 2, 0, "quadro"], crime: ["Crimes", VERDE, "dinheiro", 2, 0, "circulo"],
+  comercio: ["Lojas e serviços", BRANCO, "loja", 1, 0, "quadro"], lugar: ["Lugares", AZUL, "pino", 1, 0, "solto"],
+  futuro: ["Mais para a frente", "#4a2c58", "cadeado", 0, 0, "circulo"], missao_principal: ["História", ROSA, "diario", 9, 0, "quadro"],
 };
 // bits que o servidor manda em cada ponto
 export const BIT = { feito: 1, favorito: 2, dica: 4, perde: 8, jason: 16, lucia: 32, noite: 64, dia: 128 };
@@ -23,26 +24,31 @@ const caminho = Object.fromEntries(Object.entries(GLIFO).map(([k, d]) => [k, new
 function simbolo(c, nome, x, y, lado, cor) { c.save(); c.translate(x - lado / 2, y - lado / 2); c.scale(lado / 256, lado / 256); c.fillStyle = cor; c.fill(caminho[nome]); c.restore(); }
 function bolinha(c, x, y, r, cor) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = cor; c.fill(); c.lineWidth = 1.5; c.strokeStyle = TINTA; c.stroke(); }
 
-/** Uma placa centrada em x,y. Abaixo de 17 px o símbolo não se lê: fica só a cor. */
+/** Um ícone centrado em x,y: cor chapada e contorno preto grosso, como no mapa do jogo. */
 export function placa(c, tipo, x, y, lado, bits = 0) {
-  const [, cor, g] = TIPO[tipo], m = lado / 2, b = (k) => bits & BIT[k];
-  if (tipo === "futuro") { if (lado < 17) { c.beginPath(); c.arc(x, y, 2.4, 0, 7); c.fillStyle = "#8f8db899"; c.fill(); } else simbolo(c, g, x, y, lado * 0.6, "#a5a3cfcc"); return; }
-  c.save(); c.globalAlpha = b("feito") ? 0.4 : 1; c.beginPath();
-  if (tipo === "desbloqueio") { c.translate(x, y); c.rotate(Math.PI / 4); c.roundRect(-m * 0.86, -m * 0.86, m * 1.72, m * 1.72, lado * 0.16); c.rotate(-Math.PI / 4); c.translate(-x, -y); }
-  else c.roundRect(x - m, y - m, lado, lado, lado * 0.27);
-  c.fillStyle = cor; c.fill(); c.lineWidth = lado < 17 ? 1.3 : 1.8; c.strokeStyle = TINTA; c.stroke();
-  if (lado >= 17) simbolo(c, g, x, y, lado * (tipo === "desbloqueio" ? 0.62 : 0.74), TINTA);
-  if (lado >= 20) {
-    const r = lado * 0.25, quem = b("jason") ? "J" : b("lucia") ? "L" : "";
-    if (quem) { bolinha(c, x + m, y + m, r, "#fff"); c.fillStyle = TINTA; c.font = `800 ${r * 1.65}px Jost, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(quem, x + m, y + m + r * 0.1); }
-    if (b("noite") || b("dia")) { bolinha(c, x - m, y + m, r, b("noite") ? "#2c2b57" : "#fff3c4"); simbolo(c, b("noite") ? "lua" : "sol", x - m, y + m, r * 1.5, b("noite") ? "#ffe9a8" : TINTA); }
+  const [, cor, g, , , forma] = TIPO[tipo], m = lado / 2, b = (k) => bits & BIT[k], traco = Math.max(1.5, lado * 0.085);
+  c.save(); c.globalAlpha = tipo === "futuro" ? 0.75 : b("feito") ? 0.45 : 1; c.lineJoin = "round"; c.strokeStyle = TINTA;
+  if (forma === "solto") {
+    const k = (lado * 1.12) / 256; c.save(); c.translate(x - 128 * k, y - 128 * k); c.scale(k, k); c.lineWidth = (traco * 2) / k; c.stroke(caminho[g]); c.fillStyle = cor; c.fill(caminho[g]); c.restore();
+  } else {
+    c.beginPath();
+    if (forma === "circulo") { const r = tipo === "futuro" ? m * 0.66 : m * 1.04; c.arc(x, y, r, 0, 7); }
+    else if (forma === "losango") { c.translate(x, y); c.rotate(Math.PI / 4); c.roundRect(-m * 0.86, -m * 0.86, m * 1.72, m * 1.72, lado * 0.15); c.rotate(-Math.PI / 4); c.translate(-x, -y); }
+    else c.roundRect(x - m, y - m, lado, lado, lado * 0.24);
+    c.fillStyle = cor; c.fill(); c.lineWidth = tipo === "futuro" ? 1 : traco; c.stroke();
+    simbolo(c, g, x, y, lado * ({ quadro: 0.76, circulo: 0.68, losango: 0.64 })[forma] * (tipo === "futuro" ? 0.62 : 1), tipo === "futuro" ? "#e7d3f0" : TINTA);
   }
-  if (b("perde")) bolinha(c, x + m, y - m, Math.max(2.6, lado * 0.15), "#ff4f7d");
+  if (lado >= 20) {
+    const r = lado * 0.26, quem = b("jason") ? "J" : b("lucia") ? "L" : "";
+    if (quem) { bolinha(c, x + m, y + m, r, "#fff"); c.fillStyle = TINTA; c.font = `800 ${r * 1.65}px Jost, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(quem, x + m, y + m + r * 0.1); }
+    if (b("noite") || b("dia")) { bolinha(c, x - m, y + m, r, b("noite") ? "#3b2352" : "#fff3c4"); simbolo(c, b("noite") ? "lua" : "sol", x - m, y + m, r * 1.5, b("noite") ? "#ffe9a8" : TINTA); }
+  }
+  if (b("perde")) bolinha(c, x + m, y - m, Math.max(2.8, lado * 0.16), "#ff2f6b");
   c.restore();
 }
 export function icone(tipo) {
   const c = document.createElement("canvas"); c.width = c.height = 78; c.setAttribute("aria-hidden", "true");
-  const k = c.getContext("2d"); k.scale(3, 3); placa(k, tipo, 13, 13, tipo === "desbloqueio" ? 21 : 22); return c;
+  const k = c.getContext("2d"); k.scale(3, 3); placa(k, tipo, 13, 13, tipo === "desbloqueio" ? 19 : 21); return c;
 }
 /** A placa é desenhada uma vez por tipo, tamanho e estado; depois é só carimbar. */
 const carimbos = new Map();
@@ -52,58 +58,132 @@ function carimbo(tipo, lado, bits, d) {
   return s;
 }
 
-/** est: { itens, sel: {ponto, tipo}, luz }; visivel(item); aoTocar(item | null) */
-export function criarMapa(est, visivel, aoTocar, vista, aoMover) {
+// Nomes no mapa: [fonte, cor, zoom em que entra, zoom em que sai, tamanho mínimo e máximo]
+const NOME = {
+  condado: [700, "#ffffff", -1, 2.3, 16, 24], cidade: [700, "#ffffff", -1, 4.4, 13.5, 21], bairro: [700, "#fff0b8", 1.55, 9, 13.5, 19], area: [700, "#ffe7a6", 1.3, 9, 13, 17], mar: [500, "#d3f1f5", -1, 3, 13, 19],
+};
+const MARES = [["Atlantic Ocean", 586, 686], ["Gulf of Leonida", 246, 318]];
+const FONTE = { cidade: "Jost, sans-serif", mar: "Georgia, 'Times New Roman', serif" };   // o resto usa a letra condensada do mapa impresso
+/** Placa de rodovia, no formato de cada tipo. */
+function rodovia(c, ref, tipo, x, y, k) {
+  const n = ref.replace(/^[A-Z]+-/, ""), l = (n.length > 2 ? 25 : 20) * k, h = 20 * k, inter = tipo === "interstate", us = tipo === "us"; c.save(); c.translate(x, y); c.beginPath();
+  if (inter || us) { c.moveTo(-l / 2, -h * 0.42); c.quadraticCurveTo(-l / 4, -h * 0.34, 0, -h / 2); c.quadraticCurveTo(l / 4, -h * 0.34, l / 2, -h * 0.42); c.quadraticCurveTo(l * 0.62, h * 0.2, 0, h * 0.58); c.quadraticCurveTo(-l * 0.62, h * 0.2, -l / 2, -h * 0.42); c.closePath(); }
+  else c.roundRect(-l / 2, -h / 2, l, h, 3 * k);
+  c.lineJoin = "round"; c.lineWidth = 3.2 * k; c.strokeStyle = inter ? "#fff" : TINTA; c.stroke(); c.fillStyle = inter ? "#3d5bb0" : tipo === "county" ? "#ffd24a" : "#fff"; c.fill();
+  if (inter) { c.save(); c.clip(); c.fillStyle = "#c8324a"; c.fillRect(-l, -h, l * 2, h * 0.76); c.restore(); }
+  c.fillStyle = inter ? "#fff" : TINTA; c.font = `700 ${12.5 * k}px "Barlow Condensed", sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(n, 0, inter ? 2.2 * k : 0.6 * k); c.restore();
+}
+/** est: { itens, sel: {ponto, tipo}, luz, areas: {nomes, divisas}, naArea(tipo, nome) }; visivel(item); aoTocar(item | null); aoNome(tipo, nome) */
+export function criarMapa(est, visivel, aoTocar, aoNome, vista, aoMover) {
   const mapa = L.map("mapa", { crs: L.CRS.Simple, minZoom: -1, maxZoom: 7, zoomControl: false, attributionControl: false, zoomAnimation: false, zoomSnap: 0, wheelPxPerZoomLevel: 120, maxBounds: [[-1224, -200], [200, 1224]], maxBoundsViscosity: 0.7 });
-  L.tileLayer(TILES, { tileSize: 256, minNativeZoom: 0, maxNativeZoom: 5, minZoom: -1, maxZoom: 7, noWrap: true, crossOrigin: true, bounds: [[-1024, 0], [0, 1024]], keepBuffer: 3 }).addTo(mapa);
+  fundo().addTo(mapa);
   if (vista) mapa.setView([vista[0], vista[1]], vista[2]); else mapa.fitBounds([[-751, 234], [-236, 596]]); // faixa onde ficam 98% dos pontos
   const tela = L.DomUtil.create("canvas", "pontos", mapa.getContainer());
-  let desenhados = [], pedido = 0;
+  let desenhados = [], escritos = [], pedido = 0, divisas = null, passoZ = null, nomes = [];
+  if (est.areas) { divisas = new Path2D(); for (const l of est.areas.divisas) for (let i = 0; i < l.length; i += 2) i ? divisas.lineTo(l[i], l[i + 1]) : divisas.moveTo(l[0], l[1]); }
   const pintar = () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; desenhar(); }); };
   const paraTela = (x, y) => { const p = mapa.latLngToContainerPoint([-y, x]); return [p.x, p.y]; };
+
+  /** Divisas de bairro: tracejadas porque são aproximadas (o jogo não publica a linha). */
+  function riscar(c, d, ox, oy, z, k) {
+    if (!divisas || z < 1.3) return;
+    c.save(); c.setTransform(d * k, 0, 0, d * k, ox * d, oy * d); c.lineJoin = c.lineCap = "round"; c.globalAlpha = Math.min(1, (z - 1.3) * 2);
+    c.lineWidth = 4.5 / k; c.strokeStyle = "rgba(255,255,255,.5)"; c.stroke(divisas); c.setLineDash([8 / k, 6 / k]); c.lineWidth = 2.2 / k; c.strokeStyle = "#8a2f74"; c.stroke(divisas); c.restore();
+  }
+  function rodovias(c, t, ox, oy, z, k) {
+    if (z >= 0.8 && z <= 3.6) for (const [ref, tipo, nx, ny] of est.areas?.rodovias || []) { const x = ox + nx * k, y = oy + ny * k; if (x > -20 && y > -20 && x < t.x + 20 && y < t.y + 20) rodovia(c, ref, tipo, x, y, z < 1.6 ? 0.8 : 1); }
+  }
+  const fonteDe = (tipo, corpo) => `${tipo === "mar" ? "italic " : ""}${NOME[tipo][0]} ${corpo}px ${FONTE[tipo] || '"Barlow Condensed", sans-serif'}`;
+  /** Escolhe o lugar de cada nome: perto do meio da área, cobrindo o mínimo de ícones e sem bater em outro nome.
+   *  Roda uma vez por nível de zoom (e quando o filtro muda), para o nome não pular enquanto o mapa arrasta. */
+  function arrumar(c, z, k, lado) {
+    const m = lado * 0.42, postos = [], obst = []; nomes = [];
+    for (const i of est.itens) if (visivel(i)) obst.push([i[2] * k, i[3] * k, 1]);
+    if (z >= 0.8 && z <= 3.6) for (const r of est.areas.rodovias || []) obst.push([r[2] * k, r[3] * k, 1.4]);
+    // de perto o bairro manda; de longe, o condado e a cidade
+    for (const tipo of z >= 1.9 ? ["bairro", "area", "cidade", "condado", "mar"] : z >= 0.9 ? ["cidade", "condado", "bairro", "area", "mar"] : ["condado", "cidade", "mar"]) {
+      const [, , de, ate, min, max] = NOME[tipo]; if (z < de || z > ate) continue;
+      const corpo = Math.max(min, Math.min(max, min + (z - Math.max(0, de)) * 2.2)), h = corpo * 0.55 + 3; c.font = fonteDe(tipo, corpo);
+      for (const [nome, nx, ny] of tipo === "mar" ? MARES : est.areas.nomes[tipo]) {
+        const txt = tipo === "cidade" || tipo === "mar" ? nome : nome.toUpperCase(), l = c.measureText(txt).width / 2 + 5, X = nx * k, Y = ny * k;
+        const perto = obst.filter(([a, b]) => Math.abs(a - X) < l * 1.7 + m && Math.abs(b - Y) < h + m + 34); let melhor = null, menor = 1e9;
+        for (const dy of [0, -12, 12, -23, 23, -34, 34]) for (const dx of [0, -l * 0.35, l * 0.35, -l * 0.7, l * 0.7]) {
+          const x = X + dx, y = Y + dy; let custo = Math.hypot(dx, dy) * 0.018; if (custo >= menor || postos.some((e) => Math.abs(x - e.x) < l + e.l && Math.abs(y - e.y) < h + e.h)) continue;
+          for (const [a, b, peso] of perto) { const u = l + m - Math.abs(a - x), v = h + m - Math.abs(b - y); if (u > 0 && v > 0) custo += peso * Math.min(1, u / (m * 2)) * Math.min(1, v / (m * 2)); }
+          if (custo < menor) { menor = custo; melhor = { tipo, nome, txt, corpo, l, h, x, y, dx, dy, nx, ny }; }
+        }
+        if (melhor) { postos.push(melhor); nomes.push(melhor); }
+      }
+    }
+  }
+  /** Nomes por cima dos ícones. */
+  function escrever(c, t, ox, oy, z, k, lado) {
+    escritos = []; if (!est.areas) return;
+    c.save(); c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+    if (passoZ !== Math.round(z * 5)) { passoZ = Math.round(z * 5); arrumar(c, z, k, lado); }
+    for (const { tipo, nome, txt, corpo, l, h, dx, dy, nx, ny } of nomes) {
+      let x = ox + nx * k + dx; const y = oy + ny * k + dy; if (x < 0 || y < -10 || x > t.x || y > t.y + 10) continue;
+      if (t.x < 820 && 2 * l < t.x - 12) x = Math.min(t.x - l - 4, Math.max(l + 4, x));   // na beira da tela o nome encosta em vez de sair cortado
+      if (escritos.some((e) => x - l < e.x1 && x + l > e.x0 && y - h < e.y1 && y + h > e.y0)) continue;
+      c.font = fonteDe(tipo, corpo); c.globalAlpha = tipo === "mar" || est.naArea(tipo, nome) ? 1 : 0.45;
+      if (tipo !== "mar") { c.lineWidth = corpo * 0.26; c.strokeStyle = "rgba(40,26,52,.9)"; c.strokeText(txt, x, y); } c.fillStyle = NOME[tipo][1]; c.fillText(txt, x, y);
+      if (tipo !== "mar") escritos.push({ x0: x - l, x1: x + l, y0: y - h, y1: y + h, tipo, nome });
+    }
+    c.restore();
+  }
 
   function desenhar() {
     const t = mapa.getSize(), d = Math.min(devicePixelRatio || 1, 2.5), c = tela.getContext("2d"), w = Math.round(t.x * d), h = Math.round(t.y * d);
     if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; tela.style.width = t.x + "px"; tela.style.height = t.y + "px"; }
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, t.x, t.y);
-    const z = mapa.getZoom(), k = 2 ** z, [ox, oy] = paraTela(0, 0), lado = Math.round(Math.max(10, Math.min(28, 10 + z * 4.2))), cel = z < 5 ? Math.max(20, lado * 1.25) : 14, grade = new Map();
+    const z = mapa.getZoom(), k = 2 ** z, [ox, oy] = paraTela(0, 0), lado = Math.round(Math.max(14, Math.min(31, 14.5 + z * 3.6))), cel = z < 5 ? Math.max(20, lado * 1.25) : 14, grade = new Map();
     for (const i of est.itens) {
       const x = ox + i[2] * k, y = oy + i[3] * k;
       if (x < -20 || y < -20 || x > t.x + 20 || y > t.y + 20 || !visivel(i)) continue;
       const g = Math.floor(x / cel) * 10007 + Math.floor(y / cel), a = grade.get(g), p = TIPO[i[1]][3];
       if (!a) grade.set(g, { i, x, y, n: 1, p }); else { a.n++; if (p > a.p) Object.assign(a, { i, x, y, p }); }
     }
+    riscar(c, d, ox, oy, z, k); rodovias(c, t, ox, oy, z, k);
     desenhados = [...grade.values()].sort((a, b) => a.p - b.p || a.y - b.y);
     for (const g of desenhados) { const s = carimbo(g.i[1], lado, g.i[4], d); c.drawImage(s, g.x - s.t / 2, g.y - s.t / 2, s.t, s.t); }
+    escrever(c, t, ox, oy, z, k, lado);
     if (!est.sel?.ponto) return;
     // O farol: anoitece em volta e acende o ponto em pôr do sol conforme o nível de ajuda.
     const [x, y] = paraTela(...est.sel.ponto), l = est.luz, R = 48 + l * 46, f = c.createRadialGradient(x, y, R * 0.35, x, y, R * 2.1);
-    f.addColorStop(0, "rgba(12,13,27,0)"); f.addColorStop(1, "rgba(12,13,27,.8)"); c.fillStyle = f; c.fillRect(0, 0, t.x, t.y);
+    f.addColorStop(0, "rgba(38,18,50,0)"); f.addColorStop(1, "rgba(38,18,50,.78)"); c.fillStyle = f; c.fillRect(0, 0, t.x, t.y);
     const q = c.createRadialGradient(x, y, 0, x, y, R * 1.6), a = 0.22 + l * 0.09;
     q.addColorStop(0, `rgba(255,223,128,${a})`); q.addColorStop(0.45, `rgba(245,137,155,${a * 0.75})`); q.addColorStop(0.75, `rgba(233,99,188,${a * 0.4})`); q.addColorStop(1, "rgba(233,99,188,0)");
     c.fillStyle = q; c.fillRect(x - R * 1.6, y - R * 1.6, R * 3.2, R * 3.2);
     const anel = c.createLinearGradient(x, y - 28, x, y + 28); anel.addColorStop(0, "#ffdf80"); anel.addColorStop(0.5, "#f5899b"); anel.addColorStop(1, "#e963bc");
-    c.beginPath(); c.arc(x, y, 27, 0, 7); c.fillStyle = "#1f1f38"; c.fill(); c.lineWidth = 3; c.strokeStyle = anel; c.stroke();
-    placa(c, est.sel.tipo, x, y, est.sel.tipo === "desbloqueio" ? 25 : 29);
+    c.beginPath(); c.arc(x, y, 27, 0, 7); c.fillStyle = "#3a2147"; c.fill(); c.lineWidth = 3.5; c.strokeStyle = anel; c.stroke();
+    placa(c, est.sel.tipo, x, y, est.sel.tipo === "desbloqueio" ? 24 : 28);
   }
 
   mapa.on("move zoom resize", pintar);
   mapa.on("moveend", () => { const c = mapa.getCenter(); aoMover([c.lat, c.lng, mapa.getZoom()]); });
   mapa.on("click", (e) => {
-    const { x, y } = e.containerPoint; let m = null, dm = 26;
+    const { x, y } = e.containerPoint, z = mapa.getZoom(), e1 = escritos.find((r) => x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1); let m = null, dm = 26;
+    if (e1 && z < 2.6) return aoNome(e1.tipo, e1.nome);   // de longe o nome cobre as placas: tocar nele abre a área
     for (const g of desenhados) { const d = Math.hypot(g.x - x, g.y - y) - g.p * 0.3; if (d < dm) { dm = d; m = g; } }
+    if (e1 && dm > 12) return aoNome(e1.tipo, e1.nome);
     if (m && m.n > 1 && mapa.getZoom() < 5) { aoTocar(null); return mapa.setView([-m.i[3], m.i[2]], Math.min(7, mapa.getZoom() + 1.5), { animate: false }); }
     aoTocar(m ? m.i : null);
   });
-  document.fonts?.load("800 12px Jost").then(() => { carimbos.clear(); pintar(); }); // as letras J e L usam a fonte do app
+  Promise.all([document.fonts?.load("800 12px Jost"), document.fonts?.load('700 12px "Barlow Condensed"')]).then(() => { carimbos.clear(); passoZ = null; pintar(); }); // as letras J e L usam a fonte do app
   pintar();
   return {
-    pintar,
+    pintar() { passoZ = null; pintar(); },
+    zoom: () => mapa.getZoom(),
     meio() { const c = mapa.getCenter(); return [c.lng, -c.lat]; },
     centrar([px, py], z) { // deixa o ponto na parte livre da tela, acima da folha
       const alvo = Math.max(z || 0, mapa.getZoom()), s = mapa.getSize(), p = mapa.project([-py, px], alvo);
       if (s.x < 820) p.y += s.y * 0.22; else p.x += 160;
       mapa.setView(mapa.unproject(p, alvo), alvo, { animate: false });
+    },
+    /** Mostra a área inteira; ignora os 2% mais afastados de cada lado. */
+    enquadrar(itens) {
+      if (!itens.length) return; const c = (n) => { const v = itens.map((i) => i[n]).sort((a, b) => a - b), p = (q) => v[Math.round((v.length - 1) * q)]; return [p(0.02), p(0.98)]; }, [x0, x1] = c(2), [y0, y1] = c(3);
+      mapa.fitBounds([[-y1 - 2, x0 - 2], [-y0 + 2, x1 + 2]], { paddingTopLeft: [24, 130], paddingBottomRight: [24, 90], maxZoom: 4, animate: false });
     },
     acender(alvo) {
       if (calmo) { est.luz = alvo; return pintar(); }

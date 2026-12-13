@@ -5,7 +5,8 @@ const conteudo = JSON.parse(fs.readFileSync(new URL("../src/conteudo.json", impo
 const save = (capitulo, extra = {}) => ({ capitulo, nivel_padrao: 0, autorizado: {}, marcas: {}, ...extra });
 const zero = (n, rotulo) => assert.equal(n, 0, `${rotulo}: ${n} falha(s)`);
 const MIS = conteudo.itens.filter((o) => ["missao_secundaria", "tarefa", "missao_principal"].includes(o.c));
-const nomesFuturos = (cap) => [...new Set(MIS.filter((m) => (m.cap || 0) > cap).map((m) => m.n).filter((n) => n.includes(" ") ? n.length >= 7 : n.length >= 8))];
+const LUGAR = new Set(conteudo.regioes.flat().filter(Boolean));   // nome de missao igual a nome de lugar publico: conferido no teste de baixo
+const nomesFuturos = (cap) => [...new Set(MIS.filter((m) => (m.cap || 0) > cap).map((m) => m.n).filter((n) => n.includes(" ") ? n.length >= 7 : n.length >= 8))].filter((n) => !LUGAR.has(n));
 const contem = (txt, nomes) => nomes.filter((n) => new RegExp("(?<![\\p{L}\\d])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\d])", "u").test(txt)).length;
 const semUrl = (r) => JSON.stringify(r, (k, v) => (k === "url" || k === "fontes" ? undefined : v));
 
@@ -19,11 +20,20 @@ for (const cap of [1, 2, 3, 4]) test(`capitulo ${cap}: nada do futuro vaza em ne
   const tudo = save(cap, { autorizado: Object.fromEntries(conteudo.itens.map((o) => [o.i, 3])) }), txt = conteudo.itens.map((o) => liberar(base, tudo, o.i)).filter(Boolean).map(semUrl).join("\n");
   zero(contem(txt, nomesFuturos(cap)), "nome de missao futura em texto liberado");
 });
+test("missao com nome de lugar: o lugar aparece, a missao nao", () => {
+  const iguais = [...new Set(MIS.map((m) => m.n))].filter((n) => LUGAR.has(n)), s = save(1), alvo = conteudo.itens.find((o) => o.k !== "mecanica" && !o.cap && o.t?.[1] && o.t?.[2]); assert.ok(iguais.length >= 1);
+  for (const n of iguais) for (const [t, passa] of [[`Procure em ${n}.`, true], [`Perto de ${n}, Vice Beach.`, true], [`Aparece depois de ${n}.`, false], [`Conclua ${n} antes.`, false], [`Durante a missão ${n}, olhe.`, false]]) {
+    const b = criarBase({ ...conteudo, itens: [...conteudo.itens.filter((o) => MIS.includes(o)), { ...alvo, t: { 1: t } }] }), r = liberar(b, { ...s, autorizado: { [alvo.i]: 1 } }, alvo.i);
+    assert.equal(r.textos.length === 1, passa, `caso ${passa ? "lugar" : "missao"}`);
+  }
+  let n = 0; const tudo = save(1, { autorizado: Object.fromEntries(conteudo.itens.map((o) => [o.i, 3])) });
+  for (const o of conteudo.itens) { const r = liberar(base, tudo, o.i); if (r) for (const i of iguais) n += new RegExp(`(após|depois d[aeo]|antes d[aeo]|missão|conclu\\S+)\\s+(a |o |de |da |do )?["“]?${i}`, "i").test(semUrl(r)); } zero(n, "missao futura citada pelo nome do lugar");
+});
 test("nivel 0 e 1 nao trazem nome, texto completo nem endereco revelador", () => {
   let nome = 0, texto = 0, url = 0, dentro = 0; const iniciais = new Set(Object.values(conteudo.fontes).map((f) => f[1]));
   for (const nivel of [0, 1]) for (const o of conteudo.itens) {
     if (o.k === "mecanica") continue; const r = liberar(base, save(5, { autorizado: { [o.i]: nivel } }), o.i);
-    nome += "nome" in r; texto += r.textos.some((t) => t.nivel > nivel); url += r.fontes.some((f) => !iniciais.has(f.url)); dentro += o.n.length >= 5 && r.textos.some((t) => norm(t.texto).includes(norm(o.n)));
+    nome += "nome" in r; texto += r.textos.some((t) => t.nivel > nivel); url += r.fontes.some((f) => !iniciais.has(f.url)); dentro += o.n.length >= 5 && ![...LUGAR].some((l) => norm(l) === norm(o.n)) && r.textos.some((t) => norm(t.texto).includes(norm(o.n)));
   }
   zero(nome, "nome antes da hora"); zero(texto, "texto acima do nivel"); zero(url, "endereco com nome"); zero(dentro, "nome dentro da dica leve");
 });

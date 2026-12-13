@@ -10,13 +10,21 @@ export const ROTULO = {
   arma: "Arma", tesouro: "Tesouro", saque: "Algo para pegar", cofre: "Cofre", carta: "Carta colecionável", colecionavel: "Colecionável", manobra: "Manobra", atividade: "Atividade",
   crime: "Oportunidade de crime", casa: "Esconderijo ou garagem", comercio: "Loja ou serviço", lugar: "Lugar", missao_principal: "Algo se perde nesta missão",
 };
-// Nivel 0 e texto fixo: nao passa por IA e nao tem como vazar nome.
+// Nivel 0 e texto fixo com o nome do bairro: nao passa por IA e nao tem como vazar nome de descoberta. L vira o lugar.
 const NIVEL0 = {
-  missao_secundaria: "Tem uma missão secundária aqui. Dá para fazer agora.", tarefa: "Tem uma tarefa para fazer aqui.", evento: "Algo acontece neste ponto de vez em quando. Passe com calma.",
-  segredo: "Tem um segredo neste ponto. Explore com calma.", desbloqueio: "Explore este lugar com calma. Dá para desbloquear algo aqui.", veiculo_raro: "Um veículo raro aparece por aqui.",
-  arma: "Tem uma arma para pegar aqui.", tesouro: "Tem algo de valor escondido aqui.", saque: "Tem algo para pegar aqui.", cofre: "Tem um cofre aqui.", casa: "Este lugar pode virar seu.",
+  missao_secundaria: "Tem uma missão secundária L. Dá para fazer agora.", tarefa: "Tem uma tarefa para fazer L.", evento: "Algo acontece de vez em quando L. Explore com calma.",
+  segredo: "Tem um segredo L. Explore com calma.", desbloqueio: "Dá para desbloquear algo L. Explore com calma.", veiculo_raro: "Um veículo raro aparece L.",
+  arma: "Tem uma arma para pegar L.", tesouro: "Tem algo de valor escondido L.", saque: "Tem algo para pegar L.", cofre: "Tem um cofre L.", casa: "Este lugar pode virar seu.",
   missao_principal: "Nesta missão existe algo que você só consegue uma vez. Preste atenção antes de terminar.",
 };
+const COM_PONTO = { true: "neste trecho de ", false: "em " };
+function inicio(base, o) {
+  const z = base.regioes[o.z], nome = z && (z[0] || z[1] || z[2]), perto = (o.r || "").startsWith("Perto de ");
+  return (NIVEL0[o.c] || "Vale passar L.").replace("L.", (!nome ? "aqui" : perto ? `perto de ${nome}` : COM_PONTO[o.x !== undefined] + nome) + ".");
+}
+// Evento e segredo nao tem nome no jogo: o nome vem dos sites e costuma contar o final. So aparece com tudo.
+const NOME_NO_FIM = new Set(["evento", "segredo", "desbloqueio"]);
+const nivelNome = (o) => (NOME_NO_FIM.has(o.c) ? 3 : 2);
 
 const COM_CONDICAO = new Set(["missao_secundaria", "tarefa", "evento", "segredo", "desbloqueio", "veiculo_raro"]);
 const QUEM = { jason: "Só com Jason", lucia: "Só com Lucia", qualquer: "Jason ou Lucia", ambos: "Jason e Lucia juntos", conflito: "Fontes discordam: Jason ou Lucia" };
@@ -38,21 +46,21 @@ export function criarBase(conteudo) {
     const ns = [...new Set(missoes.filter((m) => (m.cap || 0) > cap).map((m) => m.n).filter((n) => n && (n.includes(" ") ? n.length >= 7 : n.length >= 8)))].sort((a, b) => b.length - a.length);
     proibidos.set(cap, ns.length ? new RegExp("(?<![\\p{L}\\d])(" + ns.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\p{L}\\d])", "u") : null);
   }
+  // missao com o mesmo nome de um lugar publico: "em X" e o lugar e passa; "depois de X" ou "missao X" e a missao e continua proibido
+  const geo = new Set((conteudo.regioes || []).flat().filter(Boolean)), iguais = [...new Set(missoes.map((m) => m.n))].filter((n) => geo.has(n)).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const lugares = iguais.length ? new RegExp(`(?<!(?:após|depois d[aeo]|antes d[aeo]|durante|conclu\\p{L}+|termin\\p{L}+|miss(?:ão|ões)|tarefa)\\s+(?:a |o |de |da |do )?["“']?)(?<![\\p{L}\\d])(?:${iguais.join("|")})(?![\\p{L}\\d])`, "giu") : null;
   const historia = new Map(missoes.filter((m) => m.c === "missao_principal").map((m) => [chaveMissao(m.n), m]));
-  return { porId, itens: conteudo.itens, proibidos, historia, fontes: conteudo.fontes, gerado: conteudo.gerado };
+  return { porId, itens: conteudo.itens, proibidos, lugares, historia, fontes: conteudo.fontes, gerado: conteudo.gerado, regioes: conteudo.regioes };
 }
 
 const capDe = (save) => Math.min(5, Math.max(1, save.capitulo | 0 || 1));
 export const futuro = (save, o) => !!o.cap && o.cap > capDe(save);
-const limpo = (base, save, t) => (t && !base.proibidos.get(capDe(save))?.test(t) ? t : null);
+const limpo = (base, save, t) => (t && !base.proibidos.get(capDe(save))?.test(base.lugares ? t.replace(base.lugares, "·") : t) ? t : null);
 
-// niveis que existem de verdade para o item (nome aparece no 2)
+// niveis que existem de verdade para o item: 1 onde procurar, 2 quem ou o que procurar, 3 tudo
 function degraus(base, save, o) {
-  const t = o.t || {}, r = [];
-  if (limpo(base, save, t[1])) r.push(1);
-  if (limpo(base, save, o.n) || limpo(base, save, t[2])) r.push(2);
-  if (limpo(base, save, t[3])) r.push(3);
-  return r;
+  const t = o.t || {}, nome = limpo(base, save, o.n) ? nivelNome(o) : 0;
+  return [1, 2, 3].filter((n) => nome === n || limpo(base, save, t[n]));
 }
 export function nivelEfetivo(save, o) {
   if (o.k === "mecanica") return 3;
@@ -64,9 +72,9 @@ export function liberar(base, save, id) {
   const o = base.porId.get(id);
   if (!o || futuro(save, o)) return null;
   const n = nivelEfetivo(save, o), ds = degraus(base, save, o), t = o.t || {}, mec = o.k === "mecanica";
-  const r = { id: o.i, tipo: o.c, rotulo: ROTULO[o.c], regiao: limpo(base, save, o.r), nivel: n, marcas: save.marcas[o.i] || null, confianca: o.f, perdivel: !!o.p && !mec,
-    inicio: mec ? null : NIVEL0[o.c] || "Vale passar por aqui.", textos: [], proximo: mec ? null : ds.find((d) => d > n) ?? null, avisos: [] };
-  if (n >= 2) r.nome = limpo(base, save, o.n);
+  const r = { id: o.i, tipo: o.c, rotulo: ROTULO[o.c], regiao: limpo(base, save, o.r && o.d ? `${o.r}, na divisa com ${o.d}` : o.r), nivel: n, marcas: save.marcas[o.i] || null, confianca: o.f, perdivel: !!o.p && !mec,
+    inicio: mec ? null : inicio(base, o), textos: [], proximo: mec ? null : ds.find((d) => d > n) ?? null, avisos: [] };
+  if (n >= nivelNome(o)) r.nome = limpo(base, save, o.n);
   for (const d of ds) if (d <= n && t[d] && limpo(base, save, t[d])) r.textos.push({ nivel: d, texto: t[d] });
   if (o.p && !mec) r.avisos.push("Pode fechar se você avançar a história.");
   for (const [tipo, v] of o.q || []) {
@@ -82,8 +90,8 @@ export function liberar(base, save, id) {
   if (COM_CONDICAO.has(o.c) || (!mec && (o.w || o.h))) r.condicao = { quem: o.w || null, quem_texto: QUEM[o.w] || "Personagem não confirmado", quando: !!o.h, quando_texto: textoHora(o.h) || "Horário não confirmado", periodo: periodo(o.h) };
   if (!o.cap && (MISSAO.has(o.c) || o.c === "evento" || o.c === "segredo") && n < 1) r.avisos.push("Não sei de qual capítulo é. Pode ainda não estar disponível.");
   if (o.f === "conflito") r.avisos.push("As fontes discordam sobre este ponto.");
-  // o endereco da fonte costuma trazer o nome: so a partir do nivel 2
-  r.fontes = o.s.map(([f, u]) => ({ nome: base.fontes[f][0], credito: f === "gtatown" ? "Data: GTA Town" : base.fontes[f][2], url: n >= 2 && u ? u : base.fontes[f][1] }));
+  // o endereco da fonte costuma trazer o nome: so aparece junto com ele
+  r.fontes = o.s.map(([f, u]) => ({ nome: base.fontes[f][0], credito: f === "gtatown" ? "Data: GTA Town" : base.fontes[f][2], url: n >= nivelNome(o) && u ? u : base.fontes[f][1] }));
   return r;
 }
 
@@ -96,19 +104,19 @@ export function autorizar(base, save, id, nivel, confirmo) {
   return { nivel };
 }
 
-/** Marcadores: futuro vai sem id e sem tipo. */
+/** Marcadores: futuro vai sem id e sem tipo. O ultimo numero e a regiao (posicao em base.regioes), que so diz onde o ponto ja esta. */
 export function mapa(base, save) {
   const r = [];
   for (const o of base.itens) {
     if (o.x === undefined) continue;
-    if (futuro(save, o)) r.push([0, "futuro", o.x, o.y, 0]);
+    if (futuro(save, o)) r.push([0, "futuro", o.x, o.y, 0, o.z ?? -1]);
     else r.push([o.i, o.c, o.x, o.y, (save.marcas[o.i] === "concluido" ? 1 : 0) | (save.marcas[o.i] === "favorito" ? 2 : 0) | (save.autorizado[o.i] ? 4 : 0) | (o.p && o.k !== "mecanica" ? 8 : 0)
-      | (o.w === "jason" ? 16 : o.w === "lucia" ? 32 : 0) | ({ noite: 64, dia: 128 }[periodo(o.h)] || 0)]);
+      | (o.w === "jason" ? 16 : o.w === "lucia" ? 32 : 0) | ({ noite: 64, dia: 128 }[periodo(o.h)] || 0), o.z ?? -1]);
   }
   return r.sort((a, b) => a[2] - b[2] || a[3] - b[3]);   // ordem por posicao: a lista nao revela nada
 }
 
-const resumo = (base, save, o) => ({ id: o.i, tipo: o.c, rotulo: ROTULO[o.c], regiao: limpo(base, save, o.r), condicao: [QUEM[o.w], textoHora(o.h)].filter(Boolean).join(" · "), marcas: save.marcas[o.i] || null, ponto: o.x !== undefined ? [o.x, o.y] : null });
+const resumo = (base, save, o) => ({ id: o.i, tipo: o.c, rotulo: ROTULO[o.c], regiao: limpo(base, save, o.r), condicao: [QUEM[o.w], textoHora(o.h)].filter(Boolean).join(" · "), marcas: save.marcas[o.i] || null, ponto: o.x !== undefined ? [o.x, o.y] : null, zona: o.z ?? -1 });
 export const semPonto = (base, save) => base.itens.filter((o) => MISSAO.has(o.c) && o.x === undefined && !futuro(save, o)).map((o) => resumo(base, save, o));
 export function avancar(base, save) {
   const cap = capDe(save);

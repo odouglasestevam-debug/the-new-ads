@@ -7,7 +7,8 @@ const GRUPOS = [
   ["Para coletar", ["tesouro", "arma", "cofre", "saque", "carta", "colecionavel"]],
   ["Cidade", ["comercio", "atividade", "manobra", "crime", "lugar"]],
 ];
-const est = { itens: [], cfg: {}, sel: null, luz: 0 };
+const est = { itens: [], cfg: {}, sel: null, luz: 0, areas: null, area: null, naArea: (t, n) => !est.area || dentroDe(est.area).some((z) => est.cfg.regioes[z][NIVEL[t]] === n) };
+const NIVEL = { bairro: 0, area: 0, cidade: 1, condado: 2 };   // posição de cada um em regioes: [bairro, cidade, condado]
 const guarda = {
   ler(k, p) { try { return JSON.parse(localStorage.getItem("faro." + k)) ?? p; } catch { return p; } },
   por(k, v) { try { localStorage.setItem("faro." + k, JSON.stringify(v)); } catch { /* sem armazenamento, segue */ } },
@@ -31,7 +32,8 @@ function avisar(t) { const a = $("#aviso"); a.textContent = t; a.classList.add("
 const SELO = { cruzada: "Confere em mais de uma fonte", unica: "Vem de uma fonte só", conflito: "As fontes discordam", jogo: "Conferido no jogo" };
 const simb = (n) => `<svg class="simb" viewBox="0 0 256 256" aria-hidden="true"><path d="${GLIFO[n]}"/></svg>`;
 const doBit = (b) => [b & BIT.jason ? "Só com Jason" : b & BIT.lucia ? "Só com Lucia" : "", b & BIT.noite ? "À noite" : b & BIT.dia ? "De dia" : ""].filter(Boolean).join(" · ");
-const PEDIR = { 1: "Quero uma dica", 2: "Dizer o que é", 3: "Mostrar tudo" };
+const COISA = new Set(["veiculo_raro", "arma", "tesouro", "saque", "cofre"]);
+const pedirTexto = (r) => ({ 1: "Onde procurar", 2: COISA.has(r.tipo) ? "Dizer o que é" : "O que procurar", 3: "Mostrar tudo" })[r.proximo];
 
 function abrirFolha(html, nova) {
   const f = $("#folha"), estava = !f.hidden;
@@ -78,7 +80,7 @@ function ficha(r, { nova = false, acesa = 0 } = {}) {
     p.innerHTML = `<div class="confirma"><p>Isso conta como fazer e o que você ganha.</p><div class="par"><button class="acao" type="button">Mostrar tudo</button><button class="acao calma" type="button">Agora não</button></div></div>`;
     const [sim, nao] = todos("button", p); sim.onclick = () => pedir(true); nao.onclick = () => ficha(r); p.scrollIntoView({ block: "nearest" }); nao.focus({ preventScroll: true });
   }
-  if (r.proximo) { p.innerHTML = `<button class="acao" type="button">${PEDIR[r.proximo]}</button>`; $("button", p).onclick = () => (r.proximo === 3 ? confirmar() : pedir(false)); }
+  if (r.proximo) { p.innerHTML = `<button class="acao" type="button">${pedirTexto(r)}</button>`; $("button", p).onclick = () => (r.proximo === 3 ? confirmar() : pedir(false)); }
   else if (!cidade && r.nivel < 3) p.innerHTML = `<p class="vazio">É tudo o que eu sei sobre este ponto.</p>`;
 
   todos("[data-m]", f).forEach((b) => (b.onclick = async () => {
@@ -106,24 +108,24 @@ async function ir(nome) {
 const TELAS = {
   async perto(t) {
     const [x, y] = mapa.meio();
-    const perto = est.itens.filter((i) => i[0] && !(i[4] & 1) && GRUPOS[0][1].includes(i[1]) && serve(i)).map((i) => [Math.hypot(i[2] - x, i[3] - y) * 32, i]).sort((a, b) => a[0] - b[0]).slice(0, 12);
-    t.innerHTML = `<h1>Perto daqui</h1><p class="apoio">Conta a partir do meio do mapa. Arraste o mapa até onde você está no jogo e volte aqui.</p><ul class="lista" data-p></ul>
+    const perto = est.itens.filter((i) => i[0] && !(i[4] & 1) && GRUPOS[0][1].includes(i[1]) && serve(i) && naArea(i[5])).map((i) => [Math.hypot(i[2] - x, i[3] - y) * 32, i]).sort((a, b) => a[0] - b[0]).slice(0, 12);
+    t.innerHTML = `<h1>Perto daqui</h1><p class="apoio">Conta a partir do meio do mapa. Arraste o mapa até onde você está no jogo e volte aqui.</p>${soAqui()}<ul class="lista" data-p></ul>
       <h2>Procurar loja, lugar ou colecionável</h2><form class="campo"><input name="q" aria-label="Nome" placeholder="Nome como no jogo" autocomplete="off"><button class="acao" type="submit">Buscar</button></form><ul class="lista" data-b></ul>
       <h2>Missões sem ponto no mapa</h2><p class="apoio">Sei que existem, mas a posição ainda não está confirmada. As dicas ajudam a achar.</p><ul class="lista" data-s></ul>`;
-    linhas($("[data-p]", t), perto.map(([d, i]) => ({ id: i[0], tipo: i[1], rotulo: est.cfg.rotulos[i[1]], regiao: "", condicao: doBit(i[4]), ponto: [i[2], i[3]], dist: metros(d) })));
+    linhas($("[data-p]", t), perto.map(([d, i]) => ({ id: i[0], tipo: i[1], rotulo: est.cfg.rotulos[i[1]], regiao: nomeRegiao(i[5]), condicao: doBit(i[4]), ponto: [i[2], i[3]], dist: metros(d) })));
     $("form", t).onsubmit = async (e) => {
       e.preventDefault(); const r = await api("buscar?q=" + encodeURIComponent(e.target.q.value)), u = $("[data-b]", t); u.innerHTML = "";
       if (r.itens?.length) linhas(u, r.itens); else u.innerHTML = `<li class="vazio">Nada com esse nome. Tente só uma parte dele.</li>`;
     };
     const s = await api("sem-ponto"), u = $("[data-s]", t);
-    if (u) linhas(u, s.itens.filter((i) => i.marcas !== "concluido").sort((a, b) => (a.regiao || "zz").localeCompare(b.regiao || "zz")));
+    tirarFiltro(t); if (u) linhas(u, s.itens.filter((i) => i.marcas !== "concluido" && naArea(i.zona)).sort((a, b) => (a.regiao || "zz").localeCompare(b.regiao || "zz")));
   },
   async avancar(t) {
     const r = await api("avancar");
     t.innerHTML = `<h1>Antes de avançar</h1><p class="apoio">O que pode fechar se você seguir na história do capítulo ${r.capitulo}. Minha base ainda é parcial: lista vazia não garante que não falta nada.</p>
       <h2>Vai começar uma missão da história?</h2><p class="apoio">Escreva o nome como aparece no jogo. Eu digo se existe algo que só dá para pegar nela.</p>
       <form class="campo"><input name="n" aria-label="Nome da missão" autocomplete="off" autocapitalize="words" required><button class="acao" type="submit">Conferir</button></form><p class="resposta" role="status"></p>
-      <h2>Aberto agora</h2><ul class="lista"></ul>`;
+      <h2>Aberto agora</h2>${soAqui()}<ul class="lista"></ul>`; tirarFiltro(t); r.abertos = r.abertos.filter((i) => naArea(i.zona));
     const u = $("ul", t);
     if (r.abertos.length) linhas(u, r.abertos); else u.innerHTML = `<li class="vazio">Não achei nada pendente fora da história.</li>`;
     $("form", t).onsubmit = async (e) => {
@@ -138,7 +140,7 @@ const TELAS = {
     t.innerHTML = !c.configurado ? `<h1>Em que capítulo você está?</h1><p class="apoio">Tudo o que vem depois fica escondido até você mudar aqui.</p>${capitulos}` : `<h1>Você</h1><h2>Capítulo atual</h2>${capitulos}
       <h2>Quanto mostrar ao tocar em um ponto</h2><div class="escolha texto" data-n>${niveis.map(([a, b], n) => `<button type="button" aria-pressed="${c.nivel_padrao === n}">${a}<small>${b}</small></button>`).join("")}</div>
       <h2>Feito até agora</h2><p>${feitos === 0 ? "Nada marcado ainda. Toque em um ponto e em Já fiz." : `${feitos} ${feitos === 1 ? "ponto marcado" : "pontos marcados"}.`}</p>
-      <h2>De onde vêm os dados</h2><p class="apoio">Base própria, atualizada em ${new Date(c.dados_de).toLocaleDateString("pt-BR")}. O fundo do mapa é do Open GTA 6 Map e os símbolos são do Phosphor Icons. Projeto de fã, sem ligação com a Rockstar Games.</p>
+      <h2>De onde vêm os dados</h2><p class="apoio">Base própria, atualizada em ${new Date(c.dados_de).toLocaleDateString("pt-BR")}. Os nomes das cidades e dos bairros são os do jogo. As divisas tracejadas são aproximadas: o jogo não publica a linha, então calculei pelos prédios vizinhos. O fundo do mapa é do Open GTA 6 Map e os símbolos são do Phosphor Icons. Projeto de fã, sem ligação com a Rockstar Games.</p>
       ${c.creditos.map((f) => `<p><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.credito)}</a></p>`).join("")}`;
     todos("[data-c] button", t).forEach((b, n) => (b.onclick = async () => {
       const primeira = !c.configurado; if (!(await api("save", { capitulo: n + 1 })).ok) return avisar("Não consegui salvar. Tente de novo.");
@@ -152,9 +154,10 @@ function filtros() {
   est.sel = null; mapa.pintar(); const n = {}; for (const i of est.itens) n[i[1]] = (n[i[1]] || 0) + 1;
   const chip = (attr, on, nome) => `<button class="chip" type="button" ${attr} aria-pressed="${on}">${nome}</button>`;
   const horas = [[null, "Tanto faz", "relogio"], ["dia", "Dia", "sol"], ["noite", "Noite", "lua"]];
-  const f = abrirFolha(`<h2>No mapa</h2><h3>No jogo agora é</h3><div class="chips">${horas.map(([v, n, g]) => `<button class="chip" type="button" data-h="${v ?? ""}" aria-pressed="${agora.hora === v}">${simb(g)}${n}</button>`).join("")}</div>
+  const f = abrirFolha(`<h2>No mapa</h2><h3>Onde</h3><div class="chips"><button class="chip" type="button" data-onde aria-pressed="${!!est.area}">${simb("pino")}${est.area ? `Só ${esc(est.area.n)}` : "Escolher cidade ou bairro"}</button></div><h3>No jogo agora é</h3><div class="chips">${horas.map(([v, n, g]) => `<button class="chip" type="button" data-h="${v ?? ""}" aria-pressed="${agora.hora === v}">${simb(g)}${n}</button>`).join("")}</div>
     <p class="apoio miudo">Esconde só o que tem horário confirmado e não bate. O resto continua no mapa.</p>${GRUPOS.map(([g, ts]) => `<h3>${g}</h3><div class="chips">${ts.filter((k) => n[k]).map((k) => chip(`data-t="${k}"`, ligados.has(k), TIPO[k][0])).join("")}</div>`).join("")}
     <h3>Extras</h3><div class="chips">${chip('data-x="feitos"', verFeitos, "O que já fiz")}${chip('data-x="futuro"', verFuturo, "Mais para a frente")}</div>`, true);
+  $("[data-onde]", f).onclick = () => folhaArea(est.area);
   todos("[data-t]", f).forEach((b) => { b.prepend(icone(b.dataset.t)); b.onclick = () => { const k = b.dataset.t; if (!ligados.delete(k)) ligados.add(k); b.setAttribute("aria-pressed", ligados.has(k)); guarda.por("filtros", [...ligados]); mapa.pintar(); }; });
   todos("[data-h]", f).forEach((b) => (b.onclick = () => { agora.hora = b.dataset.h || null; guarda.por("agora", agora); todos("[data-h]", f).forEach((o) => o.setAttribute("aria-pressed", o === b)); mapa.pintar(); }));
   todos("[data-x]", f).forEach((b) => (b.onclick = () => {
@@ -163,10 +166,50 @@ function filtros() {
   }));
 }
 
+/* ---------- área: condado, cidade ou bairro ---------- */
+const dentroDe = (a) => est.cfg.regioes.flatMap((r, z) => (r[NIVEL[a.t]] === a.n ? [z] : []));
+let zonas = null;   // conjunto das regiões do filtro; null = mapa todo
+const naArea = (z) => !zonas || zonas.has(z);
+const nomeRegiao = (z) => { const [b, c, k] = est.cfg.regioes[z] || []; return b ? `${b}, ${c || k}` : c || k || ""; };
+const soAqui = () => (est.area ? `<div class="so-aqui"><span>Só ${esc(est.area.n)}</span><button type="button" data-tudo>Tirar filtro</button></div>` : "");
+const tirarFiltro = (t) => todos("[data-tudo]", t).forEach((b) => (b.onclick = () => { filtrarArea(null); TELAS[$(".barra [aria-current]").dataset.tela](t); }));
+function filtrarArea(a) {
+  est.area = a; zonas = a ? new Set(dentroDe(a)) : null; guarda.por("area", a); placaArea();
+  if (a) mapa?.enquadrar(est.itens.filter((i) => naArea(i[5]))); mapa?.pintar();
+}
+/** Com filtro: o nome da área e o X. Sem filtro: onde está o meio do mapa. */
+function placaArea() {
+  const p = $("#area"), b = $("#b-area"); p.classList.toggle("so", !!est.area); $("#b-area-x").hidden = !est.area; let nome = "Filtrar por cidade ou bairro";
+  if (est.area) nome = `Só ${est.area.n}`;
+  else if (mapa?.zoom() >= 2) { const [x, y] = mapa.meio(); let m = 30, z = -1; for (const i of est.itens) if (i[5] >= 0) { const d = Math.abs(i[2] - x) + Math.abs(i[3] - y); if (d < m) { m = d; z = i[5]; } } if (z >= 0) nome = nomeRegiao(z); }
+  b.innerHTML = `${simb(est.area ? "funil" : "pino")}<span>${esc(nome)}</span>`; b.setAttribute("aria-label", est.area ? `Filtro: ${nome}. Trocar` : `${nome}. Filtrar por área`);
+}
+/** Escolha em três passos na mesma folha; nada muda no mapa até confirmar. */
+function folhaArea(ver) {
+  if (!$("#tela").hidden) ir("mapa");
+  est.sel = null; const R = est.cfg.regioes, conta = new Map(), soma = (z, t) => { const k = R[z]?.[t]; if (k) conta.set(t + k, (conta.get(t + k) || 0) + 1); };
+  for (const i of est.itens) if (i[0] && !(i[4] & 1) && GRUPOS[0][1].includes(i[1])) for (const t of [0, 1, 2]) soma(i[5], t);
+  const casa = ver && R.find((r) => r[NIVEL[ver.t]] === ver.n), [, cid, cond] = casa || [], cidade = ver && ver.t !== "condado" ? cid : null;
+  const unicos = (t, filtro) => [...new Set(R.filter(filtro).map((r) => r[t]).filter(Boolean))].map((n) => [n, conta.get(t + n) || 0]).sort((a, b) => b[1] - a[1]);
+  const chips = (t, l) => `<div class="chips">${l.map(([n, q]) => `<button class="chip" type="button" data-a="${t}" data-n="${esc(n)}" aria-pressed="${(t === "condado" ? cond : t === "cidade" ? cidade : ver?.n) === n}">${esc(n)} <b>${q}</b></button>`).join("")}</div>`;
+  const cidades = unicos(1, (r) => !cond || r[2] === cond), bairros = cidade ? unicos(0, (r) => r[1] === cidade) : [], soltos = cond && !cidade ? unicos(0, (r) => r[2] === cond && !r[1]) : [];
+  const ativa = est.area && ver && est.area.t === ver.t && est.area.n === ver.n, total = ver ? conta.get(NIVEL[ver.t] + ver.n) || 0 : 0;
+  const f = abrirFolha(`<h2>${ver ? esc(ver.n) : "Onde você está?"}</h2><p class="onde">${ver ? `${total === 1 ? "1 descoberta" : `${total} descobertas`} que você ainda não fez${ver.t === "condado" ? "" : `, em ${esc(ver.t === "bairro" && cid ? cid : cond)}`}` : "O número é de descobertas que você ainda não fez."}</p>
+    ${bairros.length ? `<h3>Bairros de ${esc(cidade)}</h3>${chips("bairro", bairros)}` : ""}
+    ${ver && !ativa ? `<button class="acao" type="button" data-so>Mostrar só ${esc(ver.n)}</button>` : ""}${est.area ? `<button class="acao calma" type="button" data-todo>Mostrar o mapa todo</button>` : ""}
+    <h3>${cond ? `Cidades de ${esc(cond)}` : "Cidades"}</h3>${chips("cidade", cidades)}${soltos.length ? `<h3>Outros lugares de ${esc(cond)}</h3>${chips("bairro", soltos)}` : ""}
+    <h3>Condados</h3>${chips("condado", unicos(2, () => true))}`, true);
+  mapa.pintar();
+  todos("[data-a]", f).forEach((b) => (b.onclick = () => folhaArea({ t: b.dataset.a, n: b.dataset.n })));
+  const so = $("[data-so]", f), todo = $("[data-todo]", f);
+  if (so) so.onclick = () => { filtrarArea(ver); fechar(); if (!est.itens.some(visivel)) avisar("Nada aqui com os filtros de agora. Ligue mais tipos no botão de filtros."); };
+  if (todo) todo.onclick = () => { filtrarArea(null); fechar(); };
+}
+
 /* ---------- entrada ---------- */
 /** Só esconde o que se sabe que não serve agora. Sem informação, continua aparecendo. */
 const serve = (i) => !((agora.quem === "jason" && i[4] & BIT.lucia) || (agora.quem === "lucia" && i[4] & BIT.jason) || (agora.hora === "dia" && i[4] & BIT.noite) || (agora.hora === "noite" && i[4] & BIT.dia));
-const visivel = (i) => (i[1] === "futuro" ? verFuturo : ligados.has(i[1]) && (verFeitos || !(i[4] & 1)) && serve(i));
+const visivel = (i) => naArea(i[5]) && (i[1] === "futuro" ? verFuturo : ligados.has(i[1]) && (verFeitos || !(i[4] & 1)) && serve(i));
 function quemJoga(q) { agora.quem = agora.quem === q ? null : q; guarda.por("agora", agora); pintarQuem(); fechar(); avisar(agora.quem ? `Escondi o que é só d${q === "jason" ? "a Lucia" : "o Jason"}.` : "Mostrando os dois."); }
 const pintarQuem = () => todos("[data-quem]").forEach((b) => b.setAttribute("aria-pressed", agora.quem === b.dataset.quem));
 function aoTocar(i) {
@@ -174,11 +217,14 @@ function aoTocar(i) {
   if (i[1] === "futuro") { fechar(); return avisar("Mais para a frente. Volte quando avançar na história."); }
   abrir(i[0], [i[2], i[3]]);
 }
-async function carregar() { const [c, m] = await Promise.all([api("estado"), api("mapa")]); est.cfg = c; est.itens = m.itens; $("#b-capitulo").textContent = `Capítulo ${c.capitulo}`; mapa?.pintar(); }
+async function carregar() { const [c, m] = await Promise.all([api("estado"), api("mapa")]); est.cfg = c; est.itens = m.itens; if (est.area) zonas = new Set(dentroDe(est.area)); $("#b-capitulo").textContent = `Capítulo ${c.capitulo}`; mapa?.pintar(); }
 function entrada() { $("#app").hidden = true; $("#entrada").hidden = false; $("#pin").focus(); }
 async function comecar() {
   await carregar(); $("#entrada").hidden = true; $("#app").hidden = false;
-  mapa ??= criarMapa(est, visivel, aoTocar, guarda.ler("vista", null), (v) => guarda.por("vista", v));
+  est.areas ??= await fetch("/areas.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const a = guarda.ler("area", null); if (!mapa && a && a.t in NIVEL && dentroDe(a).length) { est.area = a; zonas = new Set(dentroDe(a)); }
+  mapa ??= criarMapa(est, visivel, aoTocar, (t, n) => folhaArea({ t: t === "area" ? "bairro" : t, n }), guarda.ler("vista", null), (v) => { guarda.por("vista", v); placaArea(); });
+  placaArea();
   if (!est.cfg.configurado) ir("voce");
 }
 $("#entrada").onsubmit = async (e) => {
@@ -188,7 +234,7 @@ $("#entrada").onsubmit = async (e) => {
 };
 todos(".barra button").forEach((b) => (b.onclick = () => ir(b.dataset.tela)));
 todos("[data-quem]").forEach((b) => (b.onclick = () => quemJoga(b.dataset.quem))); pintarQuem();
-$("#b-capitulo").onclick = () => ir("voce"); $("#b-filtros").onclick = filtros;
+$("#b-capitulo").onclick = () => ir("voce"); $("#b-filtros").onclick = filtros; $("#b-area").onclick = () => folhaArea(est.area); $("#b-area-x").onclick = () => filtrarArea(null);
 addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
 comecar().catch(() => {});
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});

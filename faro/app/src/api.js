@@ -35,7 +35,7 @@ export default {
     if (!(await logado(req, env))) return json({ erro: "entrar" }, 401);
     const save = await s.ler();
     switch (rota) {
-      case "GET /api/estado": return json({ capitulo: save.capitulo, nivel_padrao: save.nivel_padrao, configurado: save.configurado, rotulos: ROTULO, dados_de: base.gerado, creditos: Object.values(base.fontes).map(([nome, u, credito]) => ({ nome, url: u, credito })) });
+      case "GET /api/estado": return json({ capitulo: save.capitulo, nivel_padrao: save.nivel_padrao, configurado: save.configurado, rotulos: ROTULO, dados_de: base.gerado, regioes: base.regioes, creditos: Object.values(base.fontes).map(([nome, u, credito]) => ({ nome, url: u, credito })) });
       case "GET /api/mapa": return json({ itens: mapa(base, save) });
       case "GET /api/sem-ponto": return json({ itens: semPonto(base, save) });
       case "GET /api/avancar": return json(avancar(base, save));

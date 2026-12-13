@@ -31,7 +31,7 @@ def gravar(nome, obj):
 
 def aberto():
     n = 0
-    for f in ("locations", "places", "categories", "districts"):
+    for f in ("locations", "places", "categories", "districts", "routes"):
         n += gravar(f"aberto_{f}.json", baixar(f"https://raw.githubusercontent.com/fbritoferreira/gta6/main/public/data/{f}.json"))
     return n
 
