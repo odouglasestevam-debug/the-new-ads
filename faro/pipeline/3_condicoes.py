@@ -5,7 +5,7 @@ import collections as C, hashlib, html, importlib.util, json, math, pathlib, re,
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 def modulo(arq, nome):
     s = importlib.util.spec_from_file_location(nome, RAIZ / "pipeline" / arq); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-ia = modulo("4_dicas.py", "dicas"); norm = ia.norm
+ia = modulo("apoio_ia.py", "dicas"); norm = ia.norm
 if "--teto" not in sys.argv: ia.TETO = 0.5
 VERSAO = "c1"
 PISTA = re.compile(r"\b(Jason|Lucia|either|both (?:characters|protagonists)|nights?|night ?time|day ?time|daylight|dawn|dusk|sunset|sunrise|midnight|noon|morning|afternoon|evening|after dark|\d{1,2}(?::\d\d)? ?(?:am|pm|a\.m\.|p\.m\.)|\d{1,2}:\d\d)\b", re.I)

@@ -26,6 +26,7 @@
     <button id="b-filtros" class="redondo" type="button" aria-label="Escolher o que aparece no mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
   </header>
   <div id="area" class="area"><button id="b-area" type="button"></button><button id="b-area-x" type="button" aria-label="Mostrar o mapa todo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="pilula" class="pilula" hidden><button type="button" data-voltar></button><button type="button" data-dispensar aria-label="Tirar daqui"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <section id="tela" class="tela" hidden tabindex="-1"></section>
   <section id="folha" class="folha" role="dialog" aria-modal="false" aria-label="Detalhe do ponto" hidden tabindex="-1"></section>
   <nav class="barra" aria-label="Seções">
@@ -38,7 +39,7 @@
 <form id="entrada" class="entrada" hidden>
   <img class="cena" src="/entrada.svg" alt="">
   <h1>Faro</h1>
-  <p>Mostra onde vale parar. O que tem lá, só se você pedir.</p>
+  <p>Diz a próxima coisa a fazer. O resto, só quando você pedir.</p>
   <label for="pin">Sua senha</label>
   <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
   <button class="acao" type="submit">Entrar</button>

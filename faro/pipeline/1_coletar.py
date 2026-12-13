@@ -82,6 +82,14 @@ def gtawiki():
             if "revisions" in g:
                 paginas[g["title"]] = {"em": g["revisions"][0]["timestamp"], "texto": g["revisions"][0]["slots"]["main"]["content"]}
     if len(paginas) < 200: raise RuntimeError("poucas paginas")
+    # pagina de cada missao, so para a etapa 3b: e onde a wiki diz o que precisa ser feito antes
+    nomes = sorted({m["name"] for m in json.loads((OUT / "town_missions.json").read_bytes())["entries"]} | {x.strip() for x in re.findall(r"\[\[([^\]|#]+)", mis[:mis.index("==Previewed Missions")]) if ":" not in x}) if (OUT / "town_missions.json").exists() else []
+    missoes = {}
+    for i in range(0, len(nomes), 40):
+        q = wiki_api(action="query", titles="|".join(nomes[i:i+40]), prop="revisions", rvprop="content", rvslots="main", redirects=1)["query"]
+        for g in q["pages"]:
+            if "revisions" in g and "{{Infobox gameplay" in (x := g["revisions"][0]["slots"]["main"]["content"]): missoes[g["title"]] = x
+    if len(missoes) >= 80: gravar("wiki_missoes.json", missoes)
     return gravar("wiki_paginas.json", paginas)
 
 FONTES = {f.__name__: f for f in (aberto, gta6help, databank, gtatown, gtawiki)}

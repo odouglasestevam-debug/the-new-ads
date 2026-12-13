@@ -103,13 +103,18 @@ O app consulta só a nossa base (`faro/base/faro.db`). Os outros sites apenas a 
 | Etapa | Arquivo em `faro/pipeline/` | O que faz |
 |---|---|---|
 | 1 | `1_coletar.py` | Baixa as fontes. Se uma cair, vale a cópia anterior |
+| 1b | `1b_guias.py` | Baixa os guias do GTA6Walk, fonte principal do passo a passo |
 | 2 | `2_consolidar.py` | Registra cada fonte, junta repetidos, guarda a origem de cada fato, marca conflito. Recusa fonte que encolher mais de 15% |
 | 2b | `2b_regioes.py` | Diz o bairro, a cidade e o condado de cada ponto, acha a referência mais próxima e gera os nomes, divisas e rodovias do mapa |
 | 3 | `3_condicoes.py` | Extrai quem pode fazer (Jason, Lucia) e o horário, sempre com o trecho que prova. Encontro do GTA Town só entra se duas leituras independentes concordarem |
-| Apoio | `apoio_mcp.py` | Uso manual. Os MCPs ficam fora do app |
-| 4 | `4_dicas.py` | Escreve dicas em português só do que mudou, com auditoria e teto de gasto |
+| 3b | `3b_requisitos.py` | O que precisa estar feito antes de cada ponto, com a fonte |
+| 3c | `3c_fotos.py` | Lê a foto do lugar e diz a que prédio e a que lado olhar (usa OpenAI; 461 fotos sem leitura por falta de crédito em 13/12) |
+| 3d | `3d_detalhes.py` | Traduz o detalhe de cada ponto simples (colecionável, loja, arma, veículo) numa frase, sem acrescentar nada |
+| 3e | `3e_curadoria.py` | Lê o passo a passo escrito à mão em `base/curadoria/*.txt` e grava como atividade, com validação. Formato no topo do arquivo. `lugares.tsv` traduz nomes de lugares |
+| Apoio | `apoio_mcp.py`, `apoio_ia.py` | Uso manual dos MCPs e acesso à OpenAI. Os dois ficam fora do app |
+| 4 | `4_atividades.py` | Vira atividade pontual tudo que a curadoria não cobriu, a partir das dicas já auditadas. Não escreve nada novo. O `4_dicas.py` saiu |
 | 5 | `5_exportar.py` | Gera o pacote privado que o servidor lê |
-| Todas | `atualizar.py` | Roda de 1 a 5, sem publicar. Tarefa do Windows "Faro Atualizar Base", todo dia às 13:15 |
+| Todas | `atualizar.py` | Roda tudo, sem publicar. Se um ponto da curadoria sumir da fonte, vira aviso e não derruba a rotina. Tarefa do Windows "Faro Atualizar Base", todo dia às 13:15 |
 
 **Cobertura:** 10.297 itens. 9.942 com ponto. Das 139 missões secundárias e tarefas, **34 têm ponto exato** e 105 ficam na lista "sem ponto". 9 itens têm conflito de capítulo e usam o capítulo mais tardio.
 
@@ -160,6 +165,8 @@ Missão sem posição confirmada aparece na lista "sem ponto". **Nunca se invent
 
 ### 7.1 Classes e teto
 
+> Desde 13/12 o app não usa níveis: o passo a passo da seção 7.4 substitui as colunas "Padrão" e "Teto" para descobertas. História futura continua bloqueada.
+
 | Classe | Exemplo | Padrão | Teto |
 |---|---|---|---|
 | `mecanica` | Como evoluir um atributo | Resposta completa | 3 |
@@ -188,27 +195,40 @@ Decisão de 13/12: **mapa completo e ponto exato desde o início.** A proteção
 | Evento aleatório | Exato | "Evento aleatório" |
 | Missão secundária, favor | Exato | "Missão secundária" ou "Favor" |
 | Missão secreta, easter egg | Exato | "Segredo" |
-| Algo para desbloquear | Exato | "Dá para desbloquear algo aqui" |
+| Algo para desbloquear | Exato | "Desbloqueio" |
 | Veículo raro | Exato | "Veículo raro" |
 | Depende de capítulo futuro | Exato, apagado | "Mais para a frente" |
 | Missão principal | Fora do mapa | |
 
 Nome, personagem, recompensa e solução nunca vão para o celular antes do pedido.
 
-### 7.4 Dica em degraus (exemplo fictício, regra de 13/12)
+### 7.4 Copiloto por etapas (13/12, substitui os quatro níveis)
 
-O nível 0 diz **o lugar e que existe algo a ganhar**. Aviso vago ("tem algo nesta parte do mapa") não resolve a sensação de estar perdendo coisas.
+Princípio: **mostrar só a próxima ação útil.** O jogador lê, volta ao jogo, executa e toca em "Concluí essa etapa".
 
-| Nível | O que entrega | Texto |
+Cada ponto do mapa pertence a uma **atividade**, de um destes tipos:
+
+| Tipo | Progresso | Uso |
 |---|---|---|
-| 0 | Tipo e bairro | "Algo acontece de vez em quando neste trecho de Little Cuba. Explore com calma." |
-| 1, onde procurar | Bairro e uma referência real perto | "Explore Little Cuba, a uns 60 m ao sul do posto." |
-| 2, o que procurar | A pessoa ou a coisa, sem dizer o que acontece | "Procure um homem de terno ao lado de um carro quebrado." |
-| 3, mostrar tudo | Nome, solução e recompensa, após confirmar | Passo a passo completo |
+| `cadeia` | Um só para todos os pontos dela | Missões, desafios e segredos com vários lugares |
+| `receita` | Por ponto, com o mesmo passo a passo | Colecionáveis e tipos repetidos |
+| `pontual` | Um ponto, um acontecimento | Eventos soltos |
 
-Se a auditoria achar a dica 2 invasiva, entra uma versão mais vaga. Descrição de pessoa só existe quando a fonte conta: nada de aparência inventada. O nome de evento, segredo e desbloqueio só aparece no nível 3.
+Cada etapa guarda a ação, o sinal de que deu certo, ajudas extras, motivos de nada acontecer e avisos. Regras:
 
-Gerar os quatro textos em lote traz três ganhos: um segundo modelo audita se o nível 0 revela algo do 3, a resposta sai instantânea e o custo por dica é zero.
+1. **Exigência vem primeiro.** Missão que falta aparece antes da etapa, com atalho "Como fazer". A etapa só abre se ele pedir "Ver a etapa mesmo assim".
+2. **Dizer qual.** Nome do hotel, qual placa, qual lado do prédio. Frase genérica ("explore com calma") é recusada pelo validador.
+3. **"Preciso de mais uma dica" não avança.** Dá mais detalhe sobre a mesma etapa. A última ajuda é o ponto exato no mapa.
+4. **Tocou na recompensa, recebe o começo.** O ponto do fim de uma cadeia manda para o início dela.
+5. **"Estou aqui, mas nada aconteceu"** mostra só motivos que estão nas fontes. Sem motivo conhecido, o app diz isso.
+6. **Limitação à vista.** Completude `completa`, `parcial` ou `curta`, com o que falta escrito na ficha.
+7. **O celular recebe só a etapa atual.** A seguinte não sai do servidor antes de "Concluí essa etapa" ou da solução completa confirmada.
+
+**Cobertura em 13/12:** 178 cadeias (144 completas, 34 parciais), 46 receitas (41 completas), 774 pontuais (37 completas, 24 parciais, 713 com descrição curta). Todas as 3.991 descobertas têm passo a passo.
+
+**Fontes do passo a passo:** GTA6Walk (principal), GTA Wiki e GTA Town. Fora, por erro ou cópia sem origem: leonidahub, vicepedium, gta6.house, itemlevel, meowdb e playday.
+
+**Atenção:** `base/curadoria/` foi escrita à mão, tem spoiler e fica fora do Git. Existe só no disco; entra na cópia diária do HD externo (12:30). Não dá para gerar de novo.
 
 ### 7.5 Alerta de perdível
 
@@ -361,7 +381,7 @@ CREATE TABLE objetivo (id TEXT PRIMARY KEY, save_id TEXT NOT NULL, texto TEXT NO
 CREATE TABLE sessao (id TEXT PRIMARY KEY, save_id TEXT NOT NULL, minutos INTEGER, objetivo TEXT, roteiro_json TEXT, em TEXT);
 ```
 
-O padrão do save vai no máximo até 2. O nível 3 só existe em `autorizacao`, por item.
+Na versão no ar não há nível: o save guarda a etapa atual e as ajudas pedidas por atividade.
 
 ### Confiabilidade
 
@@ -440,6 +460,8 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 | 12/12 | Evento mostra quem (Jason ou Lucia) e horário já no nível 0 |
 | 13/12 | Nomes de condado, cidade e bairro e divisas no mapa, com filtro por qualquer um deles |
 | 13/12 | Dica 1 diz onde procurar, dica 2 diz quem ou o que procurar |
+| 13/12 | **Copiloto por etapas no lugar dos níveis de spoiler.** Só a próxima ação; concluir e pedir dica são botões separados |
+| 13/12 | Exigência (missão, horário, personagem) aparece antes da ação, nunca no fim |
 | 13/12 | Visual do mapa impresso de Leonida (mar turquesa, terra verde, cidade cinza) com ícones chapados de contorno preto e painéis cor de ameixa. Tudo desenhado por nós, sem arquivo da Rockstar ou da IGN |
 
 **Em aberto:** deixar a tarefa diária republicar o app sozinha quando a base mudar.
@@ -463,6 +485,7 @@ Cada fase termina em algo que você usa jogando, e a seguinte só começa com se
 - [ ] Marcador próprio do jogador, para cravar as missões sem ponto.
 - [x] Nomes, divisas, filtro por área, dicas concretas e visual diurno (13/12): 1.252 dicas refeitas com US$ 2,67 de OpenAI, 25 testes do portão passando, zoom a 57 quadros por segundo no celular simulado.
 - [x] Publicar.
+- [x] Copiloto por etapas (13/12): curadoria de todas as atividades, ficha nova, retomada e "Em andamento". 49 testes passando.
 - [ ] Usar numa sessão real. *Aceite: não precisar de outro site.*
 
 ### Fase 2: assistente e descoberta

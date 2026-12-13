@@ -1,11 +1,11 @@
 // Quem (Jason, Lucia) e quando. So imprime contagem.
 import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
 import { criarBase, liberar, mapa, futuro } from "../src/portao.js";
-const c = JSON.parse(fs.readFileSync(new URL("../src/conteudo.json", import.meta.url), "utf8")), base = criarBase(c), s = (capitulo) => ({ capitulo, nivel_padrao: 0, autorizado: {}, marcas: {} });
+const c = JSON.parse(fs.readFileSync(new URL("../src/conteudo.json", import.meta.url), "utf8")), base = criarBase(c), s = (capitulo) => ({ capitulo, progresso: {}, marcas: {} });
 const com = ["missao_secundaria", "tarefa", "evento", "segredo", "desbloqueio", "veiculo_raro"], zero = (n, r) => assert.equal(n, 0, `${r}: ${n}`);
 const itens = c.itens.filter((o) => com.includes(o.c) && !futuro(s(3), o)).map((o) => [o, liberar(base, s(3), o.i)]);
-test("todo evento e missao diz quem e quando ja no nivel 0, nem que seja nao confirmado", () => {
-  assert.ok(itens.length > 500); zero(itens.filter(([, r]) => r.nivel !== 0 || !r.condicao?.quem_texto || !r.condicao?.quando_texto).length, "sem quem ou quando");
+test("todo evento e missao diz quem e quando logo ao tocar no ponto, nem que seja nao confirmado", () => {
+  assert.ok(itens.length > 500); zero(itens.filter(([, r]) => !r.condicao?.quem_texto || !r.condicao?.quando_texto).length, "sem quem ou quando");
 });
 test("sem dado na base o app diz que nao sabe, e com dado nunca diz que nao sabe", () => {
   zero(itens.filter(([o, r]) => !!o.w === r.condicao.quem_texto.includes("não confirmado")).length, "quem trocado"); zero(itens.filter(([o, r]) => !!o.h === r.condicao.quando_texto.includes("não confirmado")).length, "quando trocado");

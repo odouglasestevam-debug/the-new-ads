@@ -18,7 +18,7 @@ export const TIPO = {
   futuro: ["Mais para a frente", "#4a2c58", "cadeado", 0, 0, "circulo"], missao_principal: ["História", ROSA, "diario", 9, 0, "quadro"],
 };
 // bits que o servidor manda em cada ponto
-export const BIT = { feito: 1, favorito: 2, dica: 4, perde: 8, jason: 16, lucia: 32, noite: 64, dia: 128 };
+export const BIT = { feito: 1, favorito: 2, dica: 4, perde: 8, jason: 16, lucia: 32, noite: 64, dia: 128, falta: 256, acabou: 512 };
 const caminho = Object.fromEntries(Object.entries(GLIFO).map(([k, d]) => [k, new Path2D(d)]));
 
 function simbolo(c, nome, x, y, lado, cor) { c.save(); c.translate(x - lado / 2, y - lado / 2); c.scale(lado / 256, lado / 256); c.fillStyle = cor; c.fill(caminho[nome]); c.restore(); }
@@ -27,7 +27,7 @@ function bolinha(c, x, y, r, cor) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillS
 /** Um ícone centrado em x,y: cor chapada e contorno preto grosso, como no mapa do jogo. */
 export function placa(c, tipo, x, y, lado, bits = 0) {
   const [, cor, g, , , forma] = TIPO[tipo], m = lado / 2, b = (k) => bits & BIT[k], traco = Math.max(1.5, lado * 0.085);
-  c.save(); c.globalAlpha = tipo === "futuro" ? 0.75 : b("feito") ? 0.45 : 1; c.lineJoin = "round"; c.strokeStyle = TINTA;
+  c.save(); c.globalAlpha = tipo === "futuro" ? 0.75 : b("feito") || b("acabou") ? 0.45 : b("falta") ? 0.62 : 1; c.lineJoin = "round"; c.strokeStyle = TINTA;
   if (forma === "solto") {
     const k = (lado * 1.12) / 256; c.save(); c.translate(x - 128 * k, y - 128 * k); c.scale(k, k); c.lineWidth = (traco * 2) / k; c.stroke(caminho[g]); c.fillStyle = cor; c.fill(caminho[g]); c.restore();
   } else {
@@ -43,6 +43,7 @@ export function placa(c, tipo, x, y, lado, bits = 0) {
     if (quem) { bolinha(c, x + m, y + m, r, "#fff"); c.fillStyle = TINTA; c.font = `800 ${r * 1.65}px Jost, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(quem, x + m, y + m + r * 0.1); }
     if (b("noite") || b("dia")) { bolinha(c, x - m, y + m, r, b("noite") ? "#3b2352" : "#fff3c4"); simbolo(c, b("noite") ? "lua" : "sol", x - m, y + m, r * 1.5, b("noite") ? "#ffe9a8" : TINTA); }
   }
+  if (b("falta") && lado >= 18) { const r = lado * 0.3; c.globalAlpha = 1; bolinha(c, x - m, y - m, r, "#3a2147"); simbolo(c, "cadeado", x - m, y - m, r * 1.35, "#ffe3a1"); }
   if (b("perde")) bolinha(c, x + m, y - m, Math.max(2.8, lado * 0.16), "#ff2f6b");
   c.restore();
 }
@@ -73,13 +74,14 @@ function rodovia(c, ref, tipo, x, y, k) {
   if (inter) { c.save(); c.clip(); c.fillStyle = "#c8324a"; c.fillRect(-l, -h, l * 2, h * 0.76); c.restore(); }
   c.fillStyle = inter ? "#fff" : TINTA; c.font = `700 ${12.5 * k}px "Barlow Condensed", sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(n, 0, inter ? 2.2 * k : 0.6 * k); c.restore();
 }
-/** est: { itens, sel: {ponto, tipo}, luz, areas: {nomes, divisas}, naArea(tipo, nome) }; visivel(item); aoTocar(item | null); aoNome(tipo, nome) */
+/** est: { itens, sel: {ponto, tipo, alvos: [[x, y, tipo]]}, areas: {nomes, divisas}, naArea(tipo, nome) }; visivel(item); aoTocar(item | null); aoNome(tipo, nome) */
 export function criarMapa(est, visivel, aoTocar, aoNome, vista, aoMover) {
   const mapa = L.map("mapa", { crs: L.CRS.Simple, minZoom: -1, maxZoom: 7, zoomControl: false, attributionControl: false, zoomAnimation: false, zoomSnap: 0, wheelPxPerZoomLevel: 120, maxBounds: [[-1224, -200], [200, 1224]], maxBoundsViscosity: 0.7 });
   fundo().addTo(mapa);
   if (vista) mapa.setView([vista[0], vista[1]], vista[2]); else mapa.fitBounds([[-751, 234], [-236, 596]]); // faixa onde ficam 98% dos pontos
   const tela = L.DomUtil.create("canvas", "pontos", mapa.getContainer());
-  let desenhados = [], escritos = [], pedido = 0, divisas = null, passoZ = null, nomes = [];
+  let desenhados = [], escritos = [], pedido = 0, divisas = null, passoZ = null, nomes = [], luz = 1;
+  const veu = document.createElement("canvas");   // a noite em volta dos pontos acesos, em resolução baixa porque é só degradê
   if (est.areas) { divisas = new Path2D(); for (const l of est.areas.divisas) for (let i = 0; i < l.length; i += 2) i ? divisas.lineTo(l[i], l[i + 1]) : divisas.moveTo(l[0], l[1]); }
   const pintar = () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; desenhar(); }); };
   const paraTela = (x, y) => { const p = mapa.latLngToContainerPoint([-y, x]); return [p.x, p.y]; };
@@ -147,16 +149,23 @@ export function criarMapa(est, visivel, aoTocar, aoNome, vista, aoMover) {
     desenhados = [...grade.values()].sort((a, b) => a.p - b.p || a.y - b.y);
     for (const g of desenhados) { const s = carimbo(g.i[1], lado, g.i[4], d); c.drawImage(s, g.x - s.t / 2, g.y - s.t / 2, s.t, s.t); }
     escrever(c, t, ox, oy, z, k, lado);
-    if (!est.sel?.ponto) return;
-    // O farol: anoitece em volta e acende o ponto em pôr do sol conforme o nível de ajuda.
-    const [x, y] = paraTela(...est.sel.ponto), l = est.luz, R = 48 + l * 46, f = c.createRadialGradient(x, y, R * 0.35, x, y, R * 2.1);
-    f.addColorStop(0, "rgba(38,18,50,0)"); f.addColorStop(1, "rgba(38,18,50,.78)"); c.fillStyle = f; c.fillRect(0, 0, t.x, t.y);
-    const q = c.createRadialGradient(x, y, 0, x, y, R * 1.6), a = 0.22 + l * 0.09;
-    q.addColorStop(0, `rgba(255,223,128,${a})`); q.addColorStop(0.45, `rgba(245,137,155,${a * 0.75})`); q.addColorStop(0.75, `rgba(233,99,188,${a * 0.4})`); q.addColorStop(1, "rgba(233,99,188,0)");
-    c.fillStyle = q; c.fillRect(x - R * 1.6, y - R * 1.6, R * 3.2, R * 3.2);
-    const anel = c.createLinearGradient(x, y - 28, x, y + 28); anel.addColorStop(0, "#ffdf80"); anel.addColorStop(0.5, "#f5899b"); anel.addColorStop(1, "#e963bc");
-    c.beginPath(); c.arc(x, y, 27, 0, 7); c.fillStyle = "#3a2147"; c.fill(); c.lineWidth = 3.5; c.strokeStyle = anel; c.stroke();
-    placa(c, est.sel.tipo, x, y, est.sel.tipo === "desbloqueio" ? 24 : 28);
+    if (est.sel?.alvos?.length) farol(c, t);
+  }
+  /** O farol: anoitece em volta e acende em pôr do sol os pontos da etapa de agora. */
+  function farol(c, t) {
+    const ps = est.sel.alvos.map(([x, y, tipo]) => [...paraTela(x, y), tipo]), R = ps.length > 1 ? 62 : 92, v = veu.getContext("2d"), w = Math.ceil(t.x / 3), h = Math.ceil(t.y / 3);
+    if (veu.width !== w || veu.height !== h) { veu.width = w; veu.height = h; }
+    v.globalCompositeOperation = "source-over"; v.clearRect(0, 0, w, h); v.fillStyle = `rgba(38,18,50,${(ps.length > 1 ? 0.5 : 0.7) * luz})`; v.fillRect(0, 0, w, h); v.globalCompositeOperation = "destination-out";
+    for (const [x, y] of ps) { const g = v.createRadialGradient(x / 3, y / 3, (R * 0.4) / 3, x / 3, y / 3, (R * 2) / 3); g.addColorStop(0, "#000"); g.addColorStop(1, "rgba(0,0,0,0)"); v.fillStyle = g; v.fillRect((x - R * 2) / 3, (y - R * 2) / 3, (R * 4) / 3, (R * 4) / 3); }
+    c.drawImage(veu, 0, 0, t.x, t.y);
+    for (const [x, y] of ps) {
+      const q = c.createRadialGradient(x, y, 0, x, y, R * 1.6), a = 0.42 * luz; q.addColorStop(0, `rgba(255,223,128,${a})`); q.addColorStop(0.45, `rgba(245,137,155,${a * 0.75})`); q.addColorStop(0.75, `rgba(233,99,188,${a * 0.4})`); q.addColorStop(1, "rgba(233,99,188,0)");
+      c.fillStyle = q; c.fillRect(x - R * 1.6, y - R * 1.6, R * 3.2, R * 3.2);
+    }
+    for (const [x, y, tipo] of ps) {
+      const anel = c.createLinearGradient(x, y - 28, x, y + 28); anel.addColorStop(0, "#ffdf80"); anel.addColorStop(0.5, "#f5899b"); anel.addColorStop(1, "#e963bc");
+      c.beginPath(); c.arc(x, y, 27, 0, 7); c.fillStyle = "#3a2147"; c.fill(); c.lineWidth = 3.5; c.strokeStyle = anel; c.stroke(); placa(c, tipo, x, y, tipo === "desbloqueio" ? 24 : 28);
+    }
   }
 
   mapa.on("move zoom resize", pintar);
@@ -175,9 +184,9 @@ export function criarMapa(est, visivel, aoTocar, aoNome, vista, aoMover) {
     pintar() { passoZ = null; pintar(); },
     zoom: () => mapa.getZoom(),
     meio() { const c = mapa.getCenter(); return [c.lng, -c.lat]; },
-    centrar([px, py], z) { // deixa o ponto na parte livre da tela, acima da folha
+    centrar([px, py], z, folha) { // deixa o ponto na parte livre da tela, entre as placas do topo e a folha
       const alvo = Math.max(z || 0, mapa.getZoom()), s = mapa.getSize(), p = mapa.project([-py, px], alvo);
-      if (s.x < 820) p.y += s.y * 0.22; else p.x += 160;
+      if (s.x < 820) p.y += s.y / 2 - Math.max(0, (Math.max(150, folha.getBoundingClientRect().top) + 104) / 2); else p.x += 160;
       mapa.setView(mapa.unproject(p, alvo), alvo, { animate: false });
     },
     /** Mostra a área inteira; ignora os 2% mais afastados de cada lado. */
@@ -185,10 +194,16 @@ export function criarMapa(est, visivel, aoTocar, aoNome, vista, aoMover) {
       if (!itens.length) return; const c = (n) => { const v = itens.map((i) => i[n]).sort((a, b) => a - b), p = (q) => v[Math.round((v.length - 1) * q)]; return [p(0.02), p(0.98)]; }, [x0, x1] = c(2), [y0, y1] = c(3);
       mapa.fitBounds([[-y1 - 2, x0 - 2], [-y0 + 2, x1 + 2]], { paddingTopLeft: [24, 130], paddingBottomRight: [24, 90], maxZoom: 4, animate: false });
     },
-    acender(alvo) {
-      if (calmo) { est.luz = alvo; return pintar(); }
-      const de = est.luz, t0 = performance.now();
-      (function passo(t) { const k = Math.min(1, Math.max(0, (t - t0) / 420)); est.luz = de + (alvo - de) * (1 - (1 - k) ** 3); desenhar(); if (k < 1) requestAnimationFrame(passo); })(t0);
+    /** Leva até os pontos da etapa, com a folha fechada: um só vai para o meio; vários cabem todos na tela. */
+    mostrar(ps) {
+      if (ps.length === 1) mapa.setView([-ps[0][1], ps[0][0]], Math.max(4, mapa.getZoom()), { animate: false });
+      else mapa.fitBounds(L.latLngBounds(ps.map(([x, y]) => [-y, x])), { paddingTopLeft: [44, 140], paddingBottomRight: [44, 184], maxZoom: 5, animate: false });
+      pintar();
+    },
+    /** Acende o farol: de uma vez, ou subindo a luz quando ele acabou de abrir um ponto. */
+    acender(subindo) {
+      if (calmo || !subindo) { luz = 1; return pintar(); }
+      const t0 = performance.now(); (function passo(t) { const k = Math.min(1, Math.max(0, (t - t0) / 420)); luz = 1 - (1 - k) ** 3; desenhar(); if (k < 1) requestAnimationFrame(passo); })(t0);
     },
   };
 }

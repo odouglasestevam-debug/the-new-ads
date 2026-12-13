@@ -7,14 +7,14 @@ const GRUPOS = [
   ["Para coletar", ["tesouro", "arma", "cofre", "saque", "carta", "colecionavel"]],
   ["Cidade", ["comercio", "atividade", "manobra", "crime", "lugar"]],
 ];
-const est = { itens: [], cfg: {}, sel: null, luz: 0, areas: null, area: null, naArea: (t, n) => !est.area || dentroDe(est.area).some((z) => est.cfg.regioes[z][NIVEL[t]] === n) };
+const est = { itens: [], cfg: {}, sel: null, atual: null, aberta: null, areas: null, area: null, naArea: (t, n) => !est.area || dentroDe(est.area).some((z) => est.cfg.regioes[z][NIVEL[t]] === n) };
 const NIVEL = { bairro: 0, area: 0, cidade: 1, condado: 2 };   // posição de cada um em regioes: [bairro, cidade, condado]
 const guarda = {
   ler(k, p) { try { return JSON.parse(localStorage.getItem("faro." + k)) ?? p; } catch { return p; } },
   por(k, v) { try { localStorage.setItem("faro." + k, JSON.stringify(v)); } catch { /* sem armazenamento, segue */ } },
 };
 const ligados = new Set(guarda.ler("filtros", Object.keys(TIPO).filter((k) => TIPO[k][4])));
-let verFeitos = guarda.ler("feitos", false), verFuturo = guarda.ler("futuro", true), mapa = null;
+let verFeitos = guarda.ler("feitos", false), verFuturo = guarda.ler("futuro", true), verTrancado = guarda.ler("trancado", true), verAcabou = guarda.ler("acabou", false), mapa = null;
 const agora = guarda.ler("agora", { quem: null, hora: null });   // com quem e em que hora ele está jogando
 
 async function api(rota, corpo) {
@@ -31,63 +31,143 @@ function avisar(t) { const a = $("#aviso"); a.textContent = t; a.classList.add("
 /* ---------- folha do ponto ---------- */
 const SELO = { cruzada: "Confere em mais de uma fonte", unica: "Vem de uma fonte só", conflito: "As fontes discordam", jogo: "Conferido no jogo" };
 const simb = (n) => `<svg class="simb" viewBox="0 0 256 256" aria-hidden="true"><path d="${GLIFO[n]}"/></svg>`;
-const doBit = (b) => [b & BIT.jason ? "Só com Jason" : b & BIT.lucia ? "Só com Lucia" : "", b & BIT.noite ? "À noite" : b & BIT.dia ? "De dia" : ""].filter(Boolean).join(" · ");
-const COISA = new Set(["veiculo_raro", "arma", "tesouro", "saque", "cofre"]);
-const pedirTexto = (r) => ({ 1: "Onde procurar", 2: COISA.has(r.tipo) ? "Dizer o que é" : "O que procurar", 3: "Mostrar tudo" })[r.proximo];
+const doBit = (b) => [b & BIT.jason ? "Só com Jason" : b & BIT.lucia ? "Só com Lucia" : "", b & BIT.noite ? "À noite" : b & BIT.dia ? "De dia" : "", b & BIT.falta ? "Falta missão antes" : ""].filter(Boolean).join(" · ");
 
 function abrirFolha(html, nova) {
   const f = $("#folha"), estava = !f.hidden;
   f.innerHTML = `<button class="fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>${html}`;
-  f.hidden = false; f.classList.toggle("sobe", nova && !estava); $(".fechar", f).onclick = fechar;
+  f.hidden = false; $("#pilula").hidden = true; f.classList.toggle("sobe", nova && !estava); $(".fechar", f).onclick = fechar;
   if (nova) { f.scrollTop = 0; f.focus({ preventScroll: true }); }
   return f;
 }
-function fechar() { $("#folha").hidden = true; est.sel = null; est.luz = 0; mapa?.pintar(); }
+function fechar() { $("#folha").hidden = true; est.sel = null; mapa?.pintar(); pilula(); }
 
 async function abrir(id, ponto) {
   const r = await api("item?id=" + id);
   if (!r.ok) return avisar("Não tenho nada sobre este ponto.");
-  if (ponto) { if (!$("#tela").hidden) ir("mapa"); mapa.centrar(ponto, 4); }
-  est.sel = { id, ponto, tipo: r.tipo }; est.luz = 0; ficha(r, { nova: true }); mapa.acender(r.nivel);
+  if (ponto && !$("#tela").hidden) ir("mapa");
+  ficha(r, { nova: true }); if (ponto) mapa.centrar(ponto, 4, $("#folha"));
 }
 
-function ficha(r, { nova = false, acesa = 0 } = {}) {
-  const cidade = r.inicio === null, titulo = cidade && r.nome ? r.nome : r.rotulo;
-  const sub = [cidade && r.nome ? r.rotulo : "", r.regiao || (r.tipo === "missao_principal" ? "História" : "")].filter(Boolean).join(", ");
-  const dica = (t) => `<p class="dica ${t.nivel === acesa ? "nova" : ""}">${esc(t.texto)}</p>`;
-  const f = abrirFolha(`<h2>${esc(titulo)}</h2><p class="onde">${esc(sub)}</p>
-    ${r.condicao ? `<ul class="cond"><li class="${r.condicao.quem ? "" : "nsei"}">${simb(["jason", "lucia"].includes(r.condicao.quem) ? "pessoa" : "pessoas")}${esc(r.condicao.quem_texto)}</li><li class="${r.condicao.quando ? "" : "nsei"}">${simb(r.condicao.periodo === "noite" ? "lua" : r.condicao.periodo === "dia" ? "sol" : "relogio")}${esc(r.condicao.quando_texto)}</li></ul>` : ""}
-    ${cidade ? "" : `<div class="lampada" role="img" aria-label="Nível de ajuda ${r.nivel} de 3">${[0, 1, 2, 3].map((n) => `<i class="${n <= r.nivel ? "acesa" : ""}"></i>`).join("")}</div><p>${esc(r.inicio)}</p>`}
-    ${r.textos.filter((t) => t.nivel === 1).map(dica).join("")}
-    ${!cidade && r.nome ? `<p class="nome">${esc(r.nome)}</p>` : ""}
-    ${r.textos.filter((t) => t.nivel > 1).map(dica).join("")}
-    ${r.avisos.length ? `<ul class="avisos">${r.avisos.map((a) => `<li class="${a.startsWith("Pode fechar") ? "fecha" : ""}">${esc(a)}</li>`).join("")}</ul>` : ""}
-    <div data-pedir></div>
-    <div class="par">
-      <button class="acao calma" type="button" data-m="concluido" aria-pressed="${r.marcas === "concluido"}">${r.marcas === "concluido" ? "Feito" : "Já fiz"}</button>
-      <button class="acao calma" type="button" data-m="favorito" aria-pressed="${r.marcas === "favorito"}">${r.marcas === "favorito" ? "Guardado" : "Guardar"}</button>
+/** O que precisa estar feito antes. Vem acima das dicas: é a primeira coisa que ele tem de saber. */
+function blocoAntes(r) {
+  const a = r.antes; if (!a) return "";
+  const linha = (attr, feito, txt, sub, trava, ir, oculto) => `<li><button type="button" ${attr} aria-pressed="${feito}" ${trava ? "disabled" : ""}><i>${feito ? simb("feito") : ""}</i><span>${esc(txt)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>${ir ? `<button class="como" type="button" data-como="${ir}">Como fazer</button>` : oculto ? `<button class="como" type="button" data-ver>Dizer qual é</button>` : ""}</li>`;
+  const ms = a.missoes.map((m) => linha(`data-missao="${m.id}"`, m.feito, m.nome || (m.oculto ? "Uma missão da história deste capítulo" : "Uma missão mais para a frente"), m.nome ? (m.tipo === "historia" ? "Missão da história" : "Missão secundária") : "", !m.nome && !m.oculto, m.nome && !m.feito && m.tipo !== "historia" ? m.id : "", m.oculto));
+  const os = a.outros.map((x) => linha(`data-chave="${x.chave}"`, x.feito, x.texto || (x.oculto ? "Outra descoberta antes desta" : "Algo mais para a frente"), "", !x.texto && !x.oculto, "", x.oculto));
+  const corpo = `<ul>${ms.join("")}${os.join("")}</ul>`;
+  if (!a.falta) return `<details class="antes ok"><summary>${simb("feito")}Pré-requisitos cumpridos</summary>${corpo}</details>`;
+  return `<section class="antes"><h3>${simb("cadeado")}Antes de ir</h3><p>${a.linha ? `Precisa terminar as missões de ${esc(a.linha)}.` : "Sem isto, o ponto pode não funcionar."} ${a.missoes.length > 1 ? "Toque na última que você já fez: as que vêm antes dela entram junto." : "Toque no que você já fez."}</p>${corpo}</section>`;
+}
+async function atualizarMapa() { const m = await api("mapa"); if (m.ok) { est.itens = m.itens; mapa?.pintar(); } }
+
+/** Quem, quando e o que as fontes não confirmam. Sem isso ele vai ao ponto à toa. */
+function condicoes(r) {
+  const c = r.condicao, sim = [], nao = [];
+  if (c) {
+    c.quem && c.quem !== "conflito" ? sim.push([["jason", "lucia"].includes(c.quem) ? "pessoa" : "pessoas", c.quem_texto]) : nao.push(c.quem ? c.quem_texto : "o personagem");
+    c.quando ? sim.push([c.periodo === "noite" ? "lua" : c.periodo === "dia" ? "sol" : "relogio", c.quando_texto]) : nao.push("o horário");
+  }
+  if (!r.antes && r.antes_texto) nao.push("se precisa de missão antes");
+  return { sei: sim.length ? `<ul class="cond">${sim.map(([g, t]) => `<li>${simb(g)}${esc(t)}</li>`).join("")}</ul>` : "", nsei: nao.length ? `As fontes não confirmam ${nao.length > 1 ? `${nao.slice(0, -1).join(", ")} nem ${nao.at(-1)}` : nao[0]}.` : "" };
+}
+const FORA = { comece: "Este ponto é de uma parte mais adiantada de algo que você ainda não começou. Comece por aqui:", depois: "Este ponto é de uma etapa mais adiante. O que falta agora:", passou: "Você já passou por este ponto. O que falta agora:" };
+
+/** A caixa da etapa: o que fazer agora, o que saber junto, e só as ajudas que ele abriu. */
+function passo(r, acesa) {
+  const a = r.atividade, e = a.atual, conta = a.total > 1 ? `Etapa ${a.etapa} de ${a.total}` : a.etapa > 1 ? `Etapa ${a.etapa}` : "O que fazer";
+  const onde = [r.detalhe, r.lugar].filter(Boolean);
+  return `<section class="passo">
+    <header><span>${conta}</span>${e.mapa && mapa ? `<button type="button" data-ver-mapa>${simb("pino")}Mostrar no mapa</button>` : ""}</header>
+    ${a.total > 1 ? `<div class="trilha" aria-hidden="true">${Array.from({ length: a.total }, (_, n) => `<i class="${n + 1 < a.etapa ? "foi" : n + 1 === a.etapa ? "agora" : ""}"></i>`).join("")}</div>` : ""}
+    ${e.bloqueada ? `<p class="faca">Esta etapa depende de algo mais para a frente na história.</p><p>Volte aqui quando avançar de capítulo. O que você já fez fica guardado.</p>` : `<p class="faca">${esc(e.acao)}</p>`}
+    ${onde.map((t) => `<p class="onde-e">${esc(t)}</p>`).join("")}
+    ${e.avisos.length ? `<ul class="junto">${e.avisos.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    ${e.ajudas.length ? `<ol class="ajudas">${e.ajudas.map((t, n) => `<li class="${n === acesa ? "nova" : ""}">${esc(t)}</li>`).join("")}</ol>` : ""}
+    ${e.pronto ? `<p class="certo">${simb("feito")}<span>Sinal de que deu certo: ${esc(e.pronto.replace(/^(?:O|A|Os|As|Um|Uma|Você|Cada|Aparece|Chega|Conta|Ele|Ela|Eles|Elas)\b/, (c) => c.toLowerCase()))}</span></p>` : ""}
+  </section>`;
+}
+const passada = (e) => `<li><p>${e.bloqueada ? "Etapa que depende de algo mais para a frente na história." : esc(e.acao)}</p>${[...(e.avisos || []), ...(e.ajudas || [])].map((t) => `<small>${esc(t)}</small>`).join("")}</li>`;
+
+function ficha(r, { nova = false, acesa = -1, ver = false } = {}) {
+  const a = r.atividade, e = a?.atual || null, nome = a && a.tipo !== "receita" ? a.titulo || r.nome || r.rotulo : r.titulo || r.nome || a?.titulo || r.rotulo, ids = [nome, r.proprio].map((t) => (t || "").toLowerCase());
+  const sub = [r.proprio, nome === r.rotulo ? "" : r.rotulo, r.regiao || (r.tipo === "missao_principal" ? "História" : "")].filter(Boolean).join(", "), parou = a && !a.fim && a.comecou, cond = condicoes(r), duvida = (t) => /^(Não sei de|As fontes discordam)/.test(t), firme = r.avisos.filter((t) => !duvida(t));
+  est.sel = { id: r.id, ponto: r.ponto, tipo: r.tipo, alvos: comTipo(e?.mapa?.length ? e.mapa : r.ponto ? [r.ponto] : [], r.tipo) };
+  // o que as fontes deixam em aberto fica depois dos botões: avisa sem empurrar a ação para baixo
+  const limites = a?.fim ? [a.falta].filter(Boolean) : [a?.falta || (a?.completude === "curta" ? "As fontes só trazem uma descrição curta deste ponto." : ""), cond.nsei, ...r.avisos.filter(duvida)].filter(Boolean);
+  const f = abrirFolha(`<h2>${esc(nome)}</h2><p class="onde">${esc(sub)}</p>
+    ${cond.sei}
+    ${firme.length ? `<ul class="avisos">${firme.map((t) => `<li class="${/^(Pode fechar|Só existia|Deixou de)/.test(t) ? "fecha" : ""}">${esc(t)}</li>`).join("")}</ul>` : ""}
+    ${blocoAntes(r)}
+    ${a?.presa ? `<p class="presa">Quando isso estiver feito, digo o que fazer aqui.</p><button class="acao calma" type="button" data-f="abrir">Ver a etapa mesmo assim</button>` : ""}
+    ${a?.fora ? `<p class="fora">${FORA[a.fora]}</p>` : ""}
+    ${e ? passo(r, acesa) : ""}
+    ${a?.fim ? `<section class="passo fim"><header><span>${simb("feito")}Concluída</span></header>${a.desfecho ? `<p>${esc(a.desfecho)}</p>` : `<p>As fontes não dizem o que se ganha aqui.</p>`}${r.nome && !ids.includes(r.nome.toLowerCase()) ? `<p class="onde-e">Nas fontes aparece como ${esc(r.nome)}.</p>` : ""}</section>` : ""}
+    ${!a ? `<p class="so-nome">${esc(r.detalhe || "As fontes só trazem o nome e a posição deste lugar.")}</p>` : ""}
+    ${e && !e.bloqueada ? `<button class="acao" type="button" data-f="concluir">Concluí essa etapa</button><div class="par">${e.mais ? `<button class="acao calma" type="button" data-f="dica">Preciso de mais uma dica</button>` : ""}<button class="acao calma ${e.mais ? "" : "larga"}" type="button" data-nada aria-expanded="false">Estou aqui, mas nada aconteceu</button></div><div data-resposta></div>` : ""}
+    ${a?.solucao && a.toda ? `<section class="toda"><h3>Solução completa</h3><ol>${a.toda.map(passada).join("")}</ol>${a.desfecho && !a.fim ? `<p>${esc(a.desfecho)}</p>` : ""}</section>` : a?.feitas.length ? `<details class="toda"><summary>O que você já fez aqui</summary><ol>${a.feitas.map((t) => `<li><p>${esc(t)}</p></li>`).join("")}</ol></details>` : ""}
+    ${limites.length ? `<p class="limite">${limites.map(esc).join(" ")}</p>` : ""}
+    <div class="miudos">
+      ${!a ? `<button type="button" data-m="concluido" aria-pressed="${r.marcas === "concluido"}">${r.marcas === "concluido" ? "Desmarcar como feito" : "Já fiz"}</button>` : !a.fim && !a.presa && (a.total ?? 2) > 1 ? `<button type="button" data-m="concluido" aria-pressed="false">Já fiz tudo</button>` : ""}
+      ${r.marcas === "concluido" && !a?.fim ? "" : !a?.fim ? `<button type="button" data-m="favorito" aria-pressed="${r.marcas === "favorito"}">${r.marcas === "favorito" ? "Tirar dos guardados" : "Guardar para depois"}</button>` : ""}
+      ${a && a.etapa > 1 && !a.fim || a?.fim ? `<button type="button" data-f="voltar">Voltar uma etapa</button>` : ""}
+      ${a && !a.solucao && !a.fim && !a.presa ? `<button type="button" data-solucao>Ver a solução completa</button>` : ""}
+      ${a && (parou || a.fim || a.solucao) ? `<button type="button" data-f="recomecar">Recomeçar do zero</button>` : ""}
     </div>
-    <details><summary>${esc(SELO[r.confianca])}</summary><p>Os links abrem sites com spoiler.</p>${r.fontes.map((x) => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.credito)}</a></p>`).join("")}</details>`, nova);
-  const p = $("[data-pedir]", f);
+    <details class="fontes"><summary>${esc(SELO[r.confianca])}</summary><p>Os links abrem sites com spoiler.</p>${r.fontes.map((x) => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.credito)}</a></p>`).join("")}</details>`, nova);
+  mapa?.acender(nova); guardarAtual(r);
 
-  async function pedir(confirmo) {
-    const n = await api("dica", { id: r.id, nivel: r.proximo, confirmo });
-    if (!n.ok) return avisar("Não consegui abrir essa dica. Tente de novo.");
-    marcarLocal(r.id, (v) => v | 4); ficha(n, { acesa: n.nivel }); mapa.acender(n.nivel);
-    $(".dica.nova", f)?.scrollIntoView({ block: "nearest" });
-  }
-  function confirmar() {
-    p.innerHTML = `<div class="confirma"><p>Isso conta como fazer e o que você ganha.</p><div class="par"><button class="acao" type="button">Mostrar tudo</button><button class="acao calma" type="button">Agora não</button></div></div>`;
-    const [sim, nao] = todos("button", p); sim.onclick = () => pedir(true); nao.onclick = () => ficha(r); p.scrollIntoView({ block: "nearest" }); nao.focus({ preventScroll: true });
-  }
-  if (r.proximo) { p.innerHTML = `<button class="acao" type="button">${pedirTexto(r)}</button>`; $("button", p).onclick = () => (r.proximo === 3 ? confirmar() : pedir(false)); }
-  else if (!cidade && r.nivel < 3) p.innerHTML = `<p class="vazio">É tudo o que eu sei sobre este ponto.</p>`;
-
-  todos("[data-m]", f).forEach((b) => (b.onclick = async () => {
-    const e = r.marcas === b.dataset.m ? null : b.dataset.m, n = await api("marcar", { id: r.id, estado: e });
+  async function andar(fazer, extra) {
+    const n = await api("etapa", { id: r.id, fazer, etapa: a.etapa, ver, ...extra });
     if (!n.ok) return avisar("Não consegui salvar. Tente de novo.");
-    marcarLocal(r.id, (v) => (v & ~3) | (e === "concluido" ? 1 : e ? 2 : 0)); ficha(n); mapa.pintar();
+    const b = n.atividade; ficha(n, { ver, acesa: fazer === "dica" && b.atual?.ajudas.length > e.ajudas.length ? b.atual.ajudas.length - 1 : -1 });
+    if (fazer === "dica") { const x = $(".ajudas .nova", f); if (x) x.scrollIntoView({ block: "nearest" }); else if (b.atual?.mapa) verNoMapa(b.atual.mapa); }
+    else if (fazer !== "solucao") f.scrollTop = 0; else $(".toda", f)?.scrollIntoView({ block: "start" });
+    if (fazer === "concluir" && !b.fim) $(".passo", f)?.classList.add("chega");
+    if (b.fim !== a.fim || fazer === "recomecar" || !a.comecou) atualizarMapa();
+  }
+  todos("[data-f]", f).forEach((b) => (b.onclick = () => { b.disabled = true; andar(b.dataset.f).finally(() => (b.disabled = false)); }));
+  const vm = $("[data-ver-mapa]", f); if (vm) vm.onclick = () => verNoMapa(e.mapa);
+  const bn = $("[data-nada]", f), resp = $("[data-resposta]", f);
+  if (bn) bn.onclick = async () => {
+    if (bn.getAttribute("aria-expanded") === "true") { resp.innerHTML = ""; return bn.setAttribute("aria-expanded", "false"); }
+    const n = await api("nada?id=" + r.id); if (!n.ok) return avisar("Não consegui conferir. Tente de novo."); bn.setAttribute("aria-expanded", "true");
+    const lista = (t, l) => (l.length ? `<h3>${t}</h3><ul>${l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""), vazio = !n.certos.length && !n.gerais.length;
+    resp.innerHTML = `<section class="nada">${lista("Confira primeiro", n.certos)}${lista(n.certos.length ? "Também costuma travar" : "O que costuma travar", n.gerais)}${vazio ? `<p>As fontes não explicam o que pode travar esta etapa.${e.mais ? " Peça mais uma dica: ela detalha só o que fazer agora." : ""}</p>` : ""}${n.nao_sei.length ? `<p class="nsei">As fontes não dizem ${esc(n.nao_sei.length > 1 ? `${n.nao_sei.slice(0, -1).join(", ")} nem ${n.nao_sei.at(-1)}` : n.nao_sei[0])}.</p>` : ""}</section>`;
+    resp.scrollIntoView({ block: "nearest" });
+  };
+  const bs = $("[data-solucao]", f); if (bs) bs.onclick = () => {
+    const m = $(".miudos", f); m.innerHTML = `<div class="confirma"><p>Mostra todas as etapas de uma vez e o que você ganha no fim.</p><div class="par"><button class="acao" type="button">Mostrar tudo</button><button class="acao calma" type="button">Agora não</button></div></div>`;
+    const [sim, nao] = todos("button", m); sim.onclick = () => andar("solucao", { confirmo: true }); nao.onclick = () => ficha(r, { ver }); m.scrollIntoView({ block: "nearest" }); nao.focus({ preventScroll: true });
+  };
+  todos("[data-como]", f).forEach((b) => (b.onclick = () => abrir(b.dataset.como, est.itens.find((i) => i[0] === b.dataset.como)?.slice(2, 4) || null)));
+  todos(".antes li button[aria-pressed]", f).forEach((b) => (b.onclick = async () => {
+    const feito = b.getAttribute("aria-pressed") !== "true", n = await api("antes", { id: r.id, feito, ver, ...(b.dataset.missao ? { missao: b.dataset.missao } : { chave: b.dataset.chave }) });
+    if (!n.ok) return avisar("Não consegui salvar. Tente de novo.");
+    ficha(n, { ver }); if (r.antes.falta && !n.antes.falta) avisar("Tudo certo: este ponto está liberado."); atualizarMapa();
   }));
+  todos("[data-ver]", f).forEach((b) => (b.onclick = async () => { const n = await api(`item?id=${r.id}&ver=1`); if (n.ok) ficha(n, { ver: true }); }));
+  todos("[data-m]", f).forEach((b) => (b.onclick = async () => {
+    const x = r.marcas === b.dataset.m ? null : b.dataset.m, n = await api("marcar", { id: r.id, estado: x });
+    if (!n.ok) return avisar("Não consegui salvar. Tente de novo.");
+    marcarLocal(r.id, (v) => (v & ~3) | (x === "concluido" ? 1 : x ? 2 : 0)); ficha(n, { ver }); f.scrollTop = 0; mapa?.pintar(); if (a || ["missao_secundaria", "tarefa", "missao_principal"].includes(r.tipo)) atualizarMapa();   // atividade feita marca os outros pontos dela e pode liberar outros
+  }));
+}
+const comTipo = (ps, tipo) => ps.map(([x, y]) => { const i = est.itens.find((o) => o[2] === x && o[3] === y); return [x, y, i && i[1] !== "futuro" ? i[1] : tipo]; });
+/** Sai da frente do mapa e mostra o lugar da etapa. A pílula traz ele de volta para a mesma etapa. */
+function verNoMapa(pontos) { if (!$("#tela").hidden) ir("mapa"); const s = est.sel; $("#folha").hidden = true; est.sel = s && { ...s, alvos: comTipo(pontos, s.tipo) }; mapa.mostrar(pontos); pilula(true); }
+
+/* ---------- de volta ao que ele estava fazendo ---------- */
+function guardarAtual(r) {
+  const a = r.atividade, x = { id: r.id, titulo: r.titulo || a?.titulo || r.nome || r.rotulo }; est.aberta = x; if (!a) return;
+  if (!a.fim && a.comecou) { est.atual = x; guarda.por("dispensada", null); } else if (est.atual && (est.atual.id === x.id || est.atual.titulo === x.titulo)) est.atual = null;
+}
+/** A pílula sobre o mapa: volta para a etapa em que ele parou. */
+function pilula(aberta = false) {
+  const p = $("#pilula"), x = aberta ? est.aberta : est.atual, some = !x || !$("#folha").hidden || !$("#tela").hidden || (!aberta && guarda.ler("dispensada", null) === x.id);
+  p.hidden = some; if (some) return;
+  $("[data-voltar]", p).innerHTML = `<small>${x === est.atual ? "Continuar" : "Voltar para"}</small><b>${esc(x.titulo)}</b>`; $("[data-voltar]", p).onclick = () => abrir(x.id);
+  $("[data-dispensar]", p).onclick = () => { guarda.por("dispensada", x.id); est.sel = null; mapa.pintar(); p.hidden = true; };
 }
 function marcarLocal(id, fn) { const i = est.itens.find((x) => x[0] === id); if (i) i[4] = fn(i[4]); }
 
@@ -95,7 +175,7 @@ function marcarLocal(id, fn) { const i = est.itens.find((x) => x[0] === id); if 
 function linhas(ul, itens) {
   for (const i of itens) {
     const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.append(icone(i.tipo));
-    b.insertAdjacentHTML("beforeend", `<span><b>${esc(i.nome || i.rotulo)}</b><small>${esc([i.regiao || (i.ponto ? "" : "Região desconhecida"), i.condicao].filter(Boolean).join(" · "))}</small></span><span class="dist">${esc(i.dist || "")}</span>`);
+    b.insertAdjacentHTML("beforeend", `<span><b>${esc(i.nome || i.titulo || i.rotulo)}</b><small>${esc([i.etapa ? `Etapa ${i.etapa}` : "", i.regiao || (i.ponto ? "" : "Região desconhecida"), i.condicao, i.trancado ? "Falta missão antes" : ""].filter(Boolean).join(" · "))}</small></span><span class="dist">${esc(i.dist || "")}</span>`);
     b.onclick = () => abrir(i.id, i.ponto); li.append(b); ul.append(li);
   }
 }
@@ -103,15 +183,16 @@ const metros = (m) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000)
 async function ir(nome) {
   todos(".barra button").forEach((b) => (b.dataset.tela === nome ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   const t = $("#tela"); fechar(); t.hidden = nome === "mapa"; if (nome === "mapa") return;
-  t.scrollTop = 0; await TELAS[nome](t);
+  $("#pilula").hidden = true; t.scrollTop = 0; await TELAS[nome](t);
 }
 const TELAS = {
   async perto(t) {
-    const [x, y] = mapa.meio();
-    const perto = est.itens.filter((i) => i[0] && !(i[4] & 1) && GRUPOS[0][1].includes(i[1]) && serve(i) && naArea(i[5])).map((i) => [Math.hypot(i[2] - x, i[3] - y) * 32, i]).sort((a, b) => a[0] - b[0]).slice(0, 12);
-    t.innerHTML = `<h1>Perto daqui</h1><p class="apoio">Conta a partir do meio do mapa. Arraste o mapa até onde você está no jogo e volte aqui.</p>${soAqui()}<ul class="lista" data-p></ul>
+    const [x, y] = mapa.meio(), vistos = new Set(), curso = await api("andamento");
+    const perto = est.itens.filter((i) => i[0] && !(i[4] & 1) && GRUPOS[0][1].includes(i[1]) && !(i[4] & BIT.acabou) && serve(i) && naArea(i[5])).map((i) => [Math.hypot(i[2] - x, i[3] - y) * 32, i]).sort((a, b) => (a[1][4] & BIT.falta) - (b[1][4] & BIT.falta) || a[0] - b[0]).filter(([, i]) => !i[6] || (!vistos.has(i[6]) && vistos.add(i[6]))).slice(0, 12);   // pontos da mesma atividade contam uma vez
+    t.innerHTML = `${curso.itens?.length ? `<h1>Em andamento</h1><ul class="lista" data-c></ul><h2>Perto daqui</h2>` : "<h1>Perto daqui</h1>"}<p class="apoio">Conta a partir do meio do mapa. Arraste o mapa até onde você está no jogo e volte aqui.</p>${soAqui()}<ul class="lista" data-p></ul>
       <h2>Procurar loja, lugar ou colecionável</h2><form class="campo"><input name="q" aria-label="Nome" placeholder="Nome como no jogo" autocomplete="off"><button class="acao" type="submit">Buscar</button></form><ul class="lista" data-b></ul>
-      <h2>Missões sem ponto no mapa</h2><p class="apoio">Sei que existem, mas a posição ainda não está confirmada. As dicas ajudam a achar.</p><ul class="lista" data-s></ul>`;
+      <h2>Sem ponto no mapa</h2><p class="apoio">Existem, mas nenhuma fonte confirma a posição. A primeira etapa diz como começar.</p><ul class="lista" data-s></ul>`;
+    if (curso.itens?.length) linhas($("[data-c]", t), curso.itens);
     linhas($("[data-p]", t), perto.map(([d, i]) => ({ id: i[0], tipo: i[1], rotulo: est.cfg.rotulos[i[1]], regiao: nomeRegiao(i[5]), condicao: doBit(i[4]), ponto: [i[2], i[3]], dist: metros(d) })));
     $("form", t).onsubmit = async (e) => {
       e.preventDefault(); const r = await api("buscar?q=" + encodeURIComponent(e.target.q.value)), u = $("[data-b]", t); u.innerHTML = "";
@@ -135,18 +216,23 @@ const TELAS = {
   },
   voce(t) {
     const c = est.cfg, feitos = est.itens.filter((i) => i[4] & 1).length;
-    const niveis = [["Só o lugar", "Você pede o resto quando quiser"], ["O lugar e uma dica", "Sem dizer o que é"], ["Dizer o que é", "A solução continua escondida"]];
     const capitulos = `<div class="escolha" data-c>${[1, 2, 3, 4, 5].map((n) => `<button type="button" aria-label="Capítulo ${n}" aria-pressed="${c.configurado && c.capitulo === n}">${n}</button>`).join("")}</div>`;
     t.innerHTML = !c.configurado ? `<h1>Em que capítulo você está?</h1><p class="apoio">Tudo o que vem depois fica escondido até você mudar aqui.</p>${capitulos}` : `<h1>Você</h1><h2>Capítulo atual</h2>${capitulos}
-      <h2>Quanto mostrar ao tocar em um ponto</h2><div class="escolha texto" data-n>${niveis.map(([a, b], n) => `<button type="button" aria-pressed="${c.nivel_padrao === n}">${a}<small>${b}</small></button>`).join("")}</div>
-      <h2>Feito até agora</h2><p>${feitos === 0 ? "Nada marcado ainda. Toque em um ponto e em Já fiz." : `${feitos} ${feitos === 1 ? "ponto marcado" : "pontos marcados"}.`}</p>
+      <h2>Como eu ajudo</h2><p class="apoio">Toque em um ponto e faça o que a etapa pede. “Concluí essa etapa” traz a próxima ação. “Preciso de mais uma dica” detalha a mesma etapa, sem adiantar a seguinte. Onde você parou fica salvo sozinho.</p>
+      <h2>Feito até agora</h2><p>${feitos === 0 ? "Nada marcado ainda. O ponto entra aqui quando você conclui a última etapa." : `${feitos} ${feitos === 1 ? "ponto marcado" : "pontos marcados"}.`}</p>
+      <h2>Missões que você já terminou</h2><p class="apoio">Escreva o nome como aparece no jogo, da história ou secundária. O que vem antes dela é marcado junto, e o cadeado sai dos pontos que você já pode fazer.</p>
+      <form class="campo" data-f><input name="n" aria-label="Nome da missão" autocomplete="off" autocapitalize="words" required><button class="acao" type="submit">Marcar</button></form><p class="resposta" role="status"></p>
       <h2>De onde vêm os dados</h2><p class="apoio">Base própria, atualizada em ${new Date(c.dados_de).toLocaleDateString("pt-BR")}. Os nomes das cidades e dos bairros são os do jogo. As divisas tracejadas são aproximadas: o jogo não publica a linha, então calculei pelos prédios vizinhos. O fundo do mapa é do Open GTA 6 Map e os símbolos são do Phosphor Icons. Projeto de fã, sem ligação com a Rockstar Games.</p>
       ${c.creditos.map((f) => `<p><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.credito)}</a></p>`).join("")}`;
+    const ff = $("[data-f]", t); if (ff) ff.onsubmit = async (e) => {
+      e.preventDefault(); const m = await api("feita", { nome: ff.n.value }), s = $(".resposta", t);
+      s.textContent = !m.ok ? "Não consegui salvar. Tente de novo." : !m.achei ? "Não achei esse nome até o seu capítulo. Confira se escreveu igual ao jogo." : m.novas > 1 ? `${m.nome} marcada, com mais ${m.novas - 1} que ${m.novas === 2 ? "vem" : "vêm"} antes.` : `${m.nome} marcada.`;
+      if (m.achei) { ff.n.value = ""; atualizarMapa(); }
+    };
     todos("[data-c] button", t).forEach((b, n) => (b.onclick = async () => {
       const primeira = !c.configurado; if (!(await api("save", { capitulo: n + 1 })).ok) return avisar("Não consegui salvar. Tente de novo.");
       await carregar(); avisar(`Capítulo ${n + 1} salvo.`); primeira ? ir("mapa") : TELAS.voce(t);
     }));
-    todos("[data-n] button", t).forEach((b, n) => (b.onclick = async () => { if (!(await api("save", { nivel_padrao: n })).ok) return avisar("Não consegui salvar. Tente de novo."); c.nivel_padrao = n; TELAS.voce(t); }));
   },
 };
 function filtros() {
@@ -156,13 +242,13 @@ function filtros() {
   const horas = [[null, "Tanto faz", "relogio"], ["dia", "Dia", "sol"], ["noite", "Noite", "lua"]];
   const f = abrirFolha(`<h2>No mapa</h2><h3>Onde</h3><div class="chips"><button class="chip" type="button" data-onde aria-pressed="${!!est.area}">${simb("pino")}${est.area ? `Só ${esc(est.area.n)}` : "Escolher cidade ou bairro"}</button></div><h3>No jogo agora é</h3><div class="chips">${horas.map(([v, n, g]) => `<button class="chip" type="button" data-h="${v ?? ""}" aria-pressed="${agora.hora === v}">${simb(g)}${n}</button>`).join("")}</div>
     <p class="apoio miudo">Esconde só o que tem horário confirmado e não bate. O resto continua no mapa.</p>${GRUPOS.map(([g, ts]) => `<h3>${g}</h3><div class="chips">${ts.filter((k) => n[k]).map((k) => chip(`data-t="${k}"`, ligados.has(k), TIPO[k][0])).join("")}</div>`).join("")}
-    <h3>Extras</h3><div class="chips">${chip('data-x="feitos"', verFeitos, "O que já fiz")}${chip('data-x="futuro"', verFuturo, "Mais para a frente")}</div>`, true);
+    <h3>Extras</h3><div class="chips">${chip('data-x="feitos"', verFeitos, "O que já fiz")}${chip('data-x="trancado"', verTrancado, `${simb("cadeado")}Falta missão antes`)}${chip('data-x="futuro"', verFuturo, "Mais para a frente")}${chip('data-x="acabou"', verAcabou, "O que não existe mais")}</div><p class="apoio miudo">O cadeado marca o que depende de uma missão que você ainda não marcou como feita.</p>`, true);
   $("[data-onde]", f).onclick = () => folhaArea(est.area);
   todos("[data-t]", f).forEach((b) => { b.prepend(icone(b.dataset.t)); b.onclick = () => { const k = b.dataset.t; if (!ligados.delete(k)) ligados.add(k); b.setAttribute("aria-pressed", ligados.has(k)); guarda.por("filtros", [...ligados]); mapa.pintar(); }; });
   todos("[data-h]", f).forEach((b) => (b.onclick = () => { agora.hora = b.dataset.h || null; guarda.por("agora", agora); todos("[data-h]", f).forEach((o) => o.setAttribute("aria-pressed", o === b)); mapa.pintar(); }));
   todos("[data-x]", f).forEach((b) => (b.onclick = () => {
-    const feitos = b.dataset.x === "feitos"; if (feitos) guarda.por("feitos", (verFeitos = !verFeitos)); else guarda.por("futuro", (verFuturo = !verFuturo));
-    b.setAttribute("aria-pressed", feitos ? verFeitos : verFuturo); mapa.pintar();
+    const k = b.dataset.x, on = b.getAttribute("aria-pressed") !== "true"; if (k === "feitos") verFeitos = on; else if (k === "futuro") verFuturo = on; else if (k === "trancado") verTrancado = on; else verAcabou = on;
+    guarda.por(k, on); b.setAttribute("aria-pressed", on); mapa.pintar();
   }));
 }
 
@@ -188,7 +274,7 @@ function placaArea() {
 function folhaArea(ver) {
   if (!$("#tela").hidden) ir("mapa");
   est.sel = null; const R = est.cfg.regioes, conta = new Map(), soma = (z, t) => { const k = R[z]?.[t]; if (k) conta.set(t + k, (conta.get(t + k) || 0) + 1); };
-  for (const i of est.itens) if (i[0] && !(i[4] & 1) && GRUPOS[0][1].includes(i[1])) for (const t of [0, 1, 2]) soma(i[5], t);
+  for (const i of est.itens) if (i[0] && !(i[4] & (1 | BIT.acabou)) && GRUPOS[0][1].includes(i[1])) for (const t of [0, 1, 2]) soma(i[5], t);
   const casa = ver && R.find((r) => r[NIVEL[ver.t]] === ver.n), [, cid, cond] = casa || [], cidade = ver && ver.t !== "condado" ? cid : null;
   const unicos = (t, filtro) => [...new Set(R.filter(filtro).map((r) => r[t]).filter(Boolean))].map((n) => [n, conta.get(t + n) || 0]).sort((a, b) => b[1] - a[1]);
   const chips = (t, l) => `<div class="chips">${l.map(([n, q]) => `<button class="chip" type="button" data-a="${t}" data-n="${esc(n)}" aria-pressed="${(t === "condado" ? cond : t === "cidade" ? cidade : ver?.n) === n}">${esc(n)} <b>${q}</b></button>`).join("")}</div>`;
@@ -209,7 +295,7 @@ function folhaArea(ver) {
 /* ---------- entrada ---------- */
 /** Só esconde o que se sabe que não serve agora. Sem informação, continua aparecendo. */
 const serve = (i) => !((agora.quem === "jason" && i[4] & BIT.lucia) || (agora.quem === "lucia" && i[4] & BIT.jason) || (agora.hora === "dia" && i[4] & BIT.noite) || (agora.hora === "noite" && i[4] & BIT.dia));
-const visivel = (i) => naArea(i[5]) && (i[1] === "futuro" ? verFuturo : ligados.has(i[1]) && (verFeitos || !(i[4] & 1)) && serve(i));
+const visivel = (i) => naArea(i[5]) && (i[1] === "futuro" ? verFuturo : ligados.has(i[1]) && (verFeitos || !(i[4] & 1)) && (verTrancado || !(i[4] & BIT.falta)) && (verAcabou || !(i[4] & BIT.acabou)) && serve(i));
 function quemJoga(q) { agora.quem = agora.quem === q ? null : q; guarda.por("agora", agora); pintarQuem(); fechar(); avisar(agora.quem ? `Escondi o que é só d${q === "jason" ? "a Lucia" : "o Jason"}.` : "Mostrando os dois."); }
 const pintarQuem = () => todos("[data-quem]").forEach((b) => b.setAttribute("aria-pressed", agora.quem === b.dataset.quem));
 function aoTocar(i) {
@@ -217,14 +303,14 @@ function aoTocar(i) {
   if (i[1] === "futuro") { fechar(); return avisar("Mais para a frente. Volte quando avançar na história."); }
   abrir(i[0], [i[2], i[3]]);
 }
-async function carregar() { const [c, m] = await Promise.all([api("estado"), api("mapa")]); est.cfg = c; est.itens = m.itens; if (est.area) zonas = new Set(dentroDe(est.area)); $("#b-capitulo").textContent = `Capítulo ${c.capitulo}`; mapa?.pintar(); }
+async function carregar() { const [c, m, d] = await Promise.all([api("estado"), api("mapa"), api("andamento")]); est.cfg = c; est.itens = m.itens; const u = d.itens?.[0]; est.atual = u ? { id: u.id, titulo: u.titulo || u.rotulo } : null; if (est.area) zonas = new Set(dentroDe(est.area)); $("#b-capitulo").textContent = `Capítulo ${c.capitulo}`; mapa?.pintar(); }
 function entrada() { $("#app").hidden = true; $("#entrada").hidden = false; $("#pin").focus(); }
 async function comecar() {
   await carregar(); $("#entrada").hidden = true; $("#app").hidden = false;
   est.areas ??= await fetch("/areas.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const a = guarda.ler("area", null); if (!mapa && a && a.t in NIVEL && dentroDe(a).length) { est.area = a; zonas = new Set(dentroDe(a)); }
   mapa ??= criarMapa(est, visivel, aoTocar, (t, n) => folhaArea({ t: t === "area" ? "bairro" : t, n }), guarda.ler("vista", null), (v) => { guarda.por("vista", v); placaArea(); });
-  placaArea();
+  placaArea(); pilula();
   if (!est.cfg.configurado) ir("voce");
 }
 $("#entrada").onsubmit = async (e) => {
