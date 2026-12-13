@@ -107,4 +107,4 @@ def main():
             db.commit()
     db.execute("DELETE FROM dica WHERE item_id NOT IN (SELECT id FROM item WHERE removido_em IS NULL)"); db.commit()
     print(dict(cont)); print("dicas por nivel", db.execute("SELECT nivel,COUNT(*) FROM dica GROUP BY 1").fetchall()); print(f"gasto estimado US$ {gasto[0]:.3f}")
-main()
+if __name__ == "__main__": main()

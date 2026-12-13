@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Faro</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a172d">
+<meta name="theme-color" content="#1f1f38">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Faro">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icone-180.png">
 <link rel="icon" href="/icone-192.png">
-<link rel="preload" href="/fontes/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/leaflet/leaflet.css">
 <link rel="stylesheet" href="/faro.css">
 </head>
@@ -22,6 +22,7 @@
   <div id="mapa" aria-label="Mapa de Leonida"></div>
   <header class="topo">
     <button id="b-capitulo" class="placa" type="button"></button>
+    <div class="quem" role="group" aria-label="Com quem você está jogando"><button type="button" data-quem="jason">Jason</button><button type="button" data-quem="lucia">Lucia</button></div>
     <button id="b-filtros" class="redondo" type="button" aria-label="Escolher o que aparece no mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
   </header>
   <section id="tela" class="tela" hidden tabindex="-1"></section>
@@ -34,7 +35,7 @@
   </nav>
 </main>
 <form id="entrada" class="entrada" hidden>
-  <svg class="farol" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="fe" x1="100" x2="-60" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient><linearGradient id="fd" x1="100" x2="260" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient></defs><path class="feixe" fill="url(#fe)" d="M100 70 L-60 10 L-60 130 Z"/><path class="feixe" fill="url(#fd)" d="M100 70 L260 10 L260 130 Z"/><path d="M92 62h16v14H92zM88 78h24l8 96H80z"/></svg>
+  <img class="cena" src="/entrada.svg" alt="">
   <h1>Faro</h1>
   <p>Mostra onde vale parar. O que tem lá, só se você pedir.</p>
   <label for="pin">Sua senha</label>

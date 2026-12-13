@@ -18,6 +18,17 @@ const NIVEL0 = {
   missao_principal: "Nesta missão existe algo que você só consegue uma vez. Preste atenção antes de terminar.",
 };
 
+const COM_CONDICAO = new Set(["missao_secundaria", "tarefa", "evento", "segredo", "desbloqueio", "veiculo_raro"]);
+const QUEM = { jason: "Só com Jason", lucia: "Só com Lucia", qualquer: "Jason ou Lucia", ambos: "Jason e Lucia juntos", conflito: "Fontes discordam: Jason ou Lucia" };
+const PERIODO = { noite: "À noite", dia: "De dia", madrugada: "De madrugada", manha: "De manhã", tarde: "À tarde", fim_de_tarde: "No fim da tarde" };
+const hora = (t) => { const [h, m] = t.split(":"); return `${+h}h${+m ? m : ""}`; };
+function textoHora(h) { return !h ? null : h.de ? `Das ${hora(h.de)} às ${hora(h.ate)}` : h.periodo ? PERIODO[h.periodo] : h.visto ? `Visto por volta das ${hora(h.visto)}` : null; }
+/** "noite", "dia" ou null (sem informação, ou pega os dois). */
+function periodo(h) {
+  if (!h) return null; if (h.periodo) return { noite: "noite", madrugada: "noite", dia: "dia", manha: "dia", tarde: "dia" }[h.periodo] || null;
+  if (!h.de) return null; const a = parseInt(h.de), b = parseInt(h.ate); return a >= 18 || a < 5 ? (b <= 8 || b >= 18 ? "noite" : null) : a >= 5 && b > a && b <= 19 ? "dia" : null;
+}
+
 export function criarBase(conteudo) {
   const porId = new Map(conteudo.itens.map((o) => [o.i, o]));
   const missoes = conteudo.itens.filter((o) => MISSAO.has(o.c) || o.c === "missao_principal");
@@ -59,8 +70,6 @@ export function liberar(base, save, id) {
   for (const d of ds) if (d <= n && t[d] && limpo(base, save, t[d])) r.textos.push({ nivel: d, texto: t[d] });
   if (o.p && !mec) r.avisos.push("Pode fechar se você avançar a história.");
   for (const [tipo, v] of o.q || []) {
-    if (tipo === "personagem") r.avisos.push(`Só com ${v === "jason" ? "Jason" : "Lucia"}.`);
-    if (tipo === "hora" && n >= 1) r.avisos.push("Tem relação com o horário do jogo.");
     if (tipo === "clima" && n >= 1) r.avisos.push("Tem relação com o clima.");
     if (tipo === "missao_antes") {
       const a = base.porId.get(v); if (!a || save.marcas[v] === "concluido") continue;
@@ -69,6 +78,8 @@ export function liberar(base, save, id) {
     }
   }
   r.avisos = [...new Set(r.avisos)];
+  // quem e quando valem desde o nível 0: sem isso o jogador vai ao ponto à toa
+  if (COM_CONDICAO.has(o.c) || (!mec && (o.w || o.h))) r.condicao = { quem: o.w || null, quem_texto: QUEM[o.w] || "Personagem não confirmado", quando: !!o.h, quando_texto: textoHora(o.h) || "Horário não confirmado", periodo: periodo(o.h) };
   if (!o.cap && (MISSAO.has(o.c) || o.c === "evento" || o.c === "segredo") && n < 1) r.avisos.push("Não sei de qual capítulo é. Pode ainda não estar disponível.");
   if (o.f === "conflito") r.avisos.push("As fontes discordam sobre este ponto.");
   // o endereco da fonte costuma trazer o nome: so a partir do nivel 2
@@ -91,12 +102,13 @@ export function mapa(base, save) {
   for (const o of base.itens) {
     if (o.x === undefined) continue;
     if (futuro(save, o)) r.push([0, "futuro", o.x, o.y, 0]);
-    else r.push([o.i, o.c, o.x, o.y, (save.marcas[o.i] === "concluido" ? 1 : 0) | (save.marcas[o.i] === "favorito" ? 2 : 0) | (save.autorizado[o.i] ? 4 : 0) | (o.p && o.k !== "mecanica" ? 8 : 0)]);
+    else r.push([o.i, o.c, o.x, o.y, (save.marcas[o.i] === "concluido" ? 1 : 0) | (save.marcas[o.i] === "favorito" ? 2 : 0) | (save.autorizado[o.i] ? 4 : 0) | (o.p && o.k !== "mecanica" ? 8 : 0)
+      | (o.w === "jason" ? 16 : o.w === "lucia" ? 32 : 0) | ({ noite: 64, dia: 128 }[periodo(o.h)] || 0)]);
   }
   return r.sort((a, b) => a[2] - b[2] || a[3] - b[3]);   // ordem por posicao: a lista nao revela nada
 }
 
-const resumo = (base, save, o) => ({ id: o.i, tipo: o.c, rotulo: ROTULO[o.c], regiao: limpo(base, save, o.r), marcas: save.marcas[o.i] || null, ponto: o.x !== undefined ? [o.x, o.y] : null });
+const resumo = (base, save, o) => ({ id: o.i, tipo: o.c, rotulo: ROTULO[o.c], regiao: limpo(base, save, o.r), condicao: [QUEM[o.w], textoHora(o.h)].filter(Boolean).join(" · "), marcas: save.marcas[o.i] || null, ponto: o.x !== undefined ? [o.x, o.y] : null });
 export const semPonto = (base, save) => base.itens.filter((o) => MISSAO.has(o.c) && o.x === undefined && !futuro(save, o)).map((o) => resumo(base, save, o));
 export function avancar(base, save) {
   const cap = capDe(save);

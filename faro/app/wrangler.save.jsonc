@@ -1,0 +1,10 @@
+{
+  "name": "faro-save",
+  "main": "src/save.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "SAVE", "class_name": "Save" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Save"] }],
+  "observability": { "enabled": false }
+}

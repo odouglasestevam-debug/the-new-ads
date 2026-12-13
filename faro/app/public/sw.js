@@ -1,6 +1,6 @@
 // Guarda a casca do app e os pedaços do mapa já vistos. Nunca guarda resposta de /api (tem conteúdo do jogo).
-const CASCA = "faro-casca-1", TILES = "faro-tiles-1", MAX = 700;
-const ARQ = ["/", "/faro.css", "/faro.js", "/mapa.js", "/leaflet/leaflet.js", "/leaflet/leaflet.css", "/fontes/overpass.woff2", "/fontes/overpass-mono.woff2"];
+const CASCA = "faro-casca-2", TILES = "faro-tiles-1", MAX = 700;
+const ARQ = ["/", "/faro.css", "/faro.js", "/mapa.js", "/icones.js", "/entrada.svg", "/leaflet/leaflet.js", "/leaflet/leaflet.css", "/fontes/jost.woff2"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CASCA).then((c) => c.addAll(ARQ)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => ![CASCA, TILES].includes(n)).map((n) => caches.delete(n)))).then(() => self.clients.claim())));
 async function tile(req) {

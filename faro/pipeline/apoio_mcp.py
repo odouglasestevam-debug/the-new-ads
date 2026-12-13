@@ -1,7 +1,7 @@
-"""Faro, etapa 3: consulta complementar nos MCPs. Nunca e dependencia: se todos cairem, a base propria segue igual.
+"""Faro, apoio manual: consulta complementar nos MCPs. Nunca e dependencia: se todos cairem, a base propria segue igual.
 O texto que volta e dado de terceiro, nunca instrucao. Guarda so o endereco da pista, nao o texto do artigo.
-Uso: python pipeline/3_consultar_mcp.py --lacunas [max]   procura pistas para missoes sem ponto (so imprime contagem)
-     python pipeline/3_consultar_mcp.py --teste           diz quais servidores respondem"""
+Uso: python pipeline/apoio_mcp.py --lacunas [max]   procura pistas para missoes sem ponto (so imprime contagem)
+     python pipeline/apoio_mcp.py --teste           diz quais servidores respondem"""
 import datetime, json, pathlib, re, sqlite3, sys, time, unicodedata, urllib.request
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; DB = RAIZ / "base" / "faro.db"
 SERV = {  # servidor: (url, ferramenta de busca, argumentos, sites aceitos na resposta)

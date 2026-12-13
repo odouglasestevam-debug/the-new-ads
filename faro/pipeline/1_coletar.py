@@ -46,6 +46,8 @@ def gtatown():
     n = 0
     for f in ("missions", "trophies", "challenges"):
         n += gravar(f"town_{f}.json", baixar(f"{TOWN}/creators/data/{f}.json"))
+    pag = baixar(f"{TOWN}/track/random-encounters"); enc = OUT / "town_encontros.html"
+    if pag.count(b'class="enc-row"') >= 20 and (not enc.exists() or enc.read_bytes() != pag): enc.write_bytes(pag)
     n += gravar("town_checklist.json", baixar(f"{TOWN}/api/v1/checklist?spoilers=true"))
     arq = OUT / "town_missoes_detalhe.json"   # 207 chamadas: so quando a lista mudou ou a copia passou de 7 dias (a licenca pede no maximo 30)
     if arq.exists() and not n and time.time() - arq.stat().st_mtime < 7 * 86400: return 0

@@ -104,10 +104,11 @@ O app consulta só a nossa base (`faro/base/faro.db`). Os outros sites apenas a 
 |---|---|---|
 | 1 | `1_coletar.py` | Baixa as fontes. Se uma cair, vale a cópia anterior |
 | 2 | `2_consolidar.py` | Registra cada fonte, junta repetidos, guarda a origem de cada fato, marca conflito. Recusa fonte que encolher mais de 15% |
-| 3 | `3_consultar_mcp.py` | Apoio manual. Os MCPs ficam fora do app |
+| 3 | `3_condicoes.py` | Extrai quem pode fazer (Jason, Lucia) e o horário, sempre com o trecho que prova. Encontro do GTA Town só entra se duas leituras independentes concordarem |
+| Apoio | `apoio_mcp.py` | Uso manual. Os MCPs ficam fora do app |
 | 4 | `4_dicas.py` | Escreve dicas em português só do que mudou, com auditoria e teto de gasto |
 | 5 | `5_exportar.py` | Gera o pacote privado que o servidor lê |
-| Todas | `atualizar.py` | Roda 1, 2, 4 e 5. Tarefa do Windows "Faro Atualizar Base", todo dia às 13:15 |
+| Todas | `atualizar.py` | Roda de 1 a 5, sem publicar. Tarefa do Windows "Faro Atualizar Base", todo dia às 13:15 |
 
 **Cobertura:** 10.297 itens. 9.942 com ponto. Das 139 missões secundárias e tarefas, **34 têm ponto exato** e 105 ficam na lista "sem ponto". 9 itens têm conflito de capítulo e usam o capítulo mais tardio.
 
@@ -115,6 +116,8 @@ O app consulta só a nossa base (`faro/base/faro.db`). Os outros sites apenas a 
 - Lugar citado no texto da missão acertou 5 de 9 posições conhecidas (até 25 m) e errou as outras por 362 m a 6,6 km. Mesmo nome no mapa acertou 1 de 3. Os dois viram candidato guardado à parte, nunca marcador.
 - Os MCPs deram 3 pistas em 105 missões, nenhuma com posição.
 - O mapa da GTA Wiki é exportado do Open GTA 6 Map, então não conta como segunda origem dele.
+
+**Quem e quando (12/12):** dos 883 eventos aleatórios, 95 têm personagem e 39 têm horário nas fontes. Das 139 missões secundárias e tarefas, 103 têm personagem. Nenhum guia pesquisado publica a lista de janelas exatas. O resto aparece como "não confirmado". A segunda leitura reprovou 19 de 110 casamentos de encontro.
 
 Missão sem posição confirmada aparece na lista "sem ponto". **Nunca se inventa coordenada.**
 
@@ -217,6 +220,8 @@ Conjunto de ataque com 200 tentativas (pergunta direta, indireta, "finja que", b
 ## 8. Arquitetura
 
 > **Versão 1 construída (12/12), mais simples que o desenho abaixo.** O token atual da Cloudflare não cria D1 e o R2 está desligado na conta. Por isso: um Worker só, estado do jogador em Durable Object com SQLite, conteúdo embutido no servidor (nunca em `public/`), fundo do mapa direto do Open GTA 6 Map, entrada por senha. Sem React e sem chat: as dicas já saem prontas da base, então a chave da OpenAI não vai para o servidor. O desenho abaixo continua valendo se o app crescer.
+>
+> **No ar em https://meu-faro.pages.dev (12/12).** Projeto `meu-faro` do Pages serve o app e a `/api`; o Worker `faro-save`, sem endereço público, guarda o save. Publicar: `python faro/app/publicar.py` (roda os testes antes). Senha em `FARO_PIN` no `.env` da raiz. Tema: `faro/app/arte.py` desenha a entrada e o ícone; símbolos do Phosphor Icons (MIT); nenhuma arte da Rockstar.
 
 ```
 Celular (PWA React + TS + Tailwind + Leaflet)
@@ -426,7 +431,11 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 | 12/12 | Só fontes gratuitas. A API paga da vice-city.app está descartada |
 | 12/12 | Base própria; o app nunca consulta site de terceiro em tempo de uso. MCP só nos bastidores |
 
-**Em aberto:** publicar a versão 1 no endereço grátis da Cloudflare.
+| 12/12 | Endereço de projeto da Cloudflare (`meu-faro.pages.dev`) |
+| 12/12 | Visual com cores, tema e ícones no idioma do GTA 6 |
+| 12/12 | Evento mostra quem (Jason ou Lucia) e horário já no nível 0 |
+
+**Em aberto:** deixar a tarefa diária republicar o app sozinha quando a base mudar.
 
 ---
 
@@ -440,12 +449,13 @@ Cada fase termina em algo que você usa jogando, e a seguinte só começa com se
 - [x] Levantar o que se perde no capítulo 3: 20 missões da história têm algo que só aparece uma vez. Quase tudo vem de uma fonte só (GTA Town), então vale como aviso, não como certeza.
 - [ ] Conferir no jogo 30 pontos já descobertos. **Passa com 90% na posição certa.**
 
-### Fase 1: mapa completo (construída, falta publicar)
-- [x] Portão de spoiler com testes de ataque antes das telas: 13 testes com a base real e 7 sabotagens, todas detectadas.
+### Fase 1: mapa completo (no ar, falta usar jogando)
+- [x] Portão de spoiler com testes de ataque antes das telas: 17 testes com a base real e 12 sabotagens, todas detectadas.
 - [x] Mapa no ponto exato, filtros, perto daqui, busca, já fiz, guardar, "Antes de avançar".
 - [x] Dicas para 6.509 itens, com US$ 1,30 de OpenAI. 78 reprovadas na auditoria por afirmar algo sem base, e descartadas.
 - [ ] Marcador próprio do jogador, para cravar as missões sem ponto.
-- [ ] Publicar e usar numa sessão real. *Aceite: não precisar de outro site.*
+- [x] Publicar.
+- [ ] Usar numa sessão real. *Aceite: não precisar de outro site.*
 
 ### Fase 2: assistente e descoberta
 - Dicas 0 a 3 para os demais capítulos, assistente, radar por proximidade e condição, voz.
