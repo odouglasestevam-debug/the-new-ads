@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Faro</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a172d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Faro">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://fbritoferreira.github.io; style-src 'self' 'unsafe-inline'; connect-src 'self' https://fbritoferreira.github.io; base-uri 'none'; form-action 'self'">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="icon" href="/icone-192.png">
+<link rel="preload" href="/fontes/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/leaflet/leaflet.css">
+<link rel="stylesheet" href="/faro.css">
+</head>
+<body>
+<main id="app" hidden>
+  <div id="mapa" aria-label="Mapa de Leonida"></div>
+  <header class="topo">
+    <button id="b-capitulo" class="placa" type="button"></button>
+    <button id="b-filtros" class="redondo" type="button" aria-label="Escolher o que aparece no mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+  </header>
+  <section id="tela" class="tela" hidden tabindex="-1"></section>
+  <section id="folha" class="folha" role="dialog" aria-modal="false" aria-label="Detalhe do ponto" hidden tabindex="-1"></section>
+  <nav class="barra" aria-label="Seções">
+    <button type="button" data-tela="mapa" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.500v-13L15 7 9 4zM9 4v13M15 7v13"/></svg>Mapa</button>
+    <button type="button" data-tela="perto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.500"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/></svg>Perto</button>
+    <button type="button" data-tela="avancar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5h12l-2.500 4L17 13H5"/></svg>Avançar</button>
+    <button type="button" data-tela="voce"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6.500 8-6.500s7 2 8 6.500"/></svg>Você</button>
+  </nav>
+</main>
+<form id="entrada" class="entrada" hidden>
+  <svg class="farol" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="fe" x1="100" x2="-60" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient><linearGradient id="fd" x1="100" x2="260" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient></defs><path class="feixe" fill="url(#fe)" d="M100 70 L-60 10 L-60 130 Z"/><path class="feixe" fill="url(#fd)" d="M100 70 L260 10 L260 130 Z"/><path d="M92 62h16v14H92zM88 78h24l8 96H80z"/></svg>
+  <h1>Faro</h1>
+  <p>Mostra onde vale parar. O que tem lá, só se você pedir.</p>
+  <label for="pin">Sua senha</label>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+  <button class="acao" type="submit">Entrar</button>
+  <p id="erro-pin" role="alert"></p>
+</form>
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<script src="/leaflet/leaflet.js"></script>
+<script type="module" src="/faro.js"></script>
+</body>
+</html>

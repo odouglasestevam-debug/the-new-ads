@@ -37,8 +37,8 @@ def lacunas(maximo):
     for iid, nome in alvo:
         for s, r in buscar(nome).items():
             falha[s] += not r["ok"]
-            # so vale pista cujo endereco ou linha do link traz o nome da missao; o resto e ruido de busca
-            linhas = r["texto"].splitlines(); bons = [u for u in r["links"] if norm(nome) in norm(u) or any(u in l and norm(nome) in norm(l) for l in linhas)]
+            # O databank repete a pergunta e sempre inclui o link da API: /api/ fora, e o nome tem de estar no endereco.
+            bons = [u for u in r["links"] if "/api/" not in u and "/track/" not in u and norm(nome) in norm(u.split("/")[-1] or u.split("/")[-2])]
             for u in bons: db.execute("INSERT OR REPLACE INTO pista VALUES (?,?,?,?)", (iid, s, u.rstrip("."), agora)); cont[s] += 1; itens.add(iid)
         db.commit(); time.sleep(1)
     print(f"missoes consultadas {len(alvo)}, com pista {len(itens)}, links por servidor {cont}, falhas {falha}")

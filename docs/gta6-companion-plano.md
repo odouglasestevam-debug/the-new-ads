@@ -86,22 +86,37 @@ O ativo defensável é a **base de condições mais as dicas em degraus**. Mapa 
 | **gtadb.org** | Marcos, elevação, geocodificação, tiles | Conflito: o FAQ diz domínio público, outros sites citam CC BY 4.0 | Complemento, sempre com crédito |
 | **GTA Wiki** (gta.wiki) | Mecânicas, missões, veículos, armas, via API do MediaWiki | CC BY-NC-SA 3.0 | Enciclopédia, **só em uso não comercial** |
 | **GTA Wiki no Fandom** | Semelhante, acervo separado | CC BY-SA | Cruzamento. Texto derivado herda a licença |
-| **API da vice-city.app** | Missões secundárias, 10.523 pontos no mapa, capítulo de disponibilidade, verificação. Cada ponto diz a origem | Grátis: só fichas resumidas. O mapa e os campos completos exigem o plano de € 4,99/mês. Proíbe republicar a exportação como está | **Melhor candidata para missões e condições.** Um mês de assinatura basta para importar. Ressalva: parte dos pontos vem do MapGenie e da GTABase, e a origem vem marcada em cada um |
+| **GTA Town** (gtatown.com) | 207 missões com capítulo, personagem, início, passos, o que se perde e o que cada uma libera; 55 troféus, 80 desafios | Licença própria 1.1 (02/12/2026): uso livre com crédito visível, ressincronizar em até 30 dias. Proíbe revender, republicar como base ou API e treinar IA | **Melhor fonte de condições.** Fica só na base privada, com crédito por item |
+| **GTA6Help** | 10.255 pontos, dos quais 99 próprios. O resto é gtadb e GTAVIMap | Dados próprios em CC BY 4.0. Artigos: citar curto e linkar | Entram os 99 próprios |
+| **GTAVIMap** (via GTA6Help) | 5.112 pontos | Reuso permitido, sujeito aos direitos da Rockstar. **Todos marcados como extraídos dos arquivos do jogo** | Só conferência. Nenhum marcador nasce daqui |
+| **gta6databank** | Lista dos 100% e 93 missões em ordem | MIT (lista) e CC BY-SA 4.0. As missões vêm de um artigo da G2A | Segunda opinião de capítulo |
+| **OpenGTAMap** | Ruas, prédios e relevo em vetor | ODbL 1.0 | Não usado. Não tem missão nem condição |
+| API da vice-city.app | Missões e mapa | Paga | Descartada em 12/12: só fontes grátis |
 | Leonida Atlas (lmdatech) | Outro mapa aberto | Código AGPL-3.0 | Não copiar código |
 | MapGenie, GTABase, gta6map.io, guias de portais | Mapas e detonados | Nenhuma licença de reuso encontrada | **Sem raspagem.** Consulta humana pontual |
 | Capturas, logos e arte do jogo | | Rockstar / Take-Two | Não usar |
 
-### Lacuna: missões secundárias, secretas e favores
+### Base própria (feita em 12/12)
 
-A base aberta tem 6 missões secundárias e nenhum favor. Como o mapa completo exige isso, a montagem é por camadas:
+O app consulta só a nossa base (`faro/base/faro.db`). Os outros sites apenas a abastecem.
 
-| Origem | O que traz | O que falta |
+| Etapa | Arquivo em `faro/pipeline/` | O que faz |
 |---|---|---|
-| GTA Wiki, página de missões | Lista com 127 linhas de missões opcionais, secundárias e de easter egg | Só 33 têm página própria, 17 com local e cerca de 9 com local que casa com o mapa |
-| API da vice-city.app (paga) | Missões secundárias com categoria, capítulo e pontos no mapa | Cobertura ainda não medida, porque exige a chave |
-| Você, jogando | Marcador próprio onde encontrar algo que falta | |
+| 1 | `1_coletar.py` | Baixa as fontes. Se uma cair, vale a cópia anterior |
+| 2 | `2_consolidar.py` | Registra cada fonte, junta repetidos, guarda a origem de cada fato, marca conflito. Recusa fonte que encolher mais de 15% |
+| 3 | `3_consultar_mcp.py` | Apoio manual. Os MCPs ficam fora do app |
+| 4 | `4_dicas.py` | Escreve dicas em português só do que mudou, com auditoria e teto de gasto |
+| 5 | `5_exportar.py` | Gera o pacote privado que o servidor lê |
+| Todas | `atualizar.py` | Roda 1, 2, 4 e 5. Tarefa do Windows "Faro Atualizar Base", todo dia às 13:15 |
 
-Missão sem posição confirmada aparece em uma lista "sem ponto ainda", com a região quando houver. **Nunca se inventa coordenada.**
+**Cobertura:** 10.297 itens. 9.942 com ponto. Das 139 missões secundárias e tarefas, **34 têm ponto exato** e 105 ficam na lista "sem ponto". 9 itens têm conflito de capítulo e usam o capítulo mais tardio.
+
+**Testes que mudaram decisões:**
+- Lugar citado no texto da missão acertou 5 de 9 posições conhecidas (até 25 m) e errou as outras por 362 m a 6,6 km. Mesmo nome no mapa acertou 1 de 3. Os dois viram candidato guardado à parte, nunca marcador.
+- Os MCPs deram 3 pistas em 105 missões, nenhuma com posição.
+- O mapa da GTA Wiki é exportado do Open GTA 6 Map, então não conta como segunda origem dele.
+
+Missão sem posição confirmada aparece na lista "sem ponto". **Nunca se inventa coordenada.**
 
 **Regra de escrita:** guardar o fato (posição, condição, contagem) e escrever o texto próprio. Nunca traduzir e publicar o parágrafo de um guia.
 
@@ -200,6 +215,8 @@ Conjunto de ataque com 200 tentativas (pergunta direta, indireta, "finja que", b
 ---
 
 ## 8. Arquitetura
+
+> **Versão 1 construída (12/12), mais simples que o desenho abaixo.** O token atual da Cloudflare não cria D1 e o R2 está desligado na conta. Por isso: um Worker só, estado do jogador em Durable Object com SQLite, conteúdo embutido no servidor (nunca em `public/`), fundo do mapa direto do Open GTA 6 Map, entrada por senha. Sem React e sem chat: as dicas já saem prontas da base, então a chave da OpenAI não vai para o servidor. O desenho abaixo continua valendo se o app crescer.
 
 ```
 Celular (PWA React + TS + Tailwind + Leaflet)
@@ -389,7 +406,7 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 
 **Gerar as dicas em lote, uma vez:** cerca de 1.300 descobertas x 4 níveis, por volta de US$ 9 com o Sol em lote (metade do preço). Colecionável comum usa texto fixo, sem IA.
 
-**Dados:** um mês da API da vice-city.app, € 4,99, se aprovado.
+**Dados:** sem custo. Só fontes gratuitas (decisão de 12/12).
 
 **Recomendação:** testar o Luna em 60 perguntas reais e só subir de modelo se ele errar. Para o app no ar, criar uma chave só dele no painel da OpenAI, com limite de gasto.
 
@@ -406,8 +423,10 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 | 13/12 | Mapa completo com ponto exato. Missões principais de fora. Secundárias, secretas, favores e eventos dentro |
 | 13/12 | Leitura de foto adiada |
 | 13/12 | Nível 0 diz o lugar e que existe algo a ganhar |
+| 12/12 | Só fontes gratuitas. A API paga da vice-city.app está descartada |
+| 12/12 | Base própria; o app nunca consulta site de terceiro em tempo de uso. MCP só nos bastidores |
 
-**Em aberto:** assinar um mês da API da vice-city.app (€ 4,99) para trazer as missões secundárias com posição.
+**Em aberto:** publicar a versão 1 no endereço grátis da Cloudflare.
 
 ---
 
@@ -415,18 +434,18 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 
 Cada fase termina em algo que você usa jogando, e a seguinte só começa com seu ok.
 
-### Fase 0: fechar os dados
-- Importar a base aberta e conferir no jogo 30 pontos já descobertos por você. **Passa com 90% na posição certa.**
-- Cruzar a lista de missões da GTA Wiki com a API da vice-city.app e medir quantas têm ponto exato.
-- Levantar o que dá para perder no capítulo 3, com duas origens independentes.
-- Conferir se o token atual da Cloudflare cria Worker, D1 e R2.
-- *Se faltarem muitas missões, a fase 1 sai com a lista "sem ponto ainda" visível, em vez de atrasar.*
+### Fase 0: fechar os dados (feita, falta a conferência no jogo)
+- [x] Importar, cruzar e consolidar as fontes grátis, com atualização diária.
+- [x] Medir quantas missões têm ponto exato: 34 de 139.
+- [x] Levantar o que se perde no capítulo 3: 20 missões da história têm algo que só aparece uma vez. Quase tudo vem de uma fonte só (GTA Town), então vale como aviso, não como certeza.
+- [ ] Conferir no jogo 30 pontos já descobertos. **Passa com 90% na posição certa.**
 
-### Fase 1: mapa completo
-- Portão de spoiler com os testes de ataque, **antes de qualquer tela**.
-- Mapa no ponto exato, marcador por tipo, filtros, marcar como feito, marcador próprio, saves.
-- Dicas 0 a 3 para o capítulo 3 e "Posso avançar?".
-- *Aceite: zero vazamento de nome, recompensa ou solução no conjunto de ataque, e uma sessão real de jogo sem precisar de outro site.*
+### Fase 1: mapa completo (construída, falta publicar)
+- [x] Portão de spoiler com testes de ataque antes das telas: 13 testes com a base real e 7 sabotagens, todas detectadas.
+- [x] Mapa no ponto exato, filtros, perto daqui, busca, já fiz, guardar, "Antes de avançar".
+- [x] Dicas para 6.509 itens, com US$ 1,30 de OpenAI. 78 reprovadas na auditoria por afirmar algo sem base, e descartadas.
+- [ ] Marcador próprio do jogador, para cravar as missões sem ponto.
+- [ ] Publicar e usar numa sessão real. *Aceite: não precisar de outro site.*
 
 ### Fase 2: assistente e descoberta
 - Dicas 0 a 3 para os demais capítulos, assistente, radar por proximidade e condição, voz.

@@ -3,3 +3,5 @@ node_modules/
 .wrangler/
 .dev.vars
 base/
+app/src/conteudo.json
+__pycache__/

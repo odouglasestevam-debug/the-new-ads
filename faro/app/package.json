@@ -1,0 +1,1 @@
+{ "name": "faro", "private": true, "type": "module", "scripts": { "teste": "node --test \"testes/*.test.js\"", "dev": "wrangler dev --port 8788" } }
