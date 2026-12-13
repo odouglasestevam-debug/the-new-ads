@@ -1,6 +1,6 @@
 # GTA 6 Companion: pesquisa, arquitetura e plano
 
-Data: 12/12/2026. Status: aguardando decisões da seção 12. Nenhum código escrito.
+Data: 12/12/2026. Atualizado em 13/12/2026 com as decisões da seção 12. Status: aguardando ok para a fase 0. Nenhum código escrito.
 Este documento não contém spoiler de história, de propósito: quem vai jogar também é quem lê.
 
 **Princípio:** ajudar o jogador a descobrir, e não descobrir pelo jogador.
@@ -13,7 +13,7 @@ Este documento não contém spoiler de história, de propósito: quem vai jogar 
 2. **"Sem spoiler" não é mais diferencial.** Pelo menos quatro concorrentes já anunciam isso, e um deles soma IA e português. O espaço livre está em outro lugar (seção 3).
 3. **O gargalo é dado de condição, não IA nem mapa.** Dos 8.792 pontos, 97 citam capítulo, 54 citam horário e 4 citam clima, sempre em texto solto. Radar, perdíveis e planejador dependem exatamente disso.
 4. **Recomendo fazer para uso pessoal primeiro.** Produto pago esbarra na política da Rockstar (uso não comercial) e em um mercado que já tem apps grátis há semanas.
-5. **A primeira versão deve servir a quem está jogando agora:** progresso por foto, "posso avançar?" e mapa mascarado. Cada semana de jogo reduz o valor do que vier depois.
+5. **A primeira versão deve servir a quem está jogando agora:** mapa completo com ponto exato, dicas em degraus e "posso avançar?". Cada semana de jogo reduz o valor do que vier depois.
 
 ---
 
@@ -45,7 +45,7 @@ Baseado no que cada página declara. Não instalei nem testei os apps.
 | GTA6Aid | Parcial | Borrão automático por capítulo | Não vi | Não vi | Grátis |
 | GTA 6 Map Tools | Sim | Modo sem spoiler e checador de perdíveis | Não vi | Não vi | Grátis |
 | Leonida Companion | Sim | Modo opcional | Não vi | Não vi | Grátis |
-| vice-city.app | 10 mil+ pontos | Só marcação em alguns itens | Chatbot pago e servidor MCP | 14 idiomas, PT não confirmado | A partir de € 1,99/mês |
+| vice-city.app | 10 mil+ pontos | Só marcação em alguns itens | Chatbot pago e servidor MCP | Sim (pt-BR) | A partir de € 1,99/mês |
 | gta6map.io | Sim | Não vi | Não vi | Sim | Grátis |
 | GTABase | 483 eventos no mapa | Não confirmado | Não vi | Sim, parcial | Não confirmado |
 | MapGenie | Citado como fonte por outro site | Não verificado (bloqueia acesso automatizado) | Não verificado | Não verificado | Não verificado |
@@ -86,10 +86,22 @@ O ativo defensável é a **base de condições mais as dicas em degraus**. Mapa 
 | **gtadb.org** | Marcos, elevação, geocodificação, tiles | Conflito: o FAQ diz domínio público, outros sites citam CC BY 4.0 | Complemento, sempre com crédito |
 | **GTA Wiki** (gta.wiki) | Mecânicas, missões, veículos, armas, via API do MediaWiki | CC BY-NC-SA 3.0 | Enciclopédia, **só em uso não comercial** |
 | **GTA Wiki no Fandom** | Semelhante, acervo separado | CC BY-SA | Cruzamento. Texto derivado herda a licença |
-| **API da vice-city.app** | Capítulo de disponibilidade, perdíveis, verificação (fonte única ou múltipla) | Grátis: não comercial, 100 requisições/dia, crédito visível. Pago: € 4,99/mês, permite comercial. Proíbe republicar a exportação como está | **Melhor candidata para condições**, com ressalva: ela mesma credita o MapGenie |
+| **API da vice-city.app** | Missões secundárias, 10.523 pontos no mapa, capítulo de disponibilidade, verificação. Cada ponto diz a origem | Grátis: só fichas resumidas. O mapa e os campos completos exigem o plano de € 4,99/mês. Proíbe republicar a exportação como está | **Melhor candidata para missões e condições.** Um mês de assinatura basta para importar. Ressalva: parte dos pontos vem do MapGenie e da GTABase, e a origem vem marcada em cada um |
 | Leonida Atlas (lmdatech) | Outro mapa aberto | Código AGPL-3.0 | Não copiar código |
 | MapGenie, GTABase, gta6map.io, guias de portais | Mapas e detonados | Nenhuma licença de reuso encontrada | **Sem raspagem.** Consulta humana pontual |
 | Capturas, logos e arte do jogo | | Rockstar / Take-Two | Não usar |
+
+### Lacuna: missões secundárias, secretas e favores
+
+A base aberta tem 6 missões secundárias e nenhum favor. Como o mapa completo exige isso, a montagem é por camadas:
+
+| Origem | O que traz | O que falta |
+|---|---|---|
+| GTA Wiki, página de missões | Lista com 127 linhas de missões opcionais, secundárias e de easter egg | Só 33 têm página própria, 17 com local e cerca de 9 com local que casa com o mapa |
+| API da vice-city.app (paga) | Missões secundárias com categoria, capítulo e pontos no mapa | Cobertura ainda não medida, porque exige a chave |
+| Você, jogando | Marcador próprio onde encontrar algo que falta | |
+
+Missão sem posição confirmada aparece em uma lista "sem ponto ainda", com a região quando houver. **Nunca se inventa coordenada.**
 
 **Regra de escrita:** guardar o fato (posição, condição, contagem) e escrever o texto próprio. Nunca traduzir e publicar o parágrafo de um guia.
 
@@ -107,13 +119,13 @@ O ativo defensável é a **base de condições mais as dicas em degraus**. Mapa 
 |---|---|---|---|
 | 1 | Assistente | Sim | Responde só com o que a base liberou |
 | 2 | Proteção contra spoiler | Sim | Desenho da seção 7, testada antes de tudo |
-| 3 | Mapa | Sim | Dados e tiles prontos. Ícones e nomes mascarados no servidor |
+| 3 | Mapa completo, ponto exato | Sim, com lacuna | Colecionáveis, eventos, lugares e veículos prontos. Missões secundárias, secretas e favores dependem de completar a base (seção 5) |
 | 4 | Radar | Parcial | Proximidade funciona já. Capítulo, hora e personagem dependem de enriquecer a base. Clima quase não tem dado: fica fora do início |
 | 5 | Dicas progressivas | Sim | Texto gerado antes, em lote, não na hora |
 | 6 | Perdíveis | Sim | Conjunto pequeno, dá para validar um a um. Alto valor |
 | 7 | Planejador | Sim, depois | Depende de 4 e 6, mais duração estimada das atividades |
-| 8 | Foto: tela de menu | Provável | Texto e número em tela fixa. Testar na fase 0 |
-| 8 | Foto: "onde estou?" pelo cenário | Incerta | O modelo não conhece o mapa. Funciona com minimapa, placa ou nome de área visível. Sem isso, admite que não sabe |
+| 8 | Foto: tela de menu | Provável | **Adiado por decisão de 13/12.** Melhoria futura |
+| 8 | Foto: "onde estou?" pelo cenário | Incerta, adiada | O modelo não conhece o mapa. Funciona com minimapa, placa ou nome de área visível. Sem isso, admite que não sabe |
 | 9 | Enciclopédia | Sim | Licença da wiki trava uso comercial |
 | 10 | Dashboard e vários saves | Sim | Sem dificuldade técnica |
 | 11 | Atualização automática | Sim | Licença permite para as fontes escolhidas |
@@ -145,18 +157,33 @@ O ativo defensável é a **base de condições mais as dicas em degraus**. Mapa 
 5. **Checagem na saída.** Antes de exibir, o texto é comparado com os nomes bloqueados daquele save. Se bater, descarta e devolve a dica pronta. Isso cobre o caso de o modelo saber algo por treino, ou inventar.
 6. **Sem vazamento lateral.** IDs aleatórios, nada de nome em URL, ícone, arquivo, log ou notificação.
 
-### 7.3 Posição aproximada sem dedurar o ponto
+### 7.3 O que o mapa mostra
 
-Círculo centrado no alvo entrega o alvo. A região mostrada é uma **célula fixa de uma grade**, igual para todos os itens e em todas as consultas. Assim, repetir a pergunta de lugares diferentes não permite triangular.
+Decisão de 13/12: **mapa completo e ponto exato desde o início.** A proteção passa a ser sobre *o que é*, não sobre *onde fica*.
+
+| Tipo de marcador | Ponto | Texto antes de pedir ajuda |
+|---|---|---|
+| Lojas, serviços, colecionáveis | Exato | Nome normal |
+| Evento aleatório | Exato | "Evento aleatório" |
+| Missão secundária, favor | Exato | "Missão secundária" ou "Favor" |
+| Missão secreta, easter egg | Exato | "Segredo" |
+| Algo para desbloquear | Exato | "Dá para desbloquear algo aqui" |
+| Veículo raro | Exato | "Veículo raro" |
+| Depende de capítulo futuro | Exato, apagado | "Mais para a frente" |
+| Missão principal | Fora do mapa | |
+
+Nome, personagem, recompensa e solução nunca vão para o celular antes do pedido.
 
 ### 7.4 Dica em degraus (exemplo fictício)
 
-| Nível | Texto |
-|---|---|
-| 0 | "Tem algo incomum nesta parte do mapa. Vale sair da estrada principal." |
-| 1 | "Procure perto da água, depois que escurecer." |
-| 2 | "Fica no píer ao norte da marina, entre 22h e 4h. Chegue a pé." |
-| 3 | Explicação completa, após confirmar "quero saber tudo sobre este item" |
+O nível 0 diz **o lugar e que existe algo a ganhar**. Aviso vago ("tem algo nesta parte do mapa") não resolve a sensação de estar perdendo coisas.
+
+| Nível | O que entrega | Texto |
+|---|---|---|
+| 0 | Lugar, tipo, e que vale a pena | "Explore esta casa com calma. Dá para desbloquear algo aqui." |
+| 1 | O que observar | "Repare nos objetos com que dá para interagir." |
+| 2 | O que é e como começar | "É o cofre do quarto. A combinação está em um bilhete na casa." |
+| 3 | Solução e recompensa, após confirmar | Passo a passo completo |
 
 Gerar os quatro textos em lote traz três ganhos: um segundo modelo audita se o nível 0 revela algo do 3, a resposta sai instantânea e o custo por dica é zero.
 
@@ -179,10 +206,10 @@ Celular (PWA React + TS + Tailwind + Leaflet)
         |  só recebe conteúdo já liberado
         v
 Worker "app" ---- D1 app (conteúdo classificado + jogador)
-   |   |   |----- R2 (tiles, fotos temporárias)
+   |   |   |----- R2 (tiles do mapa)
    |   |   '----- Vectorize (opcional, fase 3)
    |   '--------- portão: liberar(save, item)
-   '------------- Claude API (chat, leitura de foto)
+   '------------- API da OpenAI (chat)
 
 Worker "ingestão" (cron) ---- D1 bruto (o app não tem acesso)
    coleta > normaliza > deduplica > cruza > classifica > gera dicas > audita > publica
@@ -195,9 +222,9 @@ Worker "ingestão" (cron) ---- D1 bruto (o app não tem acesso)
 | Backend | Um Worker com assets estáticos | Seção 4, item 8 |
 | Banco | D1 com FTS5 | Filtro e busca textual no mesmo lugar |
 | Vetor | Vectorize + bge-m3, só se o teste pedir | No plano grátis cabem cerca de 4.880 trechos (5 milhões de dimensões) |
-| Fotos | Redimensionar no celular, apagar após leitura | Privacidade e limite de 10 ms de CPU do plano grátis |
+| Fotos | Adiado | Melhoria futura |
 | Acesso | Cloudflare Access no uso pessoal, login próprio se abrir | Menos código agora |
-| IA | Claude, com ferramentas e saída estruturada | Mesmo modelo lê foto e conversa |
+| IA | OpenAI, com ferramentas e saída estruturada, atrás de uma camada que permite trocar de fornecedor | Chave já existente. O plano Claude Pro não inclui crédito de API |
 
 ### Ferramentas da IA
 
@@ -245,7 +272,9 @@ CREATE TABLE item (
   classe TEXT NOT NULL CHECK (classe IN ('mecanica','mecanica_futura','descoberta','historia')),
   categoria TEXT NOT NULL, rotulo_neutro TEXT NOT NULL,
   nome_real TEXT NOT NULL,        -- só sai pelo portão
-  x REAL, y REAL, celula TEXT,    -- célula fixa da grade
+  x REAL, y REAL,                 -- nulo = ainda sem ponto confirmado
+  celula TEXT,                    -- grade para carregar o mapa por área
+  posicao_origem TEXT,            -- fonte do ponto, ou 'jogador'
   regiao TEXT,
   confianca TEXT NOT NULL CHECK (confianca IN ('jogo','cruzada','unica','conflito')),
   jogo_versao TEXT, atualizado_em TEXT NOT NULL
@@ -297,7 +326,7 @@ CREATE TABLE autorizacao (
   save_id TEXT NOT NULL REFERENCES save(id), item_id TEXT NOT NULL,
   nivel INTEGER NOT NULL, em TEXT NOT NULL, PRIMARY KEY (save_id, item_id)
 );
-CREATE TABLE leitura_foto (
+CREATE TABLE leitura_foto (       -- melhoria futura, não criar na fase 1
   id TEXT PRIMARY KEY, save_id TEXT NOT NULL REFERENCES save(id), tela TEXT,
   proposta_json TEXT NOT NULL, confirmada INTEGER NOT NULL DEFAULT 0, em TEXT NOT NULL
 );
@@ -322,8 +351,8 @@ O padrão do save vai no máximo até 2. O nível 3 só existe em `autorizacao`,
 
 ### Telas (segunda tela, uma mão, sala escura)
 
-1. **Agora** (inicial): capítulo, personagem, três ações grandes: *O que tem por perto*, *Posso avançar?*, *Tirar foto*.
-2. **Mapa**: marcadores neutros, região aproximada, filtro por categoria, marcar como descoberto com um toque.
+1. **Agora** (inicial): capítulo, personagem, três ações grandes: *O que tem por perto*, *Posso avançar?*, *Pedir dica*.
+2. **Mapa**: tudo no ponto exato, marcador por tipo, filtro por categoria, marcar como feito com um toque, criar marcador próprio.
 3. **Assistente**: texto e voz, botão "mais uma dica" no lugar de digitar.
 4. **Diário**: progresso, atributos, coleções, histórico, objetivos, veículos favoritos, saves.
 
@@ -333,7 +362,7 @@ Meta de uso: do bolso à resposta em até 10 segundos e 2 toques. Visual escuro,
 
 | Ideia | Por que melhora o jogo |
 |---|---|
-| **Importar progresso por foto da aba Progresso** | Elimina a maior razão de abandono: marcar tudo à mão |
+| **Importar progresso por foto da aba Progresso** (futuro) | Elimina a maior razão de abandono: marcar tudo à mão |
 | **Dica com pausa** ("tenta mais uns minutos; se quiser, a próxima está aqui") | Protege a descoberta sem travar quem quer avançar |
 | **Pergunta por voz** | A mão está no controle |
 | **Caderno de pistas** com marcadores próprios | O jogador registra o que *ele* achou estranho e a IA cruza com a base, sem confirmar demais |
@@ -350,28 +379,35 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 
 **Infraestrutura, uso pessoal:** cabe no plano grátis da Cloudflare (100 mil requisições/dia, D1 com 5 milhões de linhas lidas/dia e 5 GB, 10 mil neurons/dia de IA para embeddings). Se o limite de 10 ms de CPU incomodar, o plano pago começa em US$ 5/mês.
 
-**IA por mês.** Premissas: pergunta com 8 mil tokens de entrada e 800 de saída; foto com 5 mil e 600. Sem desconto de cache, então é teto para esse tamanho. Serão medidas na fase 0.
+**IA por mês.** Premissa: pergunta com 8 mil tokens de entrada e 800 de saída, sem desconto de cache. Preços de comparativo de terceiros, a confirmar no site da OpenAI.
 
-| Cenário | Haiku 5.5 | Sonnet 5.5 | Opus 5.5 |
+| Cenário | GPT-6 Luna | GPT-6.1 Terra | GPT-6.2 Sol |
 |---|---|---|---|
-| Por pergunta | US$ 0,0012 | US$ 0,024 | US$ 0,048 |
-| Pessoal: 300 perguntas + 60 fotos | US$ 0,41 | US$ 8,16 | US$ 16,32 |
-| Público: 100 mil perguntas | US$ 120 | US$ 2.400 | US$ 4.800 |
+| Preço por milhão (entrada / saída) | US$ 0,10 / 0,50 | US$ 1 / 5 | US$ 2 / 10 |
+| Por pergunta | US$ 0,0012 | US$ 0,012 | US$ 0,024 |
+| 300 perguntas por mês | US$ 0,36 | US$ 3,60 | US$ 7,20 |
 
-**Gerar as dicas em lote, uma vez:** cerca de 1.300 descobertas x 4 níveis, por volta de US$ 9 com Sonnet 5.5 em lote (metade do preço normal). Colecionável comum usa modelo de texto fixo, sem IA.
+**Gerar as dicas em lote, uma vez:** cerca de 1.300 descobertas x 4 níveis, por volta de US$ 9 com o Sol em lote (metade do preço). Colecionável comum usa texto fixo, sem IA.
 
-**Recomendação:** testar Haiku 5.5 e Sonnet 5.5 no mesmo conjunto de 60 perguntas e usar o mais barato que passar. Para uso pessoal a diferença é pequena. Em produto público grátis, só o Haiku fecha a conta.
+**Dados:** um mês da API da vice-city.app, € 4,99, se aprovado.
 
-Hoje o `.env` tem chave da OpenAI e não tem da Anthropic, então será preciso criar uma.
+**Recomendação:** testar o Luna em 60 perguntas reais e só subir de modelo se ele errar. Para o app no ar, criar uma chave só dele no painel da OpenAI, com limite de gasto.
 
 ---
 
-## 12. Decisões que preciso de você
+## 12. Decisões
 
-1. **Pessoal, público grátis ou pago?** Recomendo pessoal, com estrutura que permita abrir depois. Pago exige trocar a GTA Wiki por outra fonte, assinar a API da vice-city.app e assumir o risco da política da Rockstar.
-2. **Em que capítulo você está e qual celular usa?** O capítulo define quais dados validar primeiro. iPhone ou Android define o fluxo da foto.
-3. **Posso usar Claude como IA, com uma chave nova da Anthropic?**
-4. **Nome e endereço.** Sugiro nome neutro e endereço gratuito `workers.dev` por enquanto.
+| Data | Decisão |
+|---|---|
+| 13/12 | Uso pessoal |
+| 13/12 | iPhone, capítulo 3 |
+| 13/12 | IA pela chave da OpenAI |
+| 13/12 | Nome neutro e endereço grátis da Cloudflare |
+| 13/12 | Mapa completo com ponto exato. Missões principais de fora. Secundárias, secretas, favores e eventos dentro |
+| 13/12 | Leitura de foto adiada |
+| 13/12 | Nível 0 diz o lugar e que existe algo a ganhar |
+
+**Em aberto:** assinar um mês da API da vice-city.app (€ 4,99) para trazer as missões secundárias com posição.
 
 ---
 
@@ -379,28 +415,29 @@ Hoje o `.env` tem chave da OpenAI e não tem da Anthropic, então será preciso 
 
 Cada fase termina em algo que você usa jogando, e a seguinte só começa com seu ok.
 
-### Fase 0: provar o que pode dar errado
-- Ler com IA as 12 telas da aba Progresso, fotografadas da TV e por captura. **Passa com 95% dos números certos.**
-- Conferir no jogo 30 pontos da base aberta, já descobertos por você. **Passa com 90% na posição certa.**
-- Levantar quantos perdíveis têm capítulo e prazo confirmados por duas origens independentes.
+### Fase 0: fechar os dados
+- Importar a base aberta e conferir no jogo 30 pontos já descobertos por você. **Passa com 90% na posição certa.**
+- Cruzar a lista de missões da GTA Wiki com a API da vice-city.app e medir quantas têm ponto exato.
+- Levantar o que dá para perder no capítulo 3, com duas origens independentes.
 - Conferir se o token atual da Cloudflare cria Worker, D1 e R2.
-- *Se a foto falhar, o progresso vira marcação rápida por capítulo. Se os pontos falharem, trocamos a fonte principal antes de construir em cima dela.*
+- *Se faltarem muitas missões, a fase 1 sai com a lista "sem ponto ainda" visível, em vez de atrasar.*
 
-### Fase 1: companheiro mínimo
+### Fase 1: mapa completo
 - Portão de spoiler com os testes de ataque, **antes de qualquer tela**.
-- Bancos, importação da base aberta, saves, progresso manual e por foto.
-- Mapa mascarado e "Posso avançar?".
-- *Aceite: zero vazamento no conjunto de ataque, e uma sessão real de jogo sem precisar de outro site.*
+- Mapa no ponto exato, marcador por tipo, filtros, marcar como feito, marcador próprio, saves.
+- Dicas 0 a 3 para o capítulo 3 e "Posso avançar?".
+- *Aceite: zero vazamento de nome, recompensa ou solução no conjunto de ataque, e uma sessão real de jogo sem precisar de outro site.*
 
 ### Fase 2: assistente e descoberta
-- Dicas 0 a 3 geradas e auditadas, assistente, radar por proximidade e condição, voz.
+- Dicas 0 a 3 para os demais capítulos, assistente, radar por proximidade e condição, voz.
 - *Aceite: 60 perguntas reais avaliadas, nenhuma resposta inventada, todas com selo de confiança.*
 
 ### Fase 3: planejar e consultar
 - Planejador de sessão, enciclopédia, dashboard completo, caderno de pistas, retomada. Vetor se o teste pedir.
 - *Aceite: roteiro de 1 hora sem atividade repetida ou indisponível.*
 
-### Fase 4: manter e abrir (opcional)
+### Fase 4: manter e ampliar (opcional)
+- Progresso por foto da aba Progresso.
 - Coleta automática diária com fila de conflitos mascarada, revalidação após atualização do jogo.
 - Se for público: login, limite de uso, privacidade e exclusão de dados, página de créditos, revisão jurídica.
 
@@ -410,6 +447,7 @@ Cada fase termina em algo que você usa jogando, e a seguinte só começa com se
 
 | Risco | Chance | Impacto | Resposta |
 |---|---|---|---|
+| Missão secundária sem ponto exato | Alta | Alto | Lista "sem ponto ainda", fonte paga por um mês, marcador próprio |
 | Faltam dados de condição | Alta | Alto | Começar pelos perdíveis. Dizer que a cobertura é parcial |
 | Vazamento de spoiler | Média | Crítico | Seis camadas e teste a cada mudança |
 | Você terminar o jogo antes de ficar pronto | Média | Alto | Fase 1 enxuta, e o modo pós-história mantém o uso |

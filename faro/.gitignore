@@ -1,0 +1,5 @@
+dados-brutos/
+node_modules/
+.wrangler/
+.dev.vars
+base/
