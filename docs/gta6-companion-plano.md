@@ -467,10 +467,18 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 | 13/12 | Dica 1 diz onde procurar, dica 2 diz quem ou o que procurar |
 | 13/12 | **Copiloto por etapas no lugar dos níveis de spoiler.** Só a próxima ação; concluir e pedir dica são botões separados |
 | 14/12 | Mapa em vetor, desenhado no aparelho, no lugar das imagens (reclamação de baixa resolução e demora no zoom) |
+| 14/12 | **Operações ilegais com tipo, ícone (caveira amarela) e filtro próprios, ligadas de início.** Antes estavam misturadas em "Crimes", que vem desligado |
 | 13/12 | Exigência (missão, horário, personagem) aparece antes da ação, nunca no fim |
 | 13/12 | Visual do mapa impresso de Leonida (mar turquesa, terra verde, cidade cinza) com ícones chapados de contorno preto e painéis cor de ameixa. Tudo desenhado por nós, sem arquivo da Rockstar ou da IGN |
 
 **Em aberto:** deixar a tarefa diária republicar o app sozinha quando a base mudar. Com amigos usando, pesa mais: a licença do GTA Town pede dado com no máximo 30 dias no ar, e hoje só muda quando alguém roda `publicar.py`.
+
+### Operações ilegais (14/12)
+
+- **São 40 pontos:** as 39 do jogo, que contam para o 100%, e 1 da Ultimate Edition, que não conta. Dois pontos da fonte eram repetidos e saíram. Outros dois que a fonte chama de operação não fazem parte das 39 e continuam em "Crimes". As listas ficam em `REPETIDA` e `FORA_DAS_39`, em `faro/pipeline/2_consolidar.py`.
+- **Erro da fonte corrigido:** três operações estavam escondidas como se só abrissem no capítulo final, porque a gangue dona delas tem um nome parecido com o do capítulo. O `3b_requisitos.py` ignora essa marca em operação. Para uma há prova na própria fonte; nas outras duas é dedução, e a ficha avisa.
+- **Passo a passo** em `faro/base/curadoria/11-operacoes.txt` e `04-operacoes-e-eventos.txt`, específico para cada uma. Quando a fonte não informa algo, a ficha avisa.
+- **Quem já usava o app** tinha filtros salvos sem o tipo novo: `faro.js` liga o tipo uma vez e depois respeita a escolha da pessoa.
 
 ### Contas (14/12)
 
