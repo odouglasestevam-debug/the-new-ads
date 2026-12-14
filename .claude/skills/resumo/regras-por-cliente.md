@@ -40,6 +40,8 @@ aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md
 ## Grupo Confiança
 - Venda só a da lista que o cliente manda (não a do tracking). VENDAS_ZAP não é deles.
   (memória grupo-confianca-relatorio-regras)
+- O resumo fala sempre dos criativos validados e dos testes pra validar mais criativos (o que foi testado,
+  se validou ou não, e que seguem novos testes). Sem valores. (Douglas, 14/12/2026)
 
 ## Sapataria do Futuro (Anália, Nações, Tietê)
 - A Renita é dona das 3: um texto só com uma seção por unidade, no privado. Bennu Print também é
