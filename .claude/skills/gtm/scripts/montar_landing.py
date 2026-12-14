@@ -12,7 +12,7 @@ com os campos nome, telefone, email, form_id e cta_origem.
 - Variavel `00 |` que ficou com valor de exemplo e atualizada quando o ID chega numa rodada seguinte.
 - Tag cujo ID ainda nao foi informado nasce pausada. Despausar e no GTM (ou `gtm.py update`), junto com o ID.
 - event_id: sempre `{{api-event_id}}`, direto (decisao do Douglas, 08/12/2026). Nao usar o event_id do site.
-- O token da CAPI nao passa por aqui: entra na mao, na variavel do container server.
+- O token da CAPI nunca vai na linha de comando: `--token-env NOME` le a variavel do .env da raiz.
 """
 import argparse
 import re
@@ -30,6 +30,7 @@ ap.add_argument("--pixel")
 ap.add_argument("--gads")
 ap.add_argument("--gads-label")
 ap.add_argument("--servidor")
+ap.add_argument("--token-env", help="nome da variavel do .env com o token da CAPI")
 ap.add_argument("--sem-email", action="store_true", help="formulario sem campo de e-mail")
 ap.add_argument("--so", choices=["web", "server"])
 ap.add_argument("--simular", action="store_true")
@@ -55,8 +56,10 @@ def ex(req):
     sys.exit("ERRO: cota da API estourada, tentar de novo mais tarde")
 
 
+token = None
 if not a.simular:
-    from gtmlib import service
+    from gtmlib import load_env, service
+    token = load_env()[a.token_env] if a.token_env else None
     CT = service().accounts().containers()
     W = CT.workspaces()
 
@@ -135,7 +138,7 @@ class Area:
         if v and valor and v["parameter"][0]["value"] != valor:
             atual = v["parameter"][0]["value"]
             if not atual.startswith("__"):
-                sys.exit(f"ERRO: {nome} ja tem {atual}, diferente de {valor}. Conferir antes de trocar.")
+                sys.exit(f"ERRO: {nome} ja tem outro valor. Conferir antes de trocar.")
             ex(W.variables().update(path=v["path"], body={**v, "parameter": [T("value", valor)]}))
             print(f"  variable: {nome} preenchida")
         elif not v:
@@ -241,7 +244,7 @@ def monta_server(web_id):
     z.builtins(["clientName", "eventName", "visitorRegion"])
     CAPI = z.galeria("Facebook Conversion API", "stape-io", "facebook-tag")
     z.const("00 | META ADS | Pixel Id", a.pixel, "__META_PIXEL_ID__")
-    z.const("00 | META ADS | Token Id", None, "__META_CAPI_ACCESS_TOKEN__")
+    z.const("00 | META ADS | Token Id", token, "__META_CAPI_ACCESS_TOKEN__")
     z.const("00 | GA4 Id", a.ga4, "__GA4_MEASUREMENT_ID__")
     for h in ["x-stape-user-id", "x-gclb-country", "x-gclb-region", "x-geo-city", "x-geo-postalcode"]:
         z.var(h, "rh", [T("headerName", h)])
@@ -263,7 +266,7 @@ def monta_server(web_id):
     z.cria("tags", "tag", {"name": "GA4 Todos Os Eventos", "type": "sgtmgaaw", "firingTriggerId": [tga4], "paused": not a.ga4,
         "parameter": [B("redactVisitorIp", False), T("epToIncludeDropdown", "all"), T("upToIncludeDropdown", "all"),
                       T("measurementId", "{{00 | GA4 Id}}")]})
-    # a da Meta nasce sempre pausada: depende do token, que entra na mao
+    # a da Meta nasce sempre pausada: liga so depois do servidor no ar e do teste
     z.cria("tags", "tag", {"name": "META ADS Todos Os Eventos", "type": CAPI, "firingTriggerId": [tmeta], "paused": True,
         "parameter": [T("adStorageConsent", "optional"), T("logType", "debug"), B("generateFbp", True),
                       MAPAS("userDataList", [("external_id", "{{x-stape-user-id}}"), ("zp", "{{x-geo-postalcode}}"),
