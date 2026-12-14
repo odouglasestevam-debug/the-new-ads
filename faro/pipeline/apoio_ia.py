@@ -12,16 +12,22 @@ def chave():
     t = (RAIZ.parent / ".env").read_text("utf8"); return re.search(r"^OPENAI_API_KEY=(.+)$", t, re.M)[1].strip().strip("\"'")
 CHAVE = chave()
 class Teto(Exception): pass
+class SemCredito(Teto): pass   # conta sem saldo: esperar nao resolve, entao a etapa para na hora e a rotina segue
+sem_credito = threading.Event()
 def chamar(rota, corpo):
     """Pedido a OpenAI com espera crescente: limite de uso e queda de rede sao normais num lote grande."""
     for t in range(7):
         try: return json.loads(urllib.request.urlopen(urllib.request.Request("https://api.openai.com/v1/" + rota, data=json.dumps(corpo).encode(), headers={"Authorization": "Bearer " + CHAVE, "content-type": "application/json"}), timeout=240).read())
         except urllib.error.HTTPError as e:
+            if e.code == 429 and re.search(rb"credit_balance_exhausted|insufficient_quota", e.read() or b""):
+                if not sem_credito.is_set(): sem_credito.set(); print("AVISO: conta da OpenAI sem credito; esta etapa fica para a proxima rodada")
+                raise SemCredito()
             if e.code not in (429, 500, 502, 503): raise RuntimeError(f"HTTP {e.code}")
             time.sleep(min(60, 4 * 2 ** t))
         except (json.JSONDecodeError, OSError): time.sleep(min(60, 4 * 2 ** t))
     raise RuntimeError("sem resposta valida")
 def api(modelo, sistema, dados, esquema):
+    if sem_credito.is_set(): raise SemCredito()
     if gasto[0] >= TETO: raise Teto()
     corpo = {"model": modelo, "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": dados if isinstance(dados, list) and dados and dados[0].get("type") == "text" else json.dumps(dados, ensure_ascii=False)}],
              "response_format": {"type": "json_schema", "json_schema": {"name": "saida", "strict": True, "schema": esquema}}}

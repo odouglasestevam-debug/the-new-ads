@@ -1,85 +1,74 @@
-// Faro, mapa em vetor (rodar uma vez): baixa ruas, costa, praias, parques e prédios do Open GTA 6 Map (CC BY 4.0),
-// arredonda as curvas, triangula e grava public/leonida-1.bin, que o aparelho desenha na placa de vídeo (vetor.js).
-// O mapa do jogo não muda, então a tarefa diária não refaz. Se refizer, troque o número do arquivo aqui, no vetor.js e no sw.js.
+// Faro, mapa em vetor (rodar uma vez, depois de pipeline/apoio_contornos.py): enxuga os contornos, triangula e grava public/m1/,
+// que o aparelho desenha na placa de vídeo (vetor.js). longe.bin e medio.bin têm o mapa todo visto de longe e de média distância; cada bloco tem o detalhe de perto.
+// O mapa do jogo não muda, então a tarefa diária não refaz. Se refizer, troque a pasta (m2) aqui, no vetor.js e no sw.js.
 // Uso: node vetor.mjs
-import { writeFileSync } from "node:fs"; import { gzipSync } from "node:zlib"; import earcut from "./apoio/earcut.js";
-const SAI = new URL("./public/leonida-1.bin", import.meta.url), BASE = "https://fbritoferreira.github.io/gta6/data/";
-const X0 = 200, Y0 = 205, F = 100;   // posição em centésimos de unidade do mapa (uns 30 cm no jogo)
-const baixar = async (n) => { const r = await fetch(`${BASE}${n}.json`, { headers: { "user-agent": "faro-uso-pessoal/0.2" } }); if (!r.ok) throw new Error(`${n}: ${r.status}`); return r.json(); };
-const [terra, chao, ruas, trilhos] = await Promise.all(["land", "surface", "roads", "rails"].map(baixar));
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"; import { gzipSync } from "node:zlib"; import earcut from "./apoio/earcut.js";
+const DE = new URL("../dados-brutos/contornos/", import.meta.url), SAI = new URL("./public/m1/", import.meta.url);
+const X0 = 192, Y0 = 200, COL = 13, LIN = 18, LADO = 32, FA = 1900, FB = 110;   // escala do detalhe (por bloco) e do mapa todo
+// de perto: quanto cada camada pode ser simplificada (parede de prédio fica reta), quanto alisar a beira e o menor furo que fica
+const TOL = { predio: 0.02, estrada: 0.01, piso: 0.012, cidade: 0.01, areia: 0.01 }, ALISAR = { estrada: 7, rua: 2, mar: 1 }, FURO = { estrada: 0.3, rua: 0.04, predio: 0.03 };
+const NIVEL = { a: { f: 1, tol: 0.007 }, b: { f: 4, tol: 0.03 }, c: { f: 16, tol: 0.11 } };
+const CAMADAS = ["cidade", "areia", "mar", "fundo0", "fundo1", "fundo2", "fundo3", "fundo4", "fundo5", "fundo6", "piso", "rua", "estrada", "predio"], TRACO = ["mar", "rua", "estrada", "predio"];
 
-const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-/** Arredonda os cantos da linha, cortando no máximo `corte` de cada lado: curva vira curva, doca continua doca. */
-function curva(p, fechada, corte, voltas = 2) {
-  for (let v = 0; v < voltas; v++) {
-    const n = p.length, s = []; if (n < 3) return p;
-    for (let i = 0; i < n; i++) {
-      if (!fechada && (i === 0 || i === n - 1)) { s.push(p[i]); continue; }
-      const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n], da = dist(a, b), dc = dist(b, c); if (!da || !dc) continue;
-      const ka = Math.min(0.25, corte / da), kc = Math.min(0.25, corte / dc);
-      s.push([b[0] + (a[0] - b[0]) * ka, b[1] + (a[1] - b[1]) * ka], [b[0] + (c[0] - b[0]) * kc, b[1] + (c[1] - b[1]) * kc]);
-    }
-    p = s; corte /= 2;
-  }
-  return p;
-}
-/** Douglas-Peucker: tira o ponto que não muda o desenho. */
+/** Douglas-Peucker num anel: tira o ponto que não muda o desenho. */
 function enxugar(p, tol) {
-  if (p.length < 3) return p; const fica = new Uint8Array(p.length), pilha = [[0, p.length - 1]]; fica[0] = fica[p.length - 1] = 1;
+  const n = p.length / 2; if (n < 5) return p; const fica = new Uint8Array(n + 1), x = (i) => p[2 * (i % n)], y = (i) => p[2 * (i % n) + 1];
+  let longe = 0, m = 0; for (let i = 1; i < n; i++) { const d = (x(i) - x(0)) ** 2 + (y(i) - y(0)) ** 2; if (d > m) { m = d; longe = i; } }
+  fica[0] = fica[longe] = 1; const pilha = [[0, longe], [longe, n]];
   while (pilha.length) {
-    const [i, j] = pilha.pop(), [ax, ay] = p[i], dx = p[j][0] - ax, dy = p[j][1] - ay, l2 = dx * dx + dy * dy; let m = tol * tol, q = -1;
-    for (let k = i + 1; k < j; k++) { const t = l2 ? Math.max(0, Math.min(1, ((p[k][0] - ax) * dx + (p[k][1] - ay) * dy) / l2)) : 0, d = (p[k][0] - ax - t * dx) ** 2 + (p[k][1] - ay - t * dy) ** 2; if (d > m) { m = d; q = k; } }
+    const [i, j] = pilha.pop(), ax = x(i), ay = y(i), dx = x(j) - ax, dy = y(j) - ay, l2 = dx * dx + dy * dy; let m = tol * tol, q = -1;
+    for (let k = i + 1; k < j; k++) { const t = l2 ? Math.max(0, Math.min(1, ((x(k) - ax) * dx + (y(k) - ay) * dy) / l2)) : 0, d = (x(k) - ax - t * dx) ** 2 + (y(k) - ay - t * dy) ** 2; if (d > m) { m = d; q = k; } }
     if (q > 0) { fica[q] = 1; pilha.push([i, q], [q, j]); }
   }
-  return p.filter((_, k) => fica[k]);
+  const s = []; for (let i = 0; i < n; i++) if (fica[i]) s.push(x(i), y(i)); return s;
 }
-function anel(r, corte, tol) {
-  if (r.length > 1 && dist(r[0], r.at(-1)) < 1e-6) r = r.slice(0, -1);
-  if (corte) r = curva(r, true, corte); const m = r.length >> 1;   // parte em dois para o enxugar não depender do ponto inicial
-  return m < 2 ? r : [...enxugar(r.slice(0, m + 1), tol).slice(0, -1), ...enxugar([...r.slice(m), r[0]], tol).slice(0, -1)];
+const area = (p) => { let s = 0; for (let i = 0, n = p.length, j = n - 2; i < n; j = i, i += 2) s += p[j] * p[i + 1] - p[i] * p[j + 1]; return Math.abs(s) / 2; };
+/** Média com os vizinhos ao longo da beira (os pontos vêm a 1/64 de unidade um do outro). Não mexe na borda do bloco, para os blocos continuarem se encostando. */
+function alisar(p, r, beira) {
+  const n = p.length / 2; if (!r || n < 6 * r) return p; const s = new Float32Array(p.length), preso = (i) => beira.some((v) => Math.abs(p[2 * i] - v) < 0.02 || Math.abs(p[2 * i + 1] - v) < 0.02);
+  for (let i = 0; i < n; i++) { let a = r, pode = true; if (preso(i)) pode = false; else while (a > 0 && (preso((i + a) % n) || preso((i - a + n) % n))) a--; if (!pode || !a) { s[2 * i] = p[2 * i]; s[2 * i + 1] = p[2 * i + 1]; continue; } let x = 0, y = 0, w = 0; for (let k = -a; k <= a; k++) { const j = ((i + k + n) % n) * 2, f = a + 1 - Math.abs(k); x += p[j] * f; y += p[j + 1] * f; w += f; } s[2 * i] = x / w; s[2 * i + 1] = y / w; }
+  return s;
 }
-const q = ([x, y]) => [Math.round((x - X0) * F), Math.round((y - Y0) * F)], pedacos = [], indice = {};
-/** Números quase iguais ao vizinho comprimem bem: guarda só a diferença, separada em planos de bytes. */
-function guardar(nome, nums, planos) {
-  const b = Buffer.alloc(nums.length * planos); let antes = 0;
-  nums.forEach((n, i) => { const d = n - antes, z = d < 0 ? -2 * d - 1 : 2 * d; antes = n; if (z >= 256 ** planos) throw new Error(`${nome}: diferença grande demais`); for (let p = 0; p < planos; p++) b[p * nums.length + i] = (z >>> (8 * p)) & 255; });
-  indice[nome] = [nums.length, planos]; pedacos.push(b);
-}
-/** Linhas ou anéis: tamanho de cada um, depois todos os x e todos os y. */
-function guardarLinhas(nome, lista) { const p = lista.flatMap((l) => l.map(q)); guardar(nome + ".n", lista.map((l) => l.length), 3); guardar(nome + ".x", p.map((v) => v[0]), 3); guardar(nome + ".y", p.map((v) => v[1]), 3); return p.length; }
+/** Números parecidos com o vizinho comprimem bem: guarda só a diferença, em planos de bytes separados. */
+function plano(nums, planos) { const b = Buffer.alloc(nums.length * planos); let antes = 0; nums.forEach((n, i) => { const d = n - antes, z = d < 0 ? -2 * d - 1 : 2 * d; antes = n; if (z >= 256 ** planos) throw new Error("diferença grande demais: " + d); for (let p = 0; p < planos; p++) b[p * nums.length + i] = Math.floor(z / 256 ** p) & 255; }); return b; }
+function gravar(nome, cab, pedacos) { const c = Buffer.from(JSON.stringify({ ...cab, partes: pedacos.map(([n, v, p]) => [n, v.length, p]) })), t = Buffer.alloc(4); t.writeUInt32LE(c.length); const z = gzipSync(Buffer.concat([t, c, ...pedacos.map(([, v, p]) => plano(v, p))]), { level: 9 }); writeFileSync(new URL(nome, SAI), z); return z.length; }
 
-const poligonos = { terra, ...Object.fromEntries(["shallow", "park", "urban", "paved", "building", "sand"].map((k) => [k, chao.features.filter((f) => f.properties.layer === k).map((f) => f.geometry.coordinates)])) };
-const NOME = { shallow: "raso", park: "parque", urban: "cidade", paved: "piso", building: "predio", sand: "areia" }, CORTE = { terra: 0.5, shallow: 1.2, park: 0.6, urban: 0.25, paved: 0, building: 0, sand: 0.5 };
-let tri = 0;
-for (const [k, lista] of Object.entries(poligonos)) {
-  const aneisTodos = [], ind = []; let base = 0;
-  for (const pol of lista) {
-    const aneis = pol.map((r) => anel(r, CORTE[k], k === "building" ? 0.004 : k === "shallow" ? 0.04 : 0.02)).filter((r) => r.length > 2); if (!aneis.length) continue;
-    const plano = [], furos = []; aneis.forEach((r, i) => { if (i) furos.push(plano.length / 2); for (const p of r) plano.push(...p); aneisTodos.push(r); });
-    for (const i of earcut(plano, furos)) ind.push(base + i); base += plano.length / 2;
+/** Uma malha: os pontos de todas as camadas juntos, os triângulos por camada (e por bloco) e os traços da beira. */
+function malha() { const v = { x: [], y: [], i: [], s: [], fi: [], fs: [] }; return v; }
+function juntar(m, poligonos, tol, q, beira, camada, perto) {
+  const t0 = m.i.length, s0 = m.s.length / 2;
+  for (const { aneis, traco } of poligonos) {
+    if (camada === "piso" && !perto && area(aneis[0]) < 0.35) continue;   // de longe, recuo de calçada é só ruído
+    const r = aneis.filter((a, i) => !i || area(a) > (FURO[camada] || 0) * (perto ? 1 : 2)).map((a) => enxugar(perto ? alisar(a, ALISAR[camada], beira) : a, tol)).filter((a) => a.length > 5); if (!r.length) continue; const plano = [], furos = [], base = m.x.length;
+    for (const a of r) {
+      const n = a.length / 2, o = base + plano.length / 2; if (plano.length) furos.push(plano.length / 2); plano.push(...a);
+      for (let k = 0; k < n; k++) { const [x, y] = q(a[2 * k], a[2 * k + 1]); m.x.push(x); m.y.push(y); }
+      if (traco) for (let k = 0; k < n; k++) { const j = (k + 1) % n, b = beira.some((v) => (Math.abs(a[2 * k] - v) < 1e-3 && Math.abs(a[2 * j] - v) < 1e-3) || (Math.abs(a[2 * k + 1] - v) < 1e-3 && Math.abs(a[2 * j + 1] - v) < 1e-3)); if (!b) m.s.push(o + k, o + j); }
+    }
+    for (const i of earcut(plano, furos)) m.i.push(base + i);
   }
-  const n = NOME[k] || k; guardarLinhas(n, aneisTodos); guardar(n + ".i", ind, 3); tri += ind.length / 3; console.log(n, lista.length, "poligonos,", base, "pontos,", ind.length / 3, "triangulos");
-  if (k === "terra") guardarLinhas("costa_longe", aneisTodos.map((r) => enxugar([...r, r[0]], 0.15)).filter((r) => r.length > 3));
+  return [m.i.length - t0, m.s.length / 2 - s0];
 }
-const linhas = (nome, lista) => console.log(nome, lista.length, "linhas,", guardarLinhas(nome, lista), "pontos");
-for (const [k, n] of [["minor", "trilha"], ["street", "rua"], ["main", "avenida"], ["highway", "estrada"]]) {
-  const l = ruas.features.filter((f) => f.properties.kind === k).map((f) => enxugar(curva(f.geometry.coordinates, false, 0.3), 0.008));
-  linhas(n, l); linhas(n + "_longe", l.map((p) => enxugar(p, 0.12)));
+const partesDe = (m) => [["x", m.x, 3], ["y", m.y, 3], ["i", m.i, 3], ["s", m.s, 3], ["fi", m.fi, 4], ["fs", m.fs, 4]];
+
+const blocos = new Map();
+for (const arq of readdirSync(DE).filter((n) => /^\d+,\d+\.bin$/.test(n))) {
+  const b = readFileSync(new URL(arq, DE)), t = b.readUInt32LE(0), cab = JSON.parse(b.subarray(4, 4 + t)), v = new Float32Array(b.buffer.slice(b.byteOffset + 4 + t, b.byteOffset + b.length)), pol = {}; let o = 0;
+  for (const [chave, tam] of cab) { const aneis = tam.map((n) => { const a = v.subarray(o, o + 2 * n); o += 2 * n; return a; }); (pol[chave] ??= []).push({ aneis, traco: TRACO.includes(chave.slice(2)) }); }
+  blocos.set(arq.slice(0, -4), pol);
 }
-const tr = trilhos.features.map((f) => enxugar(curva(f.geometry.coordinates, false, 0.3), 0.01)); linhas("trilho", tr);
-linhas("dormente", tr.flatMap((p) => { const s = []; let a = 0, pedaco = null; for (let i = 1; i < p.length; i++) { const L = dist(p[i - 1], p[i]), em = (t) => [p[i - 1][0] + ((p[i][0] - p[i - 1][0]) * t) / L, p[i - 1][1] + ((p[i][1] - p[i - 1][1]) * t) / L]; let t = 0; while (t < L) { const f = a % 0.7, dentro = f < 0.35 - 1e-9, passo = Math.min(L - t, (dentro ? 0.35 : 0.7) - f); if (dentro) { pedaco ??= [em(t)]; pedaco.push(em(t + passo)); } if (pedaco && (!dentro || f + passo >= 0.35 - 1e-9)) { s.push(pedaco); pedaco = null; } t += passo; a += passo; if (passo < 1e-9) { a += 1e-6; t += 1e-6; } } } if (pedaco) s.push(pedaco); return s; }));
-
-// Profundidade do mar: distância até a terra, um ponto a cada 2 unidades, só para o degradê da água.
-const L = 400, A = 570, seco = new Uint8Array(L * A);
-for (const pol of terra) { for (let y = 0; y < A; y++) { const Y = Y0 + y + 0.5, xs = []; for (const r of pol) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [ax, ay] = r[i], [bx, by] = r[j]; if (ay > Y !== by > Y) xs.push(ax + ((Y - ay) * (bx - ax)) / (by - ay)); } xs.sort((a, b) => a - b); for (let k = 0; k + 1 < xs.length; k += 2) for (let x = Math.max(0, Math.ceil(xs[k] - X0 - 0.5)); x < Math.min(L, xs[k + 1] - X0 - 0.5); x++) seco[y * L + x] = 1; } }
-const MARGEM = 60, W = L + 2 * MARGEM, H = A + 2 * MARGEM, d = new Float32Array(W * H).fill(1e9); for (let y = 0; y < A; y++) for (let x = 0; x < L; x++) if (seco[y * L + x]) d[(y + MARGEM) * W + x + MARGEM] = 0;
-const passa = (i, o, c) => { if (d[o] + c < d[i]) d[i] = d[o] + c; }, R = Math.SQRT2;
-for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (x) passa(i, i - 1, 1); if (y) { passa(i, i - W, 1); if (x) passa(i, i - W - 1, R); if (x < W - 1) passa(i, i - W + 1, R); } }
-for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const i = y * W + x; if (x < W - 1) passa(i, i + 1, 1); if (y < H - 1) { passa(i, i + W, 1); if (x < W - 1) passa(i, i + W + 1, R); if (x) passa(i, i + W - 1, R); } }
-let s = d; for (let v = 0; v < 6; v++) { const n = new Float32Array(W * H), P = v % 2 ? W : 1; for (let i = 0; i < W * H; i++) { let t = 0, c = 0; for (let k = -4; k <= 4; k++) { const j = i + k * P; if (j < 0 || j >= W * H || (P === 1 && Math.floor(j / W) !== Math.floor(i / W))) continue; t += Math.min(s[j], 60); c++; } n[i] = t / c; } s = n; }
-const w = W >> 1, h = H >> 1, fundo = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = 2 * y * W + 2 * x; fundo[y * w + x] = Math.round(Math.min(1, (s[i] + s[i + 1] + s[i + W] + s[i + W + 1]) / 4 / 50) * 255); }
-guardar("fundo", [...fundo], 2);
-
-const cab = Buffer.from(JSON.stringify({ x0: X0, y0: Y0, f: F, fundo: [w, h, X0 - MARGEM, Y0 - MARGEM, W, H], partes: indice })), tam = Buffer.alloc(4); tam.writeUInt32LE(cab.length + ((4 - (cab.length % 4)) % 4));
-const tudo = Buffer.concat([tam, cab, Buffer.alloc((4 - (cab.length % 4)) % 4, 32), ...pedacos]), z = gzipSync(tudo, { level: 9 }); writeFileSync(SAI, z);
-console.log("total", tri, "triangulos,", Math.round(tudo.length / 1024), "KB,", Math.round(z.length / 1024), "KB comprimido");
+rmSync(SAI, { recursive: true, force: true }); mkdirSync(SAI);
+const beira = ({ f }) => [-0.5 * f / 64, LADO + 1.5 * f / 64], lista = []; let soma = 0, pontos = 0;
+for (const [nome, pol] of blocos) {
+  const m = malha(); for (const c of CAMADAS) { const [t, s] = juntar(m, pol["a." + c] || [], TOL[c] || NIVEL.a.tol, (x, y) => [Math.round((x + 0.5) * FA), Math.round((y + 0.5) * FA)], beira(NIVEL.a), c, true); m.fi.push(t); m.fs.push(s); }
+  if (m.x.length > 65535 * 64) throw new Error("bloco grande"); soma += gravar(nome.replace(",", "-") + ".bin", {}, partesDe(m)); pontos += m.x.length; lista.push(nome);
+}
+console.log("de perto:", lista.length, "blocos,", pontos, "pontos,", Math.round(soma / 1024), "KB");
+const relevo = readFileSync(new URL("relevo.raw", DE)), [rw, rh] = [COL * 32, LIN * 32]; if (relevo.length !== rw * rh) throw new Error("relevo com tamanho errado");
+const cab = { x0: X0, y0: Y0, col: COL, lin: LIN, lado: LADO, fa: FA, fb: FB, camadas: CAMADAS, blocos: lista, relevo: [rw, rh] };
+for (const [n, arq] of [["b", "medio.bin"], ["c", "longe.bin"]]) {
+  const m = malha(), por = {}; for (const c of CAMADAS) for (let l = 0; l < LIN; l++) for (let k = 0; k < COL; k++) { const [t, s] = juntar(m, blocos.get(`${k},${l}`)?.[`${n}.${c}`] || [], NIVEL[n].tol * (c.startsWith("fundo") || c === "piso" ? 2 : 1), (x, y) => [Math.round((x + 0.5 + k * LADO) * FB), Math.round((y + 0.5 + l * LADO) * FB)], beira(NIVEL[n]), c, false); m.fi.push(t); m.fs.push(s); }
+  const kb = n === "c" ? gravar(arq, cab, [...partesDe(m), ["relevo", [...relevo], 2]]) : gravar(arq, {}, partesDe(m));
+  CAMADAS.forEach((c, i) => { por[c] = Math.round(m.fi.slice(i * LIN * COL, (i + 1) * LIN * COL).reduce((a, b) => a + b, 0) / 3000) + "k"; });
+  console.log(arq, m.x.length, "pontos,", m.i.length / 3, "triangulos,", m.s.length / 2, "tracos,", Math.round(kb / 1024), "KB", JSON.stringify(por));
+}

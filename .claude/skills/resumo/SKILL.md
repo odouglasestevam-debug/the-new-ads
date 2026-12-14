@@ -106,7 +106,8 @@ Na primeira rodada (dezembro/2026), três coisas quase saíram erradas por falta
    trabalho. Só entra com prova de que foi feito na semana (conversa do Claude, ALTERAÇÕES do
    `analise.txt`, histórico em `clientes/<pasta>/CLAUDE.md` ou `docs/`). Sem prova: "Cortado".
    Caso real: 6 tarefas da loja da Arcan baixadas em 33 segundos em 07/12, feitas entre 25/11 e
-   04/12, e o upsell nem estava feito.
+   04/12, e o upsell nem estava feito. Outro: "Responder comentários" da Regularize, vencida em
+   25/11 e baixada em 07/12 no mesmo lote, entrou no primeiro texto sem prova.
 2. **Ação citada na conversa.** Conferir o desfecho: criou mesmo, ativou mesmo, ou parou no meio?
 3. **Tarefa pedida a outra pessoa** (ex.: Pedro) só conta quando concluída.
 4. **"Precisamos de..."**: procurar no gestor se o item não é tarefa nossa em aberto. Caso real: o
@@ -118,6 +119,29 @@ Responder sozinho o que dá pra checar. Só perguntar ao Douglas o que não est�
 
 Cliente com onboarding atrasado (muitas tarefas abertas e vencidas) e só uma linha na semana:
 recomendar **não mandar**, porque o resumo magro chama atenção pro atraso.
+
+### 1.6. Semana com pouca ação: detalhar a otimização (Douglas, 14/12/2026)
+
+Se sobrarem menos de 4 linhas em "O que fizemos", o texto ganha volume **detalhando o trabalho de
+otimização que existiu**, nunca repetindo nem inventando. Alvo: 4 a 6 linhas. De onde tirar, em
+`historico/*.md` e no `%TEMP%/otimizacao/<data>/analise.txt` cujo período é a semana do resumo:
+
+| Detalhe | Exemplo | Só vale se |
+|---|---|---|
+| O que mudou e o motivo | "Pausamos o público que quase não trazia conversa e passamos a verba pro que mais rende" | está na tabela Aplicado |
+| Qual criativo puxa o resultado | "O anúncio da camisa do Criciúma é o que mais traz conversa" | lidera na semana e em 14 dias, com 5 resultados ou mais; a peça foi conferida pela arte ou pela legenda, não pelo nome |
+| Análise que terminou em manter | "Comparamos os 3 anúncios: custo parecido, mantivemos todos" | a comparação está no histórico; a proposta que o Douglas recusou não é citada |
+| O que começou a rodar | "Os criativos de Natal começaram a aparecer" | o gasto por dia (`diario_campaign` do `meta.json`) começa dentro da semana |
+| O que encerrou no prazo | "A campanha corporativa terminou em 10/12, como programado" | gasto parou na data |
+
+Limites:
+- Uma ação é uma linha. Não partir a mesma ação em duas pra render.
+- Nada de frase vazia ("otimizamos as campanhas", "ajustes finos"): toda linha diz o quê.
+- Trabalho da semana anterior não volta. "Acompanhamos a primeira semana completa dos criativos
+  novos" pode, se eles entraram no fim da semana anterior.
+- Continua valendo o filtro do passo 3: sem valor, sem custo, sem problema aberto.
+- Campanha que parou por falta de saldo: dizer só que voltou a rodar e a data, nunca o motivo.
+- Se mesmo assim ficar com menos de 3 linhas, recomendar não mandar.
 
 ### 2. Transformar em texto de cliente
 
@@ -193,7 +217,7 @@ pedida, listar em "Cortado" com a pergunta "isso já foi pedido a ele?".
 • ...
 ```
 
-- 5 a 10 linhas no total. Seções vazias somem (sem "Em acompanhamento" se não houver nada).
+- 5 a 10 linhas no total (semana magra: ver 1.6). Seções vazias somem (sem "Em acompanhamento" se não houver nada).
 - Negrito do WhatsApp com `*um asterisco*`, bullet `•`. Sem emoji, sem hashtag, sem markdown de
   título.
 - **Sem assinatura**: a mensagem já sai do número do Douglas. (11/12/2026) Cliente da Tubarão Ads

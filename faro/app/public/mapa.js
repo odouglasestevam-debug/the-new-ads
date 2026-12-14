@@ -169,6 +169,21 @@ export function criarMapa(est, visivel, aoTocar, aoNome, vista, aoMover) {
     }
   }
 
+  // Dois toques e a roda do mouse: o zoom desliza até o lugar em vez de pular (o fundo em vetor aguenta redesenhar cada quadro)
+  let voo = 0;
+  const pousar = () => { if (voo) { cancelAnimationFrame(voo); voo = 0; mapa._moveEnd(true); } };
+  mapa.setZoomAround = (onde, alvo) => {
+    const p = onde instanceof L.Point ? onde : mapa.latLngToContainerPoint(onde), z0 = mapa.getZoom(), z1 = mapa._limitZoom(alvo), ancora = mapa.containerPointToLatLng(p), fora = p.subtract(mapa.getSize().divideBy(2)), ms = calmo ? 0 : 220, t0 = performance.now(); if (z1 === z0) return mapa;
+    pousar(); mapa._moveStart(true, false);
+    const passo = (t) => {
+      const q = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1, z = z0 + (z1 - z0) * (1 - (1 - q) ** 3);
+      mapa._move(mapa.options.crs.pointToLatLng(mapa.options.crs.latLngToPoint(ancora, z).subtract(fora), z), z);
+      if (q < 1) voo = requestAnimationFrame(passo); else { voo = 0; mapa._moveEnd(true); mapa.panInsideBounds(mapa.options.maxBounds, { animate: false }); }
+    };
+    passo(t0); return mapa;
+  };
+  mapa.getContainer().addEventListener("pointerdown", pousar, { capture: true, passive: true });
+
   mapa.on("move zoom resize", pintar);
   mapa.on("moveend", () => { const c = mapa.getCenter(); aoMover([c.lat, c.lng, mapa.getZoom()]); });
   mapa.on("click", (e) => {

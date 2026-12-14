@@ -3,7 +3,8 @@ Uso: python pipeline/atualizar.py"""
 import datetime, pathlib, shutil, sqlite3, subprocess, sys
 RAIZ = pathlib.Path(__file__).resolve().parent.parent; BASE = RAIZ / "base"; LOG = BASE / "atualizar.log"; DB = BASE / "faro.db"
 def rodar(arq, *a):
-    r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(RAIZ / "pipeline" / arq), *a], capture_output=True, text=True, encoding="utf8", errors="replace", env=None, timeout=3000)
+    try: r = subprocess.run([sys.executable, "-X", "utf8", "-I", str(RAIZ / "pipeline" / arq), *a], capture_output=True, text=True, encoding="utf8", errors="replace", env=None, timeout=1500)
+    except subprocess.TimeoutExpired: return 124, "passou do tempo: fica para a proxima rodada"
     return r.returncode, (r.stdout + (r.stderr[-300:] if r.returncode else "")).strip()
 def main():
     BASE.mkdir(exist_ok=True); linhas = [f"== {datetime.datetime.now():%Y-%m-%d %H:%M}"]

@@ -16,8 +16,15 @@ aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md
 - Custo da campanha GRUA nunca entra como número bom: o lead é misto. (memória
   entretec-grua-lead-misto)
 
+- Eles sabem que o site está sendo copiado pra nossa hospedagem: pode citar. Não dizer que a nota
+  de qualidade do site atual está baixa. (14/12/2026)
+
 ## Regularize Imóveis
 - Nunca citar herança, filhos ou inventário, nem como tema de criativo. (13/10/2026)
+
+## Fátima Criança
+- Conta parou de 02/12 a 08/12 por falta de saldo, com o cliente demorando a responder: dizer no
+  máximo que as campanhas voltaram a rodar, nunca o motivo. (14/12/2026)
 
 ## Fisiolaser
 - Rastreio caiu junto com o servidor em 05/12/2026: nenhum número de 05/12 em diante até o
