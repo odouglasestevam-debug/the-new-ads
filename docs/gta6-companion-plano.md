@@ -113,6 +113,7 @@ O app consulta só a nossa base (`faro/base/faro.db`). Os outros sites apenas a 
 | 3e | `3e_curadoria.py` | Lê o passo a passo escrito à mão em `base/curadoria/*.txt` e grava como atividade, com validação. Formato no topo do arquivo. `lugares.tsv` traduz nomes de lugares |
 | Apoio | `apoio_mcp.py`, `apoio_ia.py` | Uso manual dos MCPs e acesso à OpenAI. Os dois ficam fora do app |
 | 4 | `4_atividades.py` | Vira atividade pontual tudo que a curadoria não cobriu, a partir das dicas já auditadas. Não escreve nada novo. O `4_dicas.py` saiu |
+| Mapa | `apoio_contornos.py` e `app/vetor.mjs` | Uma vez só (20 min): transformam as imagens de zoom máximo do Open GTA 6 Map em contornos e gravam `app/public/m1/`. Se refizer, trocar a pasta para `m2` |
 | 5 | `5_exportar.py` | Gera o pacote privado que o servidor lê |
 | Todas | `atualizar.py` | Roda tudo, sem publicar. Se um ponto da curadoria sumir da fonte, vira aviso e não derruba a rotina. Tarefa do Windows "Faro Atualizar Base", todo dia às 13:15 |
 
@@ -247,6 +248,9 @@ Conjunto de ataque com 200 tentativas (pergunta direta, indireta, "finja que", b
 > **Versão 1 construída (12/12), mais simples que o desenho abaixo.** O token atual da Cloudflare não cria D1 e o R2 está desligado na conta. Por isso: um Worker só, estado do jogador em Durable Object com SQLite, conteúdo embutido no servidor (nunca em `public/`), fundo do mapa direto do Open GTA 6 Map, entrada por senha. Sem React e sem chat: as dicas já saem prontas da base, então a chave da OpenAI não vai para o servidor. O desenho abaixo continua valendo se o app crescer.
 >
 > **No ar em https://meu-faro.pages.dev (12/12).** Projeto `meu-faro` do Pages serve o app e a `/api`; o Worker `faro-save`, sem endereço público, guarda o save. Publicar: `python faro/app/publicar.py` (roda os testes antes). Senha em `FARO_PIN` no `.env` da raiz. Tema: `faro/app/arte.py` desenha a entrada e o ícone; símbolos do Phosphor Icons (MIT); nenhuma arte da Rockstar.
+
+>
+> **Mapa em vetor (14/12).** O fundo deixou de ser imagem: `vetor.js` desenha ruas, prédios, costa e profundidade do mar na placa de vídeo, no tamanho exato de cada zoom. Três níveis de detalhe (longe, médio e blocos de perto), abertos em segundo plano por `malha.js` e guardados no aparelho (9 MB, uma vez). Em movimento desenha sem suavização; ao parar, refaz com a borda suavizada. Sem WebGL 2, volta para as imagens (`fundo.js` e `tinta.js`). Medido a 60 quadros por segundo em 390x844 com densidade 3 numa placa Intel UHD.
 
 ```
 Celular (PWA React + TS + Tailwind + Leaflet)
@@ -461,6 +465,7 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 | 13/12 | Nomes de condado, cidade e bairro e divisas no mapa, com filtro por qualquer um deles |
 | 13/12 | Dica 1 diz onde procurar, dica 2 diz quem ou o que procurar |
 | 13/12 | **Copiloto por etapas no lugar dos níveis de spoiler.** Só a próxima ação; concluir e pedir dica são botões separados |
+| 14/12 | Mapa em vetor, desenhado no aparelho, no lugar das imagens (reclamação de baixa resolução e demora no zoom) |
 | 13/12 | Exigência (missão, horário, personagem) aparece antes da ação, nunca no fim |
 | 13/12 | Visual do mapa impresso de Leonida (mar turquesa, terra verde, cidade cinza) com ícones chapados de contorno preto e painéis cor de ameixa. Tudo desenhado por nós, sem arquivo da Rockstar ou da IGN |
 
