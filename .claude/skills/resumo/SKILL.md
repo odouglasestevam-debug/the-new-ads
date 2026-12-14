@@ -226,6 +226,27 @@ pedida, listar em "Cortado" com a pergunta "isso já foi pedido a ele?".
 - **Sem assinatura**: a mensagem já sai do número do Douglas. (11/12/2026) Cliente da Tubarão Ads
   nunca vê "The New Ads" em nenhuma parte do texto.
 
+**Primeiro envio: mensagem de apresentação (Douglas, 14/12/2026)**
+
+Cliente com `apresentacao_enviada: null` recebe duas mensagens: a apresentação e, em seguida, o
+resumo (que nesse caso começa direto em "Resumo da semana de...", sem "Oi, <nome>!").
+
+```
+Bom dia, <destinatario>! A partir de hoje estou implementando um novo processo: toda semana vou te mandar um resumo das atividades realizadas na conta, pra você ficar mais por dentro do trabalho desenvolvido.
+
+Às vezes ficamos uns dias sem nos comunicar, mas do lado de cá seguimos focados em trazer a melhor performance pra conta da <empresa>.
+
+Segue o resumo da última semana:
+```
+
+- Grupo ou mais de uma pessoa: "mandar pra vocês", "pra vocês ficarem". "Bom dia" ou "Boa tarde"
+  conforme a hora do envio.
+- A apresentação é por pessoa, não por cliente: quem já recebeu por outra conta ganha uma versão
+  curta (ex.: o Allan recebe no grupo da Entretec e, no privado da Orbya, só uma frase).
+- Igor: citar as contas da Tubarão, nunca The New Ads.
+- Só depois que o Douglas disser que enviou, gravar a data em `apresentacao_enviada`. Da segunda
+  semana em diante, só o resumo, abrindo com "Oi, <destinatario>!".
+
 **Canal (`canal` em `clientes.json`)**
 - `privado`: vai pro WhatsApp de quem está em `destinatario`. Abre com "Oi, <destinatario>!".
   Os clientes da Tubarão Ads (e a Zeza) vão pro Igor, sócio da Tubarão: abre com "Oi, Igor!" e

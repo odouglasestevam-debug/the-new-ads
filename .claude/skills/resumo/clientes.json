@@ -1,5 +1,5 @@
 {
-  "_leia": "Quem recebe resumo semanal. nome = como aparece pro cliente. agencia = quem assina (The New Ads ou Tubarão Ads). pasta = clientes/<pasta>. pasta_gestor = nome da pasta no gestor de tarefas. carteira = nome em .claude/skills/otimizacao/carteira.json (null se não tem conta de anúncio lá). destinatario = como abrir a mensagem (nome no privado; no grupo, quem é saudado, null = pessoal). canal = privado (WhatsApp de quem está em destinatario) ou grupo (grupo do cliente, a equipe lê); nenhum = não recebe resumo; null = Douglas define. Igor é o sócio da Tubarão Ads: os clientes dele recebem o resumo pelo Igor. grupo = clientes com o mesmo grupo e destinatário saem num texto só. Cliente que sai: ativo false no mesmo dia.",
+  "_leia": "Quem recebe resumo semanal. nome = como aparece pro cliente. agencia = quem assina (The New Ads ou Tubarão Ads). pasta = clientes/<pasta>. pasta_gestor = nome da pasta no gestor de tarefas. carteira = nome em .claude/skills/otimizacao/carteira.json (null se não tem conta de anúncio lá). destinatario = como abrir a mensagem (nome no privado; no grupo, quem é saudado, null = pessoal). canal = privado (WhatsApp de quem está em destinatario) ou grupo (grupo do cliente, a equipe lê); nenhum = não recebe resumo; null = Douglas define. Igor é o sócio da Tubarão Ads: os clientes dele recebem o resumo pelo Igor. grupo = clientes com o mesmo grupo e destinatário saem num texto só. Cliente que sai: ativo false no mesmo dia. apresentacao_enviada = data (AAAA-MM-DD) em que a mensagem de apresentação foi enviada; null = ainda não foi, e o primeiro envio leva a apresentação.",
   "atualizado_em": "2026-12-14",
   "clientes": [
     {
@@ -11,7 +11,8 @@
       "destinatario": "Pâmela",
       "grupo": null,
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Arcan",
@@ -22,7 +23,8 @@
       "destinatario": "Lucas",
       "grupo": null,
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Bennu Print",
@@ -33,7 +35,8 @@
       "destinatario": "Renita",
       "grupo": null,
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Chocolate da Zeza",
@@ -44,7 +47,8 @@
       "destinatario": "Igor",
       "grupo": "tubarao",
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Entretec",
@@ -55,7 +59,8 @@
       "destinatario": "Jéssica e Allan",
       "grupo": null,
       "canal": "grupo",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Fabioli Ferreira",
@@ -77,7 +82,8 @@
       "destinatario": "Fernanda",
       "grupo": null,
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Fátima Esportes",
@@ -88,7 +94,8 @@
       "destinatario": "Luiz e Fernanda",
       "grupo": null,
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Grupo Confiança",
@@ -99,7 +106,8 @@
       "destinatario": "equipe",
       "grupo": null,
       "canal": "grupo",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Orbya",
@@ -110,7 +118,8 @@
       "destinatario": "Allan",
       "grupo": null,
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Regularize Imóveis",
@@ -121,7 +130,8 @@
       "destinatario": "equipe",
       "grupo": null,
       "canal": "grupo",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Sapataria do Futuro Anália Franco",
@@ -132,7 +142,8 @@
       "destinatario": "Renita",
       "grupo": "sapataria",
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Sapataria do Futuro Nações",
@@ -143,7 +154,8 @@
       "destinatario": "Renita",
       "grupo": "sapataria",
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Sapataria do Futuro Tietê",
@@ -154,7 +166,8 @@
       "destinatario": "Renita",
       "grupo": "sapataria",
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Vet&Pet",
@@ -165,7 +178,8 @@
       "destinatario": null,
       "grupo": null,
       "canal": "grupo",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Aline Paixão Imóveis",
@@ -176,7 +190,8 @@
       "destinatario": "Igor",
       "grupo": "tubarao",
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Fisiolaser",
@@ -187,7 +202,8 @@
       "destinatario": "Igor",
       "grupo": "tubarao",
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     },
     {
       "nome": "Suítes Meu Farol",
@@ -198,7 +214,8 @@
       "destinatario": "Igor",
       "grupo": "tubarao",
       "canal": "privado",
-      "ativo": true
+      "ativo": true,
+      "apresentacao_enviada": null
     }
   ]
 }
