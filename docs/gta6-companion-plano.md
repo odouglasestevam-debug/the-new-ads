@@ -274,7 +274,7 @@ Worker "ingestão" (cron) ---- D1 bruto (o app não tem acesso)
 | Banco | D1 com FTS5 | Filtro e busca textual no mesmo lugar |
 | Vetor | Vectorize + bge-m3, só se o teste pedir | No plano grátis cabem cerca de 4.880 trechos (5 milhões de dimensões) |
 | Fotos | Adiado | Melhoria futura |
-| Acesso | Cloudflare Access no uso pessoal, login próprio se abrir | Menos código agora |
+| Acesso | Login próprio: senha do dono e um código por amigo (14/12) | Cada pessoa tem o seu progresso |
 | IA | OpenAI, com ferramentas e saída estruturada, atrás de uma camada que permite trocar de fornecedor | Chave já existente. O plano Claude Pro não inclui crédito de API |
 
 ### Ferramentas da IA
@@ -451,6 +451,7 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 | Data | Decisão |
 |---|---|
 | 13/12 | Uso pessoal |
+| 14/12 | **Aberto a amigos, só por convite, grátis.** Cada um com capítulo e progresso próprios |
 | 13/12 | iPhone, capítulo 3 |
 | 13/12 | IA pela chave da OpenAI |
 | 13/12 | Nome neutro e endereço grátis da Cloudflare |
@@ -469,7 +470,16 @@ Clima no radar, reconhecimento livre de cenário, reconhecimento de personagem p
 | 13/12 | Exigência (missão, horário, personagem) aparece antes da ação, nunca no fim |
 | 13/12 | Visual do mapa impresso de Leonida (mar turquesa, terra verde, cidade cinza) com ícones chapados de contorno preto e painéis cor de ameixa. Tudo desenhado por nós, sem arquivo da Rockstar ou da IGN |
 
-**Em aberto:** deixar a tarefa diária republicar o app sozinha quando a base mudar.
+**Em aberto:** deixar a tarefa diária republicar o app sozinha quando a base mudar. Com amigos usando, pesa mais: a licença do GTA Town pede dado com no máximo 30 dias no ar, e hoje só muda quando alguém roda `publicar.py`.
+
+### Contas (14/12)
+
+- **Dono:** entra com `FARO_PIN`. O progresso continua no objeto `principal`, o mesmo de antes.
+- **Amigo:** entra com código de 8 letras criado em Você > Amigos (só o dono vê). O progresso fica no objeto `amigo-<id>`. O nome do objeto sai da assinatura da sessão, nunca do pedido.
+- **`faro/app/src/contas.js`** (classe `Contas`, no Worker `faro-save`): guarda nome, dia do último uso e a assinatura do código. O código aparece uma vez só. "Novo código" derruba o antigo e os aparelhos que entraram com ele, sem perder progresso. "Remover" apaga o progresso.
+- **Limites:** 8 códigos errados por rede em 15 minutos, 200 no total. Não afeta a senha do dono, que mantém o limite de 5.
+- **Trocar `FARO_SESSAO` invalida todos os códigos.** Trocar `FARO_PIN` só desloga o dono.
+- **Licenças com mais gente usando:** GTA Town vale para qualquer site e não limita pessoas, mas pede "Data: GTA Town" à vista com link para a página do registro (a ficha mostra fora da parte recolhida). GTA Wiki é não comercial. GTA6Walk permite citar e linkar, não republicar em massa. **Cobrar ou abrir ao público exige rever tudo isso.**
 
 ---
 

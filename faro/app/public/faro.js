@@ -269,7 +269,7 @@ async function amigos(d) {
       $(".confirma, .convite", li)?.remove(); li.insertAdjacentHTML("beforeend", `<div class="confirma"><p>${esc(txt)}</p><div class="par"><button class="acao" type="button">${sim}</button><button class="acao calma" type="button">Agora não</button></div></div>`);
       const x = $(".confirma", li), [a, b] = todos("button", x); a.onclick = () => { a.disabled = true; fazer(x).finally(() => (a.disabled = false)); }; b.onclick = () => x.remove(); x.scrollIntoView({ block: "nearest" }); b.focus({ preventScroll: true });
     };
-    $("[data-novo]", li).onclick = () => pergunta(`O código atual de ${nome} para de valer e a conta sai de todos os aparelhos. O progresso continua.`, "Gerar novo código", async (x) => { const r = await api("amigos/codigo", { id }); if (!r.ok) return avisar("Não consegui gerar. Tente de novo."); $("small", li).textContent = visto(null); x.className = ""; x.style.flex = "1 0 100%"; mostrarConvite(x, r); });
+    $("[data-novo]", li).onclick = () => pergunta(`O código atual de ${nome} para de valer e a conta sai de todos os aparelhos. O progresso continua.`, "Gerar novo", async (x) => { const r = await api("amigos/codigo", { id }); if (!r.ok) return avisar("Não consegui gerar. Tente de novo."); $("small", li).textContent = visto(null); x.className = ""; x.style.flex = "1 0 100%"; mostrarConvite(x, r); });
     $("[data-tirar]", li).onclick = () => pergunta(`${nome} perde o acesso, e o progresso é apagado. Não dá para desfazer.`, "Remover", async () => { const r = await api("amigos/remover", { id }); if (!r.ok) return avisar("Não consegui remover. Tente de novo."); await amigos(d); avisar(`Acesso de ${nome} removido.`); });
   });
 }
