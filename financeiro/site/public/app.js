@@ -657,7 +657,7 @@ async function telaCobrancas() {
         <div>
           <div class="titulo"><i></i>${ligada ? `Ligada desde ${formatarData(cfg.ativada_em)}` : "Modo teste"}</div>
           <p>${ligada
-            ? "As cobranças saem pelo número de cobrança. Confira se o WhatsApp e o SMS do Asaas continuam desligados, senão o cliente recebe duas vezes."
+            ? "As cobranças saem pelo número de cobrança. Confira se as notificações do Asaas continuam desligadas, senão o cliente recebe duas vezes."
             : "Nada sai pelo WhatsApp. Todo dia o app registra o que mandaria, para você comparar com o que o Asaas está enviando antes de virar a chave."}</p>
         </div>
         ${ligada
@@ -765,7 +765,7 @@ function dialogoLigar() {
         <li>O último cliente deste ciclo já pagou (a virada combinada).</li>
         <li>O número de cobrança está conectado no NeoGo e foi testado.</li>
         <li>Os clientes foram avisados de que a cobrança passa a vir desse número.</li>
-        <li>O WhatsApp e o SMS do Asaas vão ser desligados agora, senão o cliente recebe em dobro.</li>
+        <li>As notificações do Asaas (WhatsApp, SMS e e-mail) vão ser desligadas agora, senão o cliente recebe em dobro.</li>
       </ol>
       <p style="margin-top:10px">Quem já está na janela dos ${S.d.config.dias_antes} dias não recebe a primeira mensagem de novo, porque o Asaas já mandou.</p>
     </div>

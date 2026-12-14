@@ -1,5 +1,5 @@
 -- Agendamentos do financeiro (separado da 0001 porque pg_cron e pg_net só existem no Supabase).
--- Todos chamam a Edge Function financeiro-rotina com o segredo financeiro_cron do Vault.
+-- Todos chamam a Edge Function financeiro com o segredo financeiro_cron do Vault.
 -- Horários em UTC (São Paulo = UTC-3).
 
 create extension if not exists pg_cron;
@@ -8,7 +8,7 @@ create extension if not exists pg_net;
 create function privado.financeiro_chamar_rotina(p_tarefa text) returns void
 language sql security definer set search_path = '' as $$
   select net.http_post(
-    url := 'https://xrvjlhseyqfgyvwwlwwb.supabase.co/functions/v1/financeiro-rotina',
+    url := 'https://xrvjlhseyqfgyvwwlwwb.supabase.co/functions/v1/financeiro',
     headers := jsonb_build_object('Content-Type', 'application/json',
       'x-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'financeiro_cron')),
     body := jsonb_build_object('tarefa', p_tarefa),

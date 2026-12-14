@@ -1,8 +1,11 @@
-"""Liga ou desliga o WhatsApp e o SMS que o Asaas manda para os clientes. O e-mail do Asaas fica como está.
+"""Desliga (ou religa) todas as notificações do Asaas: WhatsApp, SMS, ligação e e-mail, para o cliente e para o Douglas.
+
+O e-mail entra junto porque o Asaas cobra R$ 0,99 de "mensageria" por cobrança recebida sempre que houver e-mail ou SMS
+ligado, mesmo que seja só o aviso para a agência (visto no extrato em 14/12/2026). O WhatsApp é R$ 0,55 por mensagem.
 
 Uso (da raiz do workspace):
   python -I financeiro/scripts/notificacoes-asaas.py                 # só mostra o que mudaria (não altera nada)
-  python -I financeiro/scripts/notificacoes-asaas.py --desligar      # dia da virada: desliga WhatsApp e SMS
+  python -I financeiro/scripts/notificacoes-asaas.py --desligar      # dia da virada: desliga todos os canais
   python -I financeiro/scripts/notificacoes-asaas.py --religar ARQ   # desfaz, a partir do backup gerado no --desligar
 
 O backup vai para dados/ (fora do Git, tem id de cliente). Chave: ASAAS_API_KEY no .env da raiz.
@@ -16,8 +19,11 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")
 RAIZ = Path(__file__).resolve().parents[2]
 BASE = "https://api.asaas.com/v3"
+CANAIS = ["whatsappEnabledForCustomer", "smsEnabledForCustomer", "emailEnabledForCustomer", "phoneCallEnabledForCustomer",
+          "smsEnabledForProvider", "emailEnabledForProvider"]
 
 
 def token():
@@ -50,14 +56,13 @@ def todos(caminho):
 
 
 def levantar():
-    """Cada notificação ativa com WhatsApp ou SMS ligado para o cliente."""
+    """Cada notificação ativa com algum canal ligado, com o estado completo (é o que o --religar usa)."""
     plano = []
     for cli in todos("/customers"):
         for n in chamar("GET", f"/customers/{cli['id']}/notifications").get("data", []):
-            if n.get("whatsappEnabledForCustomer") or n.get("smsEnabledForCustomer"):
+            if n.get("enabled") and any(n.get(c) for c in CANAIS):
                 plano.append({"cliente": cli["id"], "nome": cli.get("name"), "notificacao": n["id"], "evento": n.get("event"),
-                              "dias": n.get("scheduleOffset"), "whatsapp": bool(n.get("whatsappEnabledForCustomer")),
-                              "sms": bool(n.get("smsEnabledForCustomer"))})
+                              "dias": n.get("scheduleOffset"), "canais": {c: bool(n.get(c)) for c in CANAIS}})
         time.sleep(0.2)
     return plano
 
@@ -69,14 +74,14 @@ def main():
             sys.exit("Informe o arquivo de backup gerado no --desligar.")
         plano = json.loads(Path(args[1]).read_text(encoding="utf-8"))
         for p in plano:
-            chamar("PUT", f"/notifications/{p['notificacao']}", {"whatsappEnabledForCustomer": p["whatsapp"], "smsEnabledForCustomer": p["sms"]})
+            chamar("PUT", f"/notifications/{p['notificacao']}", {"enabled": True, **p["canais"]})
             time.sleep(0.2)
         print(f"Religado: {len(plano)} notificações voltaram ao que eram.")
         return
 
     plano = levantar()
     clientes = sorted({p["nome"] or p["cliente"] for p in plano})
-    print(f"{len(plano)} notificações com WhatsApp ou SMS ligados, em {len(clientes)} clientes:")
+    print(f"{len(plano)} notificações ligadas, em {len(clientes)} clientes:")
     for nome in clientes:
         print("  -", nome)
     if args[:1] != ["--desligar"]:
@@ -88,10 +93,10 @@ def main():
     backup.write_text(json.dumps(plano, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nBackup salvo em {backup}")
     for p in plano:
-        chamar("PUT", f"/notifications/{p['notificacao']}", {"whatsappEnabledForCustomer": False, "smsEnabledForCustomer": False})
+        chamar("PUT", f"/notifications/{p['notificacao']}", {"enabled": False, **{c: False for c in CANAIS}})
         time.sleep(0.2)
     restantes = levantar()
-    print(f"Desligado. Conferência: {len(restantes)} notificações ainda com WhatsApp ou SMS (o esperado é 0).")
+    print(f"Desligado. Conferência: {len(restantes)} notificações ainda ligadas (o esperado é 0).")
 
 
 if __name__ == "__main__":

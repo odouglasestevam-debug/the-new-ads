@@ -14,7 +14,7 @@ Tubarão Ads fica de fora: os clientes de lá não cobram por esta conta do Asaa
 | Banco | Supabase `xrvjlhseyqfgyvwwlwwb` (mesmo do gestor e do CRM), schema `financeiro`, views `public.financeiro_*` |
 | Servidor | Edge Function `financeiro` (`supabase/functions/financeiro`), sem verify_jwt: cada porta se autentica |
 | Agendamentos | pg_cron (`supabase/migrations/0002_agendamentos.sql`) |
-| Envio do WhatsApp | fluxo do n8n `n8n/financeiro-envia-whatsapp.json` (o NeoGo só tem API pelo node do n8n) |
+| Envio do WhatsApp | direto na API do NeoGo (`POST https://api.neoai.systems/send/text`, header `apikey`). O fluxo `n8n/financeiro-envia-whatsapp.json` ficou sem uso em 14/12/2026 |
 | Scripts | `scripts/webhook-asaas.py`, `scripts/notificacoes-asaas.py`, `scripts/gerar-icones.mjs`, `scripts/preparar-funcao.mjs` |
 
 ### Como o dado anda
@@ -38,7 +38,7 @@ Tubarão Ads fica de fora: os clientes de lá não cobram por esta conta do Asaa
 
 `asaas_token` (chave de API do Asaas), `webhook_token` (o mesmo cadastrado no webhook do Asaas), `cron`,
 `vapid_publica`, `vapid_privada` (par próprio do Financeiro, não reaproveitar o do gestor),
-`whatsapp_url` e `whatsapp_token` (webhook do fluxo do n8n e o valor do header `x-financeiro-token`).
+`whatsapp_url` (`https://api.neoai.systems/send/text`) e `whatsapp_token` (token da instância NeoGo que vai cobrar).
 
 ## Testes
 
@@ -60,9 +60,9 @@ npx deno@2.9.5 check --no-config --node-modules-dir=none supabase/functions/fina
 
 ## Virada (depois que o último cliente do ciclo pagar)
 
-1. Número de cobrança conectado no NeoGo, credencial criada no n8n, fluxo importado e testado com o próprio celular. Gravar `whatsapp_url` e `whatsapp_token`.
-2. Avisar os clientes, pelo número que eles já conhecem, que a cobrança passa a vir do número novo (cobrança com Pix vinda de número desconhecido parece golpe).
-3. `python -I financeiro/scripts/notificacoes-asaas.py` (prévia) e depois `--desligar`. O backup fica em `dados/`.
+1. Número de cobrança conectado no NeoGo. Gravar `whatsapp_url` e `whatsapp_token` e testar com o próprio celular.
+2. Só se for número novo: avisar os clientes, pelo número que eles já conhecem, que a cobrança passa a vir do número novo (cobrança com Pix vinda de número desconhecido parece golpe).
+3. `python -I financeiro/scripts/notificacoes-asaas.py` (prévia) e depois `--desligar`. Desliga WhatsApp, SMS e e-mail, inclusive os avisos para o Douglas: o Asaas cobra R$ 0,99 por cobrança recebida se sobrar qualquer e-mail ou SMS ligado. O backup fica em `dados/`. Cliente novo no Asaas nasce com as notificações ligadas: criar com `notificationDisabled: true` ou rodar o script de novo.
 4. No app, Cobrança > Ligar cobrança.
 
 **Desfazer:** Cobrança > Voltar ao modo teste e `notificacoes-asaas.py --religar dados/asaas-notificacoes-backup-<data>.json`.
