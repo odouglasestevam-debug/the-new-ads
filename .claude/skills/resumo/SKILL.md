@@ -133,8 +133,8 @@ otimização que existiu**, nunca repetindo nem inventando. Alvo: 4 a 6 linhas. 
 
 | Detalhe | Exemplo | Só vale se |
 |---|---|---|
-| O que mudou e o motivo | "Pausamos o público que quase não trazia conversa e passamos a verba pro que mais rende" | está na tabela Aplicado |
-| Qual criativo puxa o resultado | "O anúncio da camisa do Criciúma é o que mais traz conversa" | lidera na semana e em 14 dias, com 5 resultados ou mais; a peça foi conferida pela arte ou pela legenda, não pelo nome |
+| O que mudou e o motivo | "Pausamos o público que quase não trazia leads e passamos a verba pro que mais rende" | está na tabela Aplicado |
+| Qual criativo puxa o resultado | "O anúncio da camisa do Criciúma é o que mais traz leads" | lidera na semana e em 14 dias, com 5 resultados ou mais; a peça foi conferida pela arte ou pela legenda, não pelo nome |
 | Análise que terminou em manter | "Comparamos os 3 anúncios: custo parecido, mantivemos todos" | a comparação está no histórico; a proposta que o Douglas recusou não é citada |
 | O que começou a rodar | "Os criativos de Natal começaram a aparecer" | o gasto por dia (`diario_campaign` do `meta.json`) começa dentro da semana |
 | O que encerrou no prazo | "A campanha corporativa terminou em 10/12, como programado" | gasto parou na data |
@@ -159,9 +159,12 @@ Agrupar por tema, não por tarefa. Rotina repetida vira uma linha só:
 - "Responder avaliações do Google" + "Fazer uma postagem no perfil do Google" → "Respondemos as
   avaliações e publicamos no perfil do Google da empresa".
 
+**No texto do cliente é sempre "lead" ou "leads", nunca "conversa" nem "contato"** (Douglas,
+14/12/2026): "traz mais leads", "lead mais caro", "o ritmo de leads segue estável".
+
 Ação de anúncio é traduzida para o efeito, sem jargão:
-- "AD01 pausado, R$ 7,33 contra R$ 4,43" → "Pausamos o anúncio que estava trazendo conversa mais
-  cara e concentramos a verba nos que rendem mais".
+- "AD01 pausado, R$ 7,33 contra R$ 4,43" → "Pausamos o anúncio que estava trazendo lead mais
+  caro e concentramos a verba nos que rendem mais".
 - "Conjunto teste AD14 ativo" → "Colocamos um criativo novo em teste".
 - Ajuste de regra, nome de anúncio, ID, acionador do GTM → só entra se tiver efeito que o cliente
   entende ("corrigimos a medição das compras no site"), senão sai.

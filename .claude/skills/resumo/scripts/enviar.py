@@ -25,8 +25,8 @@ def partes(pasta, data):
     else:
         msgs = [s.strip()]
     for m in msgs:
-        if re.search(r"—|##|Cortado|Enviado em", m):
-            raise SystemExit(f"{pasta}: texto com travessão ou parte interna, corrigir antes")
+        if re.search(r"—|##|Cortado|Enviado em|\bconversas?\b", m, re.I):
+            raise SystemExit(f"{pasta}: texto com travessão, parte interna ou 'conversa' (usar lead), corrigir antes")
     return msgs
 
 
