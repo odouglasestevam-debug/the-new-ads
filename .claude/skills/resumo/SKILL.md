@@ -5,7 +5,7 @@ description: >
   mostrar ao cliente que a conta está sendo trabalhada mesmo quando o Douglas fala pouco com ele.
   Junta as revisões de otimização da semana com as tarefas concluídas no gestor, reescreve em
   linguagem de cliente e passa por um filtro de segurança que corta tudo o que pode comprometer
-  o Douglas. Por enquanto só gera rascunho: nada é enviado. Use quando o Douglas disser "resumo",
+  o Douglas. Gera rascunho; envia pelo WhatsApp só os clientes que ele mandar. Use quando o Douglas disser "resumo",
   "resumo semanal", "/resumo", "o que foi feito na semana pros clientes", "monta o resumo dos
   clientes" ou "resumo do cliente X".
 ---
@@ -16,9 +16,9 @@ Objetivo: o cliente que quase não conversa com o Douglas ver, toda semana, que 
 trabalhada. É um texto de confiança, não relatório de performance. Relatório com número completo
 é a skill `relatorio-cliente`.
 
-**Nesta fase nada é enviado.** A skill gera os rascunhos, salva e mostra. Não chamar Gmail,
-NeoGo, WhatsApp Business nem qualquer envio, mesmo se o texto parecer pronto. Quando o Douglas
-decidir enviar, isso vira uma etapa nova desta skill, combinada com ele.
+**Envio só por lote, com ordem do Douglas.** A skill gera os rascunhos, salva e mostra. Só envia
+para os clientes que ele citar pelo nome naquela conversa ("manda pra Arcan e Agari"), nunca para
+os demais, e a ordem de uma semana não vale para a seguinte. Ver passo 6. (14/12/2026)
 
 ## Arquivos da skill
 
@@ -28,6 +28,8 @@ decidir enviar, isso vira uma etapa nova desta skill, combinada com ele.
 | `regras-por-cliente.md` | O que nunca dizer a cada cliente (assunto sensível, combinado, problema aberto). Ler sempre, inteiro. |
 | `registro/AAAA-Www.md` | Ações da semana por cliente, uma linha cada, gravadas pelas conversas. Fonte principal. Fora do Git. |
 | `registro/bruto/` | Cópia do que cada conversa fez, gravada pelo hook Stop (`scripts/registrar.py`). Rede de segurança. |
+| `registro/contatos.json`, `registro/envios.json` | Número ou grupo de cada cliente e o que já foi enviado. Fora do Git. |
+| `scripts/enviar.py` | Envia o rascunho salvo pelo WhatsApp do Douglas. Sem `--enviar`, só simula. |
 | `scripts/sessoes.py` | Lista pedidos, ações e desfecho das conversas do Claude num período (horário local). |
 
 ## Período
@@ -239,11 +241,11 @@ Bom dia, <destinatario>! A partir de hoje estou implementando um novo processo: 
 Segue o resumo da última semana:
 ```
 
-- Grupo ou mais de uma pessoa: "mandar pra vocês", "pra vocês ficarem". "Bom dia" ou "Boa tarde"
-  conforme a hora do envio.
+- Grupo: "Bom dia, pessoal!", sem citar nomes (Douglas, 14/12/2026), com "mandar pra vocês", "pra
+  vocês ficarem". "Bom dia" ou "Boa tarde" conforme a hora do envio.
 - A apresentação é por pessoa, não por cliente: quem já recebeu por outra conta ganha uma versão
   curta (ex.: o Allan recebe no grupo da Entretec e, no privado da Orbya, só uma frase).
-- Igor: citar as contas da Tubarão, nunca The New Ads.
+- Igor não recebe apresentação, só o resumo (Douglas, 14/12/2026).
 - Só depois que o Douglas disser que enviou, gravar a data em `apresentacao_enviada`. Da segunda
   semana em diante, só o resumo, abrindo com "Oi, <destinatario>!".
 
@@ -252,8 +254,7 @@ Segue o resumo da última semana:
   Os clientes da Tubarão Ads (e a Zeza) vão pro Igor, sócio da Tubarão: abre com "Oi, Igor!" e
   o texto passa pelo mesmo filtro, porque ele pode repassar ao cliente.
 - `nenhum`: não gera resumo (Fabioli, decisão de 11/12/2026).
-- `grupo`: vai pro grupo do cliente, onde a equipe lê. Abre com "Oi, <destinatario>!" (ex.:
-  "Oi, equipe!", "Oi, Jéssica e Allan!") ou "Oi, pessoal!" se estiver vazio. Cuidado extra:
+- `grupo`: vai pro grupo do cliente, onde a equipe lê. Abre com "Oi, pessoal!". Cuidado extra:
   nada que exponha funcionário ou unidade (atendimento, nota, demora pra responder lead),
   nada de valor financeiro, e a pendência é pedida ao grupo, nunca a uma pessoa pelo nome.
   Assunto que só o dono deve saber vai pra "Cortado" com a observação "só no privado".
@@ -277,6 +278,18 @@ Segue o resumo da última semana:
    quebrar o negrito) e, logo abaixo, "Cortado: ..." em uma ou duas linhas.
 4. No fim: clientes sem nada na semana (dizer, não inventar resumo), pastas do gestor fora do
    cadastro e destinatários sem nome.
+
+### 6. Enviar (só o que o Douglas mandou)
+
+1. Destino em `registro/contatos.json`. Cliente sem destino: achar em `/group/list` e
+   `/user/contacts` da NeoGo e confirmar pela conversa ativa (`/chat/messages/<jid>`), porque há
+   nomes repetidos (dois Lucas na Arcan, dois números da Pâmela). Na dúvida, perguntar.
+2. Reler o texto contra o que mudou desde o rascunho (linha "conferir antes de enviar" do Cortado).
+3. Simular e depois enviar:
+   `python .claude/skills/resumo/scripts/enviar.py <data> <pasta> [<pasta>...]` e então `--enviar`.
+   Sai do WhatsApp do Douglas, com "Bom dia/Boa tarde/Boa noite" pela hora. O que já saiu fica em
+   `registro/envios.json` e não repete.
+4. Conferir a entrega em `/chat/messages/<jid>`, gravar `apresentacao_enviada` e contar ao Douglas.
 
 O Douglas revisa. Correção dele que vale pra sempre ("nunca fala X pra esse cliente") entra
 em `regras-por-cliente.md` no mesmo momento, com a data.

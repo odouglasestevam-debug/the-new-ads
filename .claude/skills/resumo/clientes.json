@@ -1,5 +1,5 @@
 {
-  "_leia": "Quem recebe resumo semanal. nome = como aparece pro cliente. agencia = quem assina (The New Ads ou Tubarão Ads). pasta = clientes/<pasta>. pasta_gestor = nome da pasta no gestor de tarefas. carteira = nome em .claude/skills/otimizacao/carteira.json (null se não tem conta de anúncio lá). destinatario = como abrir a mensagem (nome no privado; no grupo, quem é saudado, null = pessoal). canal = privado (WhatsApp de quem está em destinatario) ou grupo (grupo do cliente, a equipe lê); nenhum = não recebe resumo; null = Douglas define. Igor é o sócio da Tubarão Ads: os clientes dele recebem o resumo pelo Igor. grupo = clientes com o mesmo grupo e destinatário saem num texto só. Cliente que sai: ativo false no mesmo dia. apresentacao_enviada = data (AAAA-MM-DD) em que a mensagem de apresentação foi enviada; null = ainda não foi, e o primeiro envio leva a apresentação.",
+  "_leia": "Quem recebe resumo semanal. nome = como aparece pro cliente. agencia = quem assina (The New Ads ou Tubarão Ads). pasta = clientes/<pasta>. pasta_gestor = nome da pasta no gestor de tarefas. carteira = nome em .claude/skills/otimizacao/carteira.json (null se não tem conta de anúncio lá). destinatario = como abrir a mensagem (nome no privado; no grupo, quem é saudado, null = pessoal). canal = privado (WhatsApp de quem está em destinatario) ou grupo (grupo do cliente, a equipe lê); nenhum = não recebe resumo; null = Douglas define. Igor é o sócio da Tubarão Ads: os clientes dele recebem o resumo pelo Igor. grupo = clientes com o mesmo grupo e destinatário saem num texto só. Cliente que sai: ativo false no mesmo dia. apresentacao_enviada = data (AAAA-MM-DD) em que a mensagem de apresentação foi enviada; null = ainda não foi, e o primeiro envio leva a apresentação; dispensada = vai só o resumo (Igor).",
   "atualizado_em": "2026-12-14",
   "clientes": [
     {
@@ -12,7 +12,7 @@
       "grupo": null,
       "canal": "privado",
       "ativo": true,
-      "apresentacao_enviada": null
+      "apresentacao_enviada": "2026-12-14"
     },
     {
       "nome": "Arcan",
@@ -24,7 +24,7 @@
       "grupo": null,
       "canal": "privado",
       "ativo": true,
-      "apresentacao_enviada": null
+      "apresentacao_enviada": "2026-12-14"
     },
     {
       "nome": "Bennu Print",
@@ -48,7 +48,7 @@
       "grupo": "tubarao",
       "canal": "privado",
       "ativo": true,
-      "apresentacao_enviada": null
+      "apresentacao_enviada": "dispensada"
     },
     {
       "nome": "Entretec",
@@ -60,7 +60,7 @@
       "grupo": null,
       "canal": "grupo",
       "ativo": true,
-      "apresentacao_enviada": null
+      "apresentacao_enviada": "2026-12-14"
     },
     {
       "nome": "Fabioli Ferreira",
@@ -191,7 +191,7 @@
       "grupo": "tubarao",
       "canal": "privado",
       "ativo": true,
-      "apresentacao_enviada": null
+      "apresentacao_enviada": "dispensada"
     },
     {
       "nome": "Fisiolaser",
@@ -203,7 +203,7 @@
       "grupo": "tubarao",
       "canal": "privado",
       "ativo": true,
-      "apresentacao_enviada": null
+      "apresentacao_enviada": "dispensada"
     },
     {
       "nome": "Suítes Meu Farol",
@@ -215,7 +215,7 @@
       "grupo": "tubarao",
       "canal": "privado",
       "ativo": true,
-      "apresentacao_enviada": null
+      "apresentacao_enviada": "dispensada"
     }
   ]
 }
