@@ -1,6 +1,6 @@
-// Mapa: fundo recolorido (fundo.js), ícones, nomes, divisas e placas de rodovia desenhados em canvas (são quase 10 mil pontos).
+// Mapa: fundo em vetor (vetor.js), ícones, nomes, divisas e placas de rodovia desenhados em canvas (são quase 10 mil pontos).
 import { GLIFO } from "/icones.js";
-import { fundo } from "/fundo.js";
+import { fundoVetor } from "/vetor.js";
 export const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TINTA = "#17101f", BRANCO = "#ffffff", ROSA = "#ff9fc6", CORAL = "#ff9480", LARANJA = "#ffb347", AMARELO = "#ffcf4a", VERDE = "#66d873", TEAL = "#2fd9bb", AZUL = "#a9c0ff", ROXO = "#bd9bff", PELE = "#ffc9b8";
 
@@ -77,9 +77,9 @@ function rodovia(c, ref, tipo, x, y, k) {
 /** est: { itens, sel: {ponto, tipo, alvos: [[x, y, tipo]]}, areas: {nomes, divisas}, naArea(tipo, nome) }; visivel(item); aoTocar(item | null); aoNome(tipo, nome) */
 export function criarMapa(est, visivel, aoTocar, aoNome, vista, aoMover) {
   const mapa = L.map("mapa", { crs: L.CRS.Simple, minZoom: -1, maxZoom: 7, zoomControl: false, attributionControl: false, zoomAnimation: false, zoomSnap: 0, wheelPxPerZoomLevel: 120, maxBounds: [[-1224, -200], [200, 1224]], maxBoundsViscosity: 0.7 });
-  fundo().addTo(mapa);
   if (vista) mapa.setView([vista[0], vista[1]], vista[2]); else mapa.fitBounds([[-751, 234], [-236, 596]]); // faixa onde ficam 98% dos pontos
   const tela = L.DomUtil.create("canvas", "pontos", mapa.getContainer());
+  const base = fundoVetor(mapa.getContainer(), () => pintar(), async () => (await import("/fundo.js")).fundo().addTo(mapa));   // sem WebGL 2 volta para as imagens prontas
   let desenhados = [], escritos = [], pedido = 0, divisas = null, passoZ = null, nomes = [], luz = 1;
   const veu = document.createElement("canvas");   // a noite em volta dos pontos acesos, em resolução baixa porque é só degradê
   if (est.areas) { divisas = new Path2D(); for (const l of est.areas.divisas) for (let i = 0; i < l.length; i += 2) i ? divisas.lineTo(l[i], l[i + 1]) : divisas.moveTo(l[0], l[1]); }
@@ -135,10 +135,11 @@ export function criarMapa(est, visivel, aoTocar, aoNome, vista, aoMover) {
   }
 
   function desenhar() {
-    const t = mapa.getSize(), d = Math.min(devicePixelRatio || 1, 2.5), c = tela.getContext("2d"), w = Math.round(t.x * d), h = Math.round(t.y * d);
+    const t = mapa.getSize(), d = Math.min(devicePixelRatio || 1, 3), c = tela.getContext("2d"), w = Math.round(t.x * d), h = Math.round(t.y * d);
     if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; tela.style.width = t.x + "px"; tela.style.height = t.y + "px"; }
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, t.x, t.y);
-    const z = mapa.getZoom(), k = 2 ** z, [ox, oy] = paraTela(0, 0), lado = Math.round(Math.max(14, Math.min(31, 14.5 + z * 3.6))), cel = z < 5 ? Math.max(20, lado * 1.25) : 14, grade = new Map();
+    const z = mapa.getZoom(), k = 2 ** z, [ox, oy] = paraTela(0, 0); base.desenhar(ox, oy, k, t.x, t.y, d);
+    const lado = Math.round(Math.max(14, Math.min(31, 14.5 + z * 3.6))), cel = z < 5 ? Math.max(20, lado * 1.25) : 14, grade = new Map();
     for (const i of est.itens) {
       const x = ox + i[2] * k, y = oy + i[3] * k;
       if (x < -20 || y < -20 || x > t.x + 20 || y > t.y + 20 || !visivel(i)) continue;

@@ -15,7 +15,7 @@ h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance}
 .tela h1,.tela h2,.folha h2,.folha h3{font-family:var(--rotulo);text-transform:uppercase;letter-spacing:.02em;color:var(--creme)}
 #app,#mapa{position:absolute;inset:0}#mapa{background:var(--mar);z-index:0}
 .leaflet-container{font:inherit;background:var(--mar)}
-.pontos{position:absolute;inset:0;pointer-events:none;z-index:450}
+.fundo,.pontos{position:absolute;inset:0;pointer-events:none;z-index:450}.fundo{z-index:1}
 
 .topo{position:absolute;z-index:5;top:calc(var(--st) + 10px);left:12px;right:12px;display:flex;gap:8px;justify-content:space-between;align-items:center;pointer-events:none}
 .topo>*{pointer-events:auto;background:#3d2449f5;height:46px;border-radius:23px}
