@@ -1,5 +1,5 @@
 // Guarda a casca do app e o mapa em vetor (que nunca muda: a pasta troca de número quando mudar). Nunca guarda resposta de /api (tem conteúdo do jogo).
-const CASCA = "faro-casca-8", MAPA = "faro-mapa-1", TILES = "faro-tiles-3", MAX = 300;
+const CASCA = "faro-casca-9", MAPA = "faro-mapa-1", TILES = "faro-tiles-3", MAX = 300;
 const ARQ = ["/", "/faro.css", "/faro.js", "/mapa.js", "/vetor.js", "/malha.js", "/fundo.js", "/tinta.js", "/icones.js", "/areas.json", "/entrada.svg", "/leaflet/leaflet.js", "/leaflet/leaflet.css", "/fontes/jost.woff2", "/fontes/barlow-condensed.woff2"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CASCA).then((c) => c.addAll(ARQ)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => ![CASCA, MAPA, TILES].includes(n)).map((n) => caches.delete(n)))).then(() => self.clients.claim())));

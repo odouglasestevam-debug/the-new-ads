@@ -139,6 +139,8 @@ def main():
                     if cat[i] in MISSAO: cont["linha ignorada em missao"] += 1; continue      # dentro da propria sequencia a ordem declarada ja resolve
                     por(i, "linha", json.dumps([q["nome"], l], ensure_ascii=False), None, None, 0, pv, [fo]); cont["linha"] += 1
                 elif tp == "capitulo":
+                    # "Unlocked: Final chapter" so aparece nas operacoes da gangue que se chama Final Chapter, no lugar do campo "Gang". A moto que fica dentro de uma delas e de missao do capitulo 2
+                    if cat.get(i) == "operacao" and re.fullmatch(r"Unlocked(?: in the|:) final chapter\.?", pv, re.I): cont["capitulo que era nome de gangue"] += 1; continue
                     if q["capitulo"] and 1 <= q["capitulo"] <= 5: por(i, "capitulo", None, q["capitulo"], None, 0, pv, [fo]); cont["capitulo"] += 1
                 else:
                     tp = tp if tp in ("descoberta", "item", "condicao") else "condicao"; ig = next(((c, x) for rx, c, x in IGUAIS if re.search(rx, pv, re.I)), None) if tp != "descoberta" else None

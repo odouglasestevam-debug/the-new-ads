@@ -49,7 +49,7 @@ NO_NOME = {i: l.split("\t")[0] for l in (RAIZ / "base" / "curadoria" / "lugares.
 # titulo da ficha: o que a fonte chama de "Safe (roof)" vira Cofre, e o pedaco que e nome de verdade vai para a linha de baixo
 TITULO = {"Caixa amarela": "", "Cofre": "", "Contêiner da SCOOP": "", "Caixa eletrônico que dá para arrancar": "", "Droga ou dinheiro para pegar": "", "Flamingo de plástico": "", "Meteorito": "", "Paraquedas para pegar": "",
           "Laboratório da Kitty Litter": r": (.+)", "Cesta de basquete": r"^(Hoop \d+)", "Sinuca": r" - (.+)", "Ponto de pesca": r" - (.+)", "Arte de rua do Ahol": r": ([^(]+)", "Voar de lado entre prédios": r"(.+?) Knife Flight", "Salto com carro ou moto": r"(.+?) Stunt Jump",
-          "Salto de paraquedas": r"(.+?) Base Jump", "Voar por baixo da ponte": r"^(?:Under the Bridge: )?(.+)", "Desenho de tatuagem": r": (.+)", "Revista de estilo": r": (.+)", "Pay 'n' Spray": r" - (.+)", "Operação de gangue": r"^(?:Robbery Opportunity(?: - )?)?(.+)"}
+          "Salto de paraquedas": r"(.+?) Base Jump", "Voar por baixo da ponte": r"^(?:Under the Bridge: )?(.+)", "Desenho de tatuagem": r": (.+)", "Revista de estilo": r": (.+)", "Pay 'n' Spray": r" - (.+)", "Operação ilegal": r"^(?:Robbery Opportunity(?: - )?)?(.+)"}
 def titulo(o, det):
     """(titulo, nome proprio) da ficha de receita."""
     t = ativ[o["at"]]["t"]; n = o["n"]

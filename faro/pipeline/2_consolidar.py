@@ -60,7 +60,8 @@ GRUPO = {  # categoria nossa: (classe, rotulo neutro, nomes nas fontes)
  "colecionavel": ("mecanica", "Colecionável", "scoop scoop-containers meteorite meteorites magazine style-magazines flamingo cocaine-flamingos streetart ahol-street-art waink waink-scans doubloon doubloons watch bookswap reading kittylab playlist"),
  "manobra": ("mecanica", "Desafio de direção ou voo", "bridge under-the-bridge stunt stunt-jumps knife knife-flights basejump base-jumps"),
  "atividade": ("mecanica", "Atividade", "race races drone drone-races fishing hunting rare-animals arcade hoop basketball range leisure meditation underwater pool car-meets"),
- "crime": ("mecanica", "Oportunidade de crime", "towatm towable-atms smash gang illegal-operations bank banks payday atms fence"),
+ "operacao": ("mecanica", "Operação ilegal", "gang illegal-operations"),
+ "crime": ("mecanica", "Oportunidade de crime", "towatm towable-atms smash bank banks payday atms fence"),
  "casa": ("mecanica", "Esconderijo ou garagem", "safehouse safehouses garages"),
  "comercio": ("mecanica", "Loja ou serviço", "shop store clothing food civic transport souvenir-swimwear casual-street footwear sportswear formal thrift convenience-stores gun-stores pawn-shops jewelry-stores electronics barbers bars-clubs cafes fast-food street-food gas-stations ev-chargers bus-stops train-stations pay-n-spray hotel"),
  "lugar": ("mecanica", "Lugar", "building nature other"),
@@ -70,7 +71,7 @@ FORA = {"missao_principal": ("historia", "Missão principal"), "missao_secundari
         "trofeu": ("mecanica", "Troféu"), "desafio": ("mecanica", "Desafio"), "meta_100": ("mecanica", "Meta dos 100%")}
 def info(cat): return FORA[cat] if cat in FORA else GRUPO[cat][:2]
 def categoria(kind): return "carta" if kind.startswith("cards-") else CAT.get(kind, "lugar")
-DENSO = {"evento": 25, "segredo": 25, "casa": 40, "lugar": 40, "comercio": 25}   # raio em metros para ser o mesmo ponto
+DENSO = {"evento": 25, "segredo": 25, "casa": 40, "lugar": 40, "comercio": 25, "operacao": 40}   # raio em metros para ser o mesmo ponto
 RAIO = lambda c: DENSO.get(c, 12)
 
 NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
@@ -84,10 +85,14 @@ CLIMA = re.compile(r"\b(raining|in the rain|thunderstorm|during a storm|foggy|hu
 def reg(ext, cat, nome, url=None, x=None, y=None, cap=None, **fatos):
     return {"ext": ext, "cat": cat, "nome": nome, "url": url, "x": x, "y": y, "cap": cap, "fatos": {k: v for k, v in fatos.items() if v not in (None, "", [], "None")}}
 
+# operacoes ilegais: sao 39 no jogo e mais uma da Ultimate Edition (PowerPyx, KeenGamer e GTA Wiki dao o mesmo numero)
+REPETIDA = {"gang-compound-003", "gang-operation-039"}   # o mesmo lugar ja esta em gang-operation-042 e gang-compound-001
+FORA_DAS_39 = {"gang-compound-002", "gang-operation-046"}   # nenhuma lista do jogo traz: continuam em "crime"
 def f_aberto():
     for l in ler("aberto_locations.json") + ler("aberto_places.json"):
+        if l["id"] in REPETIDA: continue
         sec = norm(l.get("type")) == "side mission"
-        yield reg(l["id"], "missao_secundaria" if sec else categoria(l["kind"]), l["name"], x=gx(l["x"]), y=gy(l["y"]), area=l.get("area"), descricao=l.get("description"),
+        yield reg(l["id"], "missao_secundaria" if sec else "crime" if l["id"] in FORA_DAS_39 else categoria(l["kind"]), l["name"], x=gx(l["x"]), y=gy(l["y"]), area=l.get("area"), descricao=l.get("description"),
                   tipo=l.get("type"), real=l.get("real_life"), comunidade=l.get("confidence"))
 
 def f_help(qual):

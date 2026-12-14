@@ -9,6 +9,7 @@ const TINTA = "#17101f", BRANCO = "#ffffff", ROSA = "#ff9fc6", CORAL = "#ff9480"
 export const TIPO = {
   missao_secundaria: ["Missões secundárias", ROSA, "diario", 9, 1, "quadro"], tarefa: ["Tarefas", ROSA, "lista", 8, 1, "quadro"],
   desbloqueio: ["Algo para desbloquear", LARANJA, "chave", 8, 1, "losango"], segredo: ["Segredos", ROXO, "lupa", 7, 1, "circulo"],
+  operacao: ["Operações ilegais", AMARELO, "caveira", 7, 1, "circulo"],
   evento: ["Eventos aleatórios", CORAL, "exclama", 6, 1, "quadro"], casa: ["Esconderijos e garagens", TEAL, "casa", 6, 1, "quadro"],
   veiculo_raro: ["Veículos raros", AMARELO, "carro", 5, 0, "solto"],
   tesouro: ["Tesouros", AMARELO, "bau", 4, 0, "quadro"], arma: ["Armas", PELE, "arma", 4, 0, "quadro"], cofre: ["Cofres", BRANCO, "cofre", 4, 0, "quadro"],

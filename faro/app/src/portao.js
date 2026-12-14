@@ -8,7 +8,7 @@ const MISSAO = new Set(["missao_secundaria", "tarefa"]);
 export const ROTULO = {
   missao_secundaria: "Missão secundária", tarefa: "Tarefa", evento: "Evento aleatório", segredo: "Segredo", desbloqueio: "Desbloqueio", veiculo_raro: "Veículo raro",
   arma: "Arma", tesouro: "Tesouro", saque: "Algo para pegar", cofre: "Cofre", carta: "Carta colecionável", colecionavel: "Colecionável", manobra: "Manobra", atividade: "Atividade",
-  crime: "Oportunidade de crime", casa: "Esconderijo ou garagem", comercio: "Loja ou serviço", lugar: "Lugar", missao_principal: "Missão com algo a perder",
+  operacao: "Operação ilegal", crime: "Oportunidade de crime", casa: "Esconderijo ou garagem", comercio: "Loja ou serviço", lugar: "Lugar", missao_principal: "Missão com algo a perder",
 };
 // Evento, segredo e desbloqueio nao tem nome no jogo: o nome vem dos sites e costuma contar o final. So aparece quando ele termina ou pede a solucao.
 const NOME_NO_FIM = new Set(["evento", "segredo", "desbloqueio"]);

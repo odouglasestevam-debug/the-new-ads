@@ -3,7 +3,7 @@ import { GLIFO } from "/icones.js";
 const $ = (s, r = document) => r.querySelector(s), todos = (s, r = document) => r.querySelectorAll(s);
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const GRUPOS = [
-  ["Descobertas", ["missao_secundaria", "tarefa", "desbloqueio", "segredo", "evento", "casa", "veiculo_raro"]],
+  ["Descobertas", ["missao_secundaria", "tarefa", "desbloqueio", "operacao", "segredo", "evento", "casa", "veiculo_raro"]],
   ["Para coletar", ["tesouro", "arma", "cofre", "saque", "carta", "colecionavel"]],
   ["Cidade", ["comercio", "atividade", "manobra", "crime", "lugar"]],
 ];
@@ -15,6 +15,10 @@ const guarda = {
   limpar() { try { for (const k of Object.keys(localStorage)) if (k.startsWith("faro.")) localStorage.removeItem(k); } catch { /* sem armazenamento, segue */ } },
 };
 const ligados = new Set(guarda.ler("filtros", Object.keys(TIPO).filter((k) => TIPO[k][4])));
+// tipo novo no app: quem já tinha escolhido os filtros também passa a ver, uma vez; depois vale a escolha da pessoa
+const conhecidos = guarda.ler("tipos", Object.keys(TIPO).filter((k) => k !== "operacao"));
+for (const k of Object.keys(TIPO)) if (TIPO[k][4] && !conhecidos.includes(k)) ligados.add(k);
+guarda.por("tipos", Object.keys(TIPO)); guarda.por("filtros", [...ligados]);
 let verFeitos = guarda.ler("feitos", false), verFuturo = guarda.ler("futuro", true), verTrancado = guarda.ler("trancado", true), verAcabou = guarda.ler("acabou", false), mapa = null;
 const agora = guarda.ler("agora", { quem: null, hora: null });   // com quem e em que hora ele está jogando
 
