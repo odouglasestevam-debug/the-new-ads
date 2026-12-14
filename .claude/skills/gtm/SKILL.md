@@ -43,7 +43,7 @@ A Tag Manager API aceita só cerca de 15 chamadas por minuto por usuário. Por i
 4. Antes de publicar, conferir `status` sem conflitos e lembrar o Douglas de testar no modo Visualização quando a mudança mexer em conversão.
 5. Site nunca envia pra Meta direto: o código só alimenta o dataLayer e o GTM envia ([[site-nunca-envia-pra-meta]]). n8n só quando o Douglas disser.
 6. Nomenclatura de evento e conversão segue `padrao-nomenclatura-conversao-site` (SITE_/LEAD_ e UTMs fixas).
-7. Container padrão da agência: `trackeamento/gtm/container-web-landing-page-padrao.json` (web) e `container-server-padrao.json` (server). Ao montar container de cliente, partir deles.
+7. Container de landing page nova: `python montar_landing.py --conta N --cliente "Nome" [--sem-email] [--ga4 ...] [--pixel ...] [--gads ... --gads-label ...] [--servidor ...]`. Monta web e server no padrão da Agari/Orbya, só no workspace; o que não tem ID nasce pausado. `--simular` confere sem chamar a API. A conta do GTM precisa existir (a API não cria conta). Os JSONs de `trackeamento/gtm/` são o padrão antigo (o server deles deixa o `Lead` de fora).
 8. Container server (sGTM, ex. Stape) também é lido pela API, mas o que roda no servidor depende do host. Mudança lá exige conferir o envio no host.
 9. Tag que referencia ID de conversão ou pixel: conferir o ID contra a conta real (Google Ads/Meta) antes de dar como certo. Placeholder não substituído (ex. `__GOOGLE_ADS_AW_ID__`) é erro.
 
