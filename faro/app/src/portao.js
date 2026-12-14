@@ -160,7 +160,9 @@ export function liberar(base, save, id, ver = false) {
   if (o.f === "conflito") r.avisos.push("As fontes discordam sobre este ponto.");
   // o endereco da fonte costuma trazer o nome e a solucao: so aparece quando ele ja terminou ou pediu tudo
   const livre = !NOME_NO_FIM.has(o.c) && !at || aberto;
-  r.fontes = [...o.s, ...(base.ativ.get(o.at)?.s || []).map((u) => ["gta6walk", u])].map(([s, u]) => ({ nome: base.fontes[s][0], credito: s === "gtatown" ? "Data: GTA Town" : base.fontes[s][2], url: livre && u ? u : base.fontes[s][1] })).filter((x, n, l) => l.findIndex((y) => y.url === x.url && y.credito === x.credito) === n);
+  // a licenca do GTA Town pede o link da pagina do registro a vista: com o nome ja na tela vai inteiro; sem nome, so a pagina que junta todos
+  const town = (u) => (livre || r.nome ? u : u.includes("/missions/") ? base.fontes.gtatown[1] : u.split("#")[0]);
+  r.fontes = [...o.s, ...(base.ativ.get(o.at)?.s || []).map((u) => ["gta6walk", u])].map(([s, u]) => ({ nome: base.fontes[s][0], credito: s === "gtatown" ? "Data: GTA Town" : base.fontes[s][2], url: s === "gtatown" && u ? town(u) : livre && u ? u : base.fontes[s][1] })).filter((x, n, l) => l.findIndex((y) => y.url === x.url && y.credito === x.credito) === n);
   return r;
 }
 const SEM_CAP = new Set(["missao_secundaria", "tarefa", "evento", "segredo"]);

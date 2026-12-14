@@ -1,8 +1,9 @@
 // Guarda o save. Fica num Worker proprio (faro-save) porque o Pages usa Durable Object mas nao pode definir a classe.
 import { DurableObject } from "cloudflare:workers";
+export { Contas } from "./contas.js";
 const TENTATIVAS = 5, ESPERA = 15 * 60e3;
 
-/** Estado do jogador. Um objeto so, porque o app e de uma pessoa. */
+/** Estado de um jogador. Cada pessoa tem o seu objeto: "principal" e o do dono, "amigo-<id>" o de cada amigo. Um nunca enxerga o outro. */
 export class Save extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env); this.sql = ctx.storage.sql;
@@ -30,6 +31,8 @@ export class Save extends DurableObject {
   ter(chave, sim) { if (sim) this.sql.exec("INSERT OR IGNORE INTO tenho VALUES (?,?)", chave, new Date().toISOString()); else this.sql.exec("DELETE FROM tenho WHERE chave=?", chave); }
   /** Conta a tentativa antes de conferir, para pedidos em paralelo nao furarem o limite. */
   tentar() { const t = this.cfg("tentativas", { n: 0, ate: 0 }), agora = Date.now(); if (t.ate > agora) return false; const n = (t.ate ? 0 : t.n) + 1; this.por("tentativas", n >= TENTATIVAS ? { n: 0, ate: agora + ESPERA } : { n, ate: 0 }); return true; }
+  /** O dono removeu a conta: some com tudo o que era dela. */
+  async apagar() { await this.ctx.storage.deleteAll(); }
   acertou() { this.por("tentativas", { n: 0, ate: 0 }); }
 }
 
