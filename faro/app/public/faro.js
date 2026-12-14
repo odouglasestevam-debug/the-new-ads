@@ -243,14 +243,37 @@ const TELAS = {
 };
 
 /* ---------- amigos (só o dono) ---------- */
-const convite = (codigo) => `Te chamei para testar o Faro, um guia de GTA 6 que só conta a próxima coisa a fazer, sem spoiler.\n\nAbra: ${location.origin}/#convite=${codigo}\nSeu código: ${codigo}\n\nNo iPhone, para virar app: abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois abra pelo ícone e digite o código.\n\nA primeira tela pergunta em que capítulo você está. O que vem depois dele fica escondido.`;
+const convite = ({ nome, codigo }) => `Olá, ${nome}! Você recebeu um convite para testar o app *Faro*, um mapa interativo do GTA 6 sem spoiler.
+
+Ele mostra o que dá para fazer perto de você no jogo e conta só o próximo passo. O resto, só se você pedir.
+
+*Seu código:* ${codigo}
+*Link:* ${location.origin}/#convite=${codigo}
+
+*Se o seu celular é iPhone*
+1. Abra o link no Safari. Ainda não toque em Entrar.
+2. Toque em Compartilhar (o quadrado com a seta para cima). Se não aparecer, toque antes nos três pontinhos.
+3. Escolha Adicionar à Tela de Início e confirme.
+4. Abra o Faro pelo ícone novo, digite o código e toque em Entrar.
+
+*Se é Android*
+1. Abra o link no Chrome. O código já vem preenchido, é só tocar em Entrar.
+2. Toque nos três pontinhos, no alto da tela.
+3. Escolha Adicionar à tela inicial e depois Instalar.
+
+*Como usar*
+1. Diga em que capítulo do jogo você está. O que vem depois fica escondido.
+2. Toque em um ponto do mapa para ver o que fazer ali.
+3. Terminou? Toque em "Concluí essa etapa". Travou? Toque em "Preciso de mais uma dica".
+
+O código é só seu e o seu progresso fica salvo. Se achar algo errado, me avisa!`;
 const visto = (d) => { if (!d) return "Ainda não entrou"; const x = new Date(d), dias = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(x).setHours(0, 0, 0, 0)) / 864e5); return dias <= 0 ? "Usou hoje" : dias === 1 ? "Usou ontem" : `Usou em ${x.toLocaleDateString("pt-BR")}`; };
 /** O código só aparece agora: o servidor guarda a assinatura dele, não ele. */
 function mostrarConvite(onde, r) {
   onde.innerHTML = `<section class="convite" tabindex="-1"><p>Código de ${esc(r.nome)}</p><p class="codigo">${esc(r.codigo)}</p><p class="apoio">Ele aparece só agora. Se perder, gere outro.</p><div class="par"><button class="acao" type="button" data-enviar>Enviar convite</button><button class="acao calma" type="button" data-copiar>Copiar convite</button></div></section>`;
-  const copiar = async () => { try { await navigator.clipboard.writeText(convite(r.codigo)); avisar("Convite copiado."); } catch { avisar("Não consegui copiar. Anote o código."); } };
+  const copiar = async () => { try { await navigator.clipboard.writeText(convite(r)); avisar("Convite copiado."); } catch { avisar("Não consegui copiar. Anote o código."); } };
   $("[data-copiar]", onde).onclick = copiar;
-  $("[data-enviar]", onde).onclick = async () => { if (!navigator.share) return copiar(); try { await navigator.share({ text: convite(r.codigo) }); } catch (e) { if (e.name !== "AbortError") copiar(); } };
+  $("[data-enviar]", onde).onclick = async () => { if (!navigator.share) return copiar(); try { await navigator.share({ text: convite(r) }); } catch (e) { if (e.name !== "AbortError") copiar(); } };
   $(".convite", onde).scrollIntoView({ block: "nearest" }); $(".convite", onde).focus({ preventScroll: true });
 }
 async function amigos(d) {
