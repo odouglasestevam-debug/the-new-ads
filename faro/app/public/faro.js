@@ -12,6 +12,7 @@ const NIVEL = { bairro: 0, area: 0, cidade: 1, condado: 2 };   // posição de c
 const guarda = {
   ler(k, p) { try { return JSON.parse(localStorage.getItem("faro." + k)) ?? p; } catch { return p; } },
   por(k, v) { try { localStorage.setItem("faro." + k, JSON.stringify(v)); } catch { /* sem armazenamento, segue */ } },
+  limpar() { try { for (const k of Object.keys(localStorage)) if (k.startsWith("faro.")) localStorage.removeItem(k); } catch { /* sem armazenamento, segue */ } },
 };
 const ligados = new Set(guarda.ler("filtros", Object.keys(TIPO).filter((k) => TIPO[k][4])));
 let verFeitos = guarda.ler("feitos", false), verFuturo = guarda.ler("futuro", true), verTrancado = guarda.ler("trancado", true), verAcabou = guarda.ler("acabou", false), mapa = null;
@@ -114,7 +115,8 @@ function ficha(r, { nova = false, acesa = -1, ver = false } = {}) {
       ${a && !a.solucao && !a.fim && !a.presa ? `<button type="button" data-solucao>Ver a solução completa</button>` : ""}
       ${a && (parou || a.fim || a.solucao) ? `<button type="button" data-f="recomecar">Recomeçar do zero</button>` : ""}
     </div>
-    <details class="fontes"><summary>${esc(SELO[r.confianca])}</summary><p>Os links abrem sites com spoiler.</p>${r.fontes.map((x) => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.credito)}</a></p>`).join("")}</details>`, nova);
+    ${r.fontes.filter((x) => x.credito === "Data: GTA Town").map((x) => `<p class="credito"><a href="${esc(x.url)}" target="_blank" rel="noopener">Data: GTA Town</a> (o site tem spoiler)</p>`).join("")}
+    <details class="fontes"><summary>${esc(SELO[r.confianca])}</summary><p>Os links abrem sites com spoiler.</p>${r.fontes.filter((x) => x.credito !== "Data: GTA Town").map((x) => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.credito)}</a></p>`).join("")}</details>`, nova);
   mapa?.acender(nova); guardarAtual(r);
 
   async function andar(fazer, extra) {
@@ -217,13 +219,17 @@ const TELAS = {
   voce(t) {
     const c = est.cfg, feitos = est.itens.filter((i) => i[4] & 1).length;
     const capitulos = `<div class="escolha" data-c>${[1, 2, 3, 4, 5].map((n) => `<button type="button" aria-label="Capítulo ${n}" aria-pressed="${c.configurado && c.capitulo === n}">${n}</button>`).join("")}</div>`;
-    t.innerHTML = !c.configurado ? `<h1>Em que capítulo você está?</h1><p class="apoio">Tudo o que vem depois fica escondido até você mudar aqui.</p>${capitulos}` : `<h1>Você</h1><h2>Capítulo atual</h2>${capitulos}
+    t.innerHTML = !c.configurado ? `<h1>Em que capítulo você está?</h1><p class="apoio">${c.dono ? "" : `Oi, ${esc(c.nome)}. `}Tudo o que vem depois fica escondido até você mudar aqui.</p>${capitulos}` : `<h1>Você</h1>${c.dono ? "" : `<p class="apoio">Você entrou como ${esc(c.nome)}. O capítulo e tudo o que você marca são só seus.</p>`}<h2>Capítulo atual</h2>${capitulos}
+      ${c.dono ? `<h2>Amigos</h2><p class="apoio">Cada um entra com um código próprio e tem o seu capítulo e o seu progresso. Ninguém vê o do outro, nem você o deles.</p><div data-amigos></div>` : ""}
       <h2>Como eu ajudo</h2><p class="apoio">Toque em um ponto e faça o que a etapa pede. “Concluí essa etapa” traz a próxima ação. “Preciso de mais uma dica” detalha a mesma etapa, sem adiantar a seguinte. Onde você parou fica salvo sozinho.</p>
       <h2>Feito até agora</h2><p>${feitos === 0 ? "Nada marcado ainda. O ponto entra aqui quando você conclui a última etapa." : `${feitos} ${feitos === 1 ? "ponto marcado" : "pontos marcados"}.`}</p>
       <h2>Missões que você já terminou</h2><p class="apoio">Escreva o nome como aparece no jogo, da história ou secundária. O que vem antes dela é marcado junto, e o cadeado sai dos pontos que você já pode fazer.</p>
       <form class="campo" data-f><input name="n" aria-label="Nome da missão" autocomplete="off" autocapitalize="words" required><button class="acao" type="submit">Marcar</button></form><p class="resposta" role="status"></p>
-      <h2>De onde vêm os dados</h2><p class="apoio">Base própria, atualizada em ${new Date(c.dados_de).toLocaleDateString("pt-BR")}. Os nomes das cidades e dos bairros são os do jogo. As divisas tracejadas são aproximadas: o jogo não publica a linha, então calculei pelos prédios vizinhos. O fundo do mapa foi redesenhado a partir do Open GTA 6 Map (CC BY 4.0) e os símbolos são do Phosphor Icons. Projeto de fã, sem ligação com a Rockstar Games.</p>
+      <h2>Neste aparelho</h2><button class="solto" type="button" data-sair>Sair do Faro</button><p class="apoio">Seu progresso fica guardado. Para voltar, use ${c.dono ? "a sua senha" : "o seu código"}.</p>
+      <h2>De onde vêm os dados</h2><p class="apoio">Base própria, atualizada em ${new Date(c.dados_de).toLocaleDateString("pt-BR")}. Os nomes das cidades e dos bairros são os do jogo. As divisas tracejadas são aproximadas: o jogo não publica a linha, então calculei pelos prédios vizinhos. O fundo do mapa foi redesenhado a partir do Open GTA 6 Map (CC BY 4.0) e os símbolos são do Phosphor Icons. Os textos foram reescritos a partir das fontes abaixo, e o que vem da GTA Wiki segue a licença CC BY-NC-SA 3.0. Projeto de fã, grátis e sem ligação com a Rockstar Games.</p>
       ${c.creditos.map((f) => `<p><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.credito)}</a></p>`).join("")}`;
+    const am = $("[data-amigos]", t); if (am) amigos(am);
+    const sair = $("[data-sair]", t); if (sair) sair.onclick = async () => { if (!(await api("sair", {})).ok) return avisar("Não consegui sair. Tente de novo."); guarda.limpar(); location.replace("/"); };
     const ff = $("[data-f]", t); if (ff) ff.onsubmit = async (e) => {
       e.preventDefault(); const m = await api("feita", { nome: ff.n.value }), s = $(".resposta", t);
       s.textContent = !m.ok ? "Não consegui salvar. Tente de novo." : !m.achei ? "Não achei esse nome até o seu capítulo. Confira se escreveu igual ao jogo." : m.novas > 1 ? `${m.nome} marcada, com mais ${m.novas - 1} que ${m.novas === 2 ? "vem" : "vêm"} antes.` : `${m.nome} marcada.`;
@@ -235,6 +241,38 @@ const TELAS = {
     }));
   },
 };
+
+/* ---------- amigos (só o dono) ---------- */
+const convite = (codigo) => `Te chamei para testar o Faro, um guia de GTA 6 que só conta a próxima coisa a fazer, sem spoiler.\n\nAbra: ${location.origin}/#convite=${codigo}\nSeu código: ${codigo}\n\nNo iPhone, para virar app: abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois abra pelo ícone e digite o código.\n\nA primeira tela pergunta em que capítulo você está. O que vem depois dele fica escondido.`;
+const visto = (d) => { if (!d) return "Ainda não entrou"; const x = new Date(d), dias = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(x).setHours(0, 0, 0, 0)) / 864e5); return dias <= 0 ? "Usou hoje" : dias === 1 ? "Usou ontem" : `Usou em ${x.toLocaleDateString("pt-BR")}`; };
+/** O código só aparece agora: o servidor guarda a assinatura dele, não ele. */
+function mostrarConvite(onde, r) {
+  onde.innerHTML = `<section class="convite" tabindex="-1"><p>Código de ${esc(r.nome)}</p><p class="codigo">${esc(r.codigo)}</p><p class="apoio">Ele aparece só agora. Se perder, gere outro.</p><div class="par"><button class="acao" type="button" data-enviar>Enviar convite</button><button class="acao calma" type="button" data-copiar>Copiar convite</button></div></section>`;
+  const copiar = async () => { try { await navigator.clipboard.writeText(convite(r.codigo)); avisar("Convite copiado."); } catch { avisar("Não consegui copiar. Anote o código."); } };
+  $("[data-copiar]", onde).onclick = copiar;
+  $("[data-enviar]", onde).onclick = async () => { if (!navigator.share) return copiar(); try { await navigator.share({ text: convite(r.codigo) }); } catch (e) { if (e.name !== "AbortError") copiar(); } };
+  $(".convite", onde).scrollIntoView({ block: "nearest" }); $(".convite", onde).focus({ preventScroll: true });
+}
+async function amigos(d) {
+  const l = await api("amigos"); if (!l.ok) return void (d.innerHTML = `<p class="apoio">Não consegui ler a lista. Abra esta tela de novo.</p>`);
+  d.innerHTML = `${l.itens.length ? `<ul class="amigos">${l.itens.map((a) => `<li data-id="${a.id}"><span><b>${esc(a.nome)}</b><small>${visto(a.visto)}</small></span><button type="button" data-novo>Novo código</button><button type="button" data-tirar>Remover</button></li>`).join("")}</ul>` : ""}
+    <form class="campo"><input name="n" aria-label="Nome do amigo" placeholder="Nome do amigo" maxlength="30" autocomplete="off" autocapitalize="words" required><button class="acao" type="submit">Convidar</button></form><div data-c></div>`;
+  const f = $("form", d);
+  f.onsubmit = async (e) => {
+    e.preventDefault(); const b = $("button", f); b.disabled = true; const r = await api("amigos", { nome: f.n.value }).finally(() => (b.disabled = false));
+    if (r.status === 409) return avisar("Já existe um amigo com esse nome."); if (!r.ok) return avisar("Não consegui criar o convite. Tente de novo.");
+    await amigos(d); mostrarConvite($("[data-c]", d), r);
+  };
+  todos("li", d).forEach((li) => {
+    const id = li.dataset.id, nome = $("b", li).textContent;
+    const pergunta = (txt, sim, fazer) => {
+      $(".confirma, .convite", li)?.remove(); li.insertAdjacentHTML("beforeend", `<div class="confirma"><p>${esc(txt)}</p><div class="par"><button class="acao" type="button">${sim}</button><button class="acao calma" type="button">Agora não</button></div></div>`);
+      const x = $(".confirma", li), [a, b] = todos("button", x); a.onclick = () => { a.disabled = true; fazer(x).finally(() => (a.disabled = false)); }; b.onclick = () => x.remove(); x.scrollIntoView({ block: "nearest" }); b.focus({ preventScroll: true });
+    };
+    $("[data-novo]", li).onclick = () => pergunta(`O código atual de ${nome} para de valer e a conta sai de todos os aparelhos. O progresso continua.`, "Gerar novo código", async (x) => { const r = await api("amigos/codigo", { id }); if (!r.ok) return avisar("Não consegui gerar. Tente de novo."); $("small", li).textContent = visto(null); x.className = ""; x.style.flex = "1 0 100%"; mostrarConvite(x, r); });
+    $("[data-tirar]", li).onclick = () => pergunta(`${nome} perde o acesso, e o progresso é apagado. Não dá para desfazer.`, "Remover", async () => { const r = await api("amigos/remover", { id }); if (!r.ok) return avisar("Não consegui remover. Tente de novo."); await amigos(d); avisar(`Acesso de ${nome} removido.`); });
+  });
+}
 function filtros() {
   if (!$("#tela").hidden) ir("mapa");
   est.sel = null; mapa.pintar(); const n = {}; for (const i of est.itens) n[i[1]] = (n[i[1]] || 0) + 1;
@@ -304,7 +342,13 @@ function aoTocar(i) {
   abrir(i[0], [i[2], i[3]]);
 }
 async function carregar() { const [c, m, d] = await Promise.all([api("estado"), api("mapa"), api("andamento")]); est.cfg = c; est.itens = m.itens; const u = d.itens?.[0]; est.atual = u ? { id: u.id, titulo: u.titulo || u.rotulo } : null; if (est.area) zonas = new Set(dentroDe(est.area)); $("#b-capitulo").textContent = `Capítulo ${c.capitulo}`; mapa?.pintar(); }
-function entrada() { $("#app").hidden = true; $("#entrada").hidden = false; $("#pin").focus(); }
+/** Quem chega pelo convite já encontra o código escrito. Ele vem depois do #, que o navegador não manda para o servidor. */
+function entrada() {
+  $("#app").hidden = true; $("#entrada").hidden = false; const c = /^#convite=([a-z-]{8,9})$/i.exec(location.hash)?.[1], p = $("#pin");
+  if (c) { p.value = c.toUpperCase(); verSenha(true); $("#dica-tela").hidden = !/iPhone|iPad/.test(navigator.userAgent) || navigator.standalone === true; } else p.focus();
+}
+function verSenha(v) { $("#pin").type = v ? "text" : "password"; const b = $("#b-mostrar"); b.textContent = v ? "Esconder" : "Mostrar"; b.setAttribute("aria-pressed", v); }
+$("#b-mostrar").onclick = () => verSenha($("#pin").type === "password");
 async function comecar() {
   await carregar(); $("#entrada").hidden = true; $("#app").hidden = false;
   est.areas ??= await fetch("/areas.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -314,9 +358,9 @@ async function comecar() {
   if (!est.cfg.configurado) ir("voce");
 }
 $("#entrada").onsubmit = async (e) => {
-  e.preventDefault(); const r = await api("entrar", { pin: $("#pin").value }), s = $("#erro-pin"); $("#pin").value = "";
-  if (r.ok) { s.textContent = ""; document.activeElement.blur(); return comecar(); }
-  s.textContent = r.status === 429 ? "Muitas tentativas. Espere 15 minutos." : r.status === 503 ? "O servidor ainda não tem senha configurada." : "Senha errada. Tente de novo.";
+  e.preventDefault(); const r = await api("entrar", { pin: $("#pin").value }), s = $("#erro-pin"); if (r.ok || !location.hash) $("#pin").value = "";
+  if (r.ok) { s.textContent = ""; verSenha(false); if (location.hash) history.replaceState(null, "", "/"); document.activeElement.blur(); return comecar(); }
+  s.textContent = r.status === 429 ? "Muitas tentativas. Espere 15 minutos." : r.status === 503 ? "O servidor ainda não tem senha configurada." : "Código ou senha errada. Confira e tente de novo.";
 };
 todos(".barra button").forEach((b) => (b.onclick = () => ir(b.dataset.tela)));
 todos("[data-quem]").forEach((b) => (b.onclick = () => quemJoga(b.dataset.quem))); pintarQuem();

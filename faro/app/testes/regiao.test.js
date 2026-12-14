@@ -21,7 +21,8 @@ test("a lista de geografia publica nao carrega nada de descoberta", () => {
 });
 test("a ficha ja diz o bairro, sem resto de texto quebrado", () => { zero(desc.filter((o) => o.z !== undefined && !R[o.z].some((n) => n && (liberar(base, s(3), o.i).regiao || "").includes(n))).length, "ficha sem lugar"); zero(desc.filter((o) => / L\.|undefined|null/.test(liberar(base, s(3), o.i).regiao || "")).length, "texto quebrado"); });
 test("evento e segredo so dizem o nome e o endereco da fonte no fim ou com a solucao", () => {
-  const inicial = new Set(Object.values(c.fontes).map((f) => f[1])); let nome = 0, url = 0, some = 0;
+  // a unica pagina da fonte que pode aparecer antes do fim e a que lista todos os eventos juntos: o endereco nao diz qual e
+  const inicial = new Set([...Object.values(c.fontes).map((f) => f[1]), "https://gtatown.com/track/random-encounters"]); let nome = 0, url = 0, some = 0;
   for (const o of desc.filter((x) => ["evento", "segredo", "desbloqueio"].includes(x.c))) { const r = liberar(base, s(3), o.i); nome += "nome" in r; url += r.fontes.some((f) => !inicial.has(f.url)); some += !liberar(base, s(3, { [chaveDe(base, o)]: { item: o.i, etapa: 0, ajudas: {}, solucao: true } }), o.i).nome && !!o.n; }
   zero(nome, "nome antes da hora"); zero(url, "endereco antes da hora"); assert.ok(some < 12, `nome sumiu no fim: ${some}`);
 });

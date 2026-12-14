@@ -40,10 +40,11 @@
   <img class="cena" src="/entrada.svg" alt="">
   <h1>Faro</h1>
   <p>Diz a próxima coisa a fazer. O resto, só quando você pedir.</p>
-  <label for="pin">Sua senha</label>
-  <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+  <label for="pin">Seu código ou sua senha</label>
+  <div class="senha"><input id="pin" type="password" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false" required><button id="b-mostrar" type="button" aria-pressed="false">Mostrar</button></div>
   <button class="acao" type="submit">Entrar</button>
   <p id="erro-pin" role="alert"></p>
+  <p id="dica-tela" class="dica-tela" hidden>Quer o Faro como app no iPhone? Antes de entrar, toque em Compartilhar e em Adicionar à Tela de Início. Depois abra pelo ícone e digite este código.</p>
 </form>
 <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 <script src="/leaflet/leaflet.js"></script>

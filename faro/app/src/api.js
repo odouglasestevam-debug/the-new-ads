@@ -71,9 +71,10 @@ export default {
     }
     if (rota === "POST /api/sair") return json({ ok: true }, 200, biscoito("", 0));
     const eu = await quem(req, env); if (!eu) return json({ erro: "entrar" }, 401);
-    const s = saveDe(eu.save), [nome, save] = await Promise.all([eu.dono ? null : contas.valida(eu.id, eu.versao), s.ler()]);
-    if (!eu.dono && !nome) return json({ erro: "entrar" }, 401, biscoito("", 0));   // removido, ou o código foi trocado
+    // confere a conta antes de abrir o progresso: assim conta removida não recria um objeto vazio
+    const nome = eu.dono ? null : await contas.valida(eu.id, eu.versao); if (!eu.dono && !nome) return json({ erro: "entrar" }, 401, biscoito("", 0));   // removido, ou o código foi trocado
     if (url.pathname.startsWith("/api/amigos")) return eu.dono ? amigos(rota, b, env, contas, saveDe) : NADA();
+    const s = saveDe(eu.save), save = await s.ler();
     switch (rota) {
       case "GET /api/estado": return json({ dono: eu.dono, nome, capitulo: save.capitulo, configurado: save.configurado, rotulos: ROTULO, dados_de: base.gerado, regioes: base.regioes, creditos: Object.values(base.fontes).map(([nome, u, credito]) => ({ nome, url: u, credito })) });
       case "GET /api/mapa": return json({ itens: mapa(base, save) });

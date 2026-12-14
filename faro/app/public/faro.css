@@ -70,7 +70,9 @@ h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance}
 .folha .toda{margin-top:20px;color:var(--texto);font-size:17px}.toda ol{gap:12px;margin:10px 0}.toda li::marker{color:var(--sol);font-weight:700}.toda small{display:block;margin-top:4px;color:var(--mudo);font-size:16px}.toda summary{color:var(--mudo);font-size:16px}
 .limite{margin-top:16px;color:var(--mudo);font-size:15px}
 .miudos{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:12px}.miudos>button{min-height:44px;padding:0;font-size:16px;font-weight:600;color:#ffb3cf}.miudos [aria-pressed=true]{color:var(--sol)}.miudos .confirma{flex:1}
-.folha .fontes{margin-top:8px}
+.folha .fontes{margin-top:8px}.credito{margin-top:14px;font-size:14px;color:var(--mudo)}.credito+.fontes{margin-top:2px}
+.amigos{list-style:none;padding:0;margin-top:12px}.amigos li{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;padding:10px 0;border-bottom:1px solid var(--terra)}.amigos li>span{flex:1 1 150px;min-width:0}.amigos b{display:block;font-weight:600;overflow-wrap:anywhere}.amigos small{display:block;color:var(--mudo);font-size:15px}.amigos li>button,.solto{min-height:44px;font-size:16px;font-weight:600;color:#ffb3cf}.amigos .confirma,.amigos .convite{flex:1 0 100%;margin-top:10px}
+.convite{margin-top:16px;padding:16px;border-radius:20px;background:var(--casco);border:1.5px solid var(--linha)}.convite .codigo{margin-top:6px;font-family:var(--rotulo);font-weight:700;font-size:40px;letter-spacing:.08em;line-height:1.15;color:var(--sol);-webkit-user-select:all;user-select:all}
 .pilula{position:absolute;z-index:5;left:12px;bottom:calc(var(--barra) + 12px);max-width:calc(100% - 24px);display:flex;align-items:center;background:var(--pilula);color:var(--tinta);border-radius:26px;overflow:hidden}
 .pilula [data-voltar]{min-height:52px;padding:5px 6px 5px 20px;text-align:left;min-width:0;line-height:1.2}.pilula small{display:block;font-size:14px;font-weight:500}.pilula b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pilula [data-dispensar]{width:46px;height:52px;display:grid;place-items:center;flex:none}.pilula [data-dispensar] svg{width:17px;stroke-width:2.4}
@@ -112,6 +114,8 @@ input::placeholder{color:#bda2c7}
 .entrada .cena{position:absolute;top:0;left:0;width:100%;height:66%;object-fit:cover;object-position:50% 100%;max-width:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .entrada h1{font-size:64px;font-weight:900;text-transform:uppercase;letter-spacing:.03em;line-height:1;background:var(--poente);-webkit-background-clip:text;background-clip:text;color:transparent}
 .entrada p{color:var(--texto);margin:8px 0 18px}.entrada label{text-align:left;font-weight:600;margin:0 0 6px;padding-left:20px}.entrada input{flex:none;text-align:center;letter-spacing:.2em}.entrada .acao{margin-top:12px}
+.senha{position:relative}.entrada .senha input{width:100%;padding:0 92px 0 20px;text-align:left}.senha button{position:absolute;right:6px;top:4px;min-height:44px;padding:0 14px;font-weight:600;font-size:15px;color:#ffb3cf}
+.entrada .dica-tela{font-size:15px;line-height:1.45;color:var(--mudo);margin:4px 0 0}
 .entrada #erro-pin{color:var(--coral);min-height:25px;margin:10px 0 0}
 @media (max-height:560px){.entrada .cena{height:100%;opacity:.4}}
 @media (min-width:820px){.folha{left:auto;right:16px;bottom:calc(var(--barra) + 16px);width:400px;border-radius:24px;max-height:74vh}}
