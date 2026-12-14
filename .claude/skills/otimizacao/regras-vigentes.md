@@ -8,10 +8,6 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Sem aumento de verba.** Não propor escala em nenhuma conta, nem quando o custo estiver
   estável e melhorando. Desde 19/11/2026: "Sem escala por enquanto, cliente não quer investir
   mais." A seção "Escalar" fica fora do relatório.
-- **Exceção, Grupo Confiança (27/11/2026, ordem do Douglas):** depois da Black, o orçamento é
-  calculado para o saldo pré-pago durar até 12/12. Desde 04/12: SIMPLES R$ 8, VALIDADOS R$ 22,
-  LONDRINA R$ 6, VAGA 2 x R$ 5,21 (R$ 46,42/dia; restavam R$ 460,54 até o limite em 04/12). Se houver
-  recarga ou o saldo descolar do ritmo, recalcular (saldo ÷ dias até 12/12). Vence em 12/12/2026.
 - **Fabioli (Meta), 04/12/2026 (Douglas):** dezembro é data importante; escala aprovada em 04/12:
   aberto R$ 26 (era R$ 20) e conjunto quente 00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO a R$ 10, ligado em
   09/12 com AD20/AD14/AD17/AD16 (número 9829-1012 gravado) por ordem do Douglas. Em 09/12 o Douglas subiu o aberto para R$ 40
@@ -19,9 +15,10 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
-  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele. Em 09/12 a regra pausou o AD11 (R$ 20,20 por cadastro); em 11/12 o AD14 formatura nativo entrou na vaga (rodada 3: AD13 x AD14). Duas regras automáticas pausam o conjunto: sem cadastro depois de
-  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 17,49 sobre R$ 13,45 da
-  principal em 30 dias, atualizado em 11/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
+  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele. Em 09/12 a regra pausou o AD11 (R$ 20,20 por cadastro); em 11/12 o AD14 formatura nativo entrou na vaga (rodada 3: AD13 x AD14). Rodada 3 fechou sem vencedor em 14/12; rodada 4 (casamento x equipe) produzida em 14/12 em
+  `clientes/agari-drinks/assets/anuncios-meta/rodada-4`, espera o ok do Douglas para subir (incluir os conjuntos novos nas duas regras). Duas regras automáticas pausam o conjunto: sem cadastro depois de
+  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 16,77 sobre R$ 12,90 da
+  principal em 30 dias, atualizado em 14/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
   × 1,3) e atualizar a regra 2179544266771516 se mudar mais de R$ 0,50. Quando a rodada fechar (os dois pausados ou com
   R$ 40+ gastos cada), ligar a próxima dupla; vencedor (custo ≤ principal) vai para a campanha principal.
 - **Entretec (Meta), 30/11/2026:** a verba da Meta é R$ 250/dia (Douglas). Distribuição desde 04/12:
@@ -31,6 +28,11 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   Desde 07/12: GERAL_DESCOBERTA R$ 80 (era R$ 120), soma da conta R$ 1.360.
   Desde 09/12: CONFRA (24475366793) pausada por ordem do Douglas, sem realocar a verba; soma ativa R$ 1.180,
   para o limite semanal cobrir segunda a sexta.
+  Desde 14/12 (Douglas: "aplica a redução sim"): EQUIPAMENTOS R$ 120, GRUA R$ 70, GERAL R$ 50, CABINE R$ 50, OSCAR R$ 30,
+  MARCA R$ 30, JOGOS R$ 200, INTERATIVIDADE R$ 370. Soma ativa **R$ 920**.
+- **Entretec (Google), termo "game" (Douglas, 14/12/2026):** não pausar "game para evento"; o caminho é anúncio relevante
+  para o termo, com fotos reais de feiras. "game" e "games" estão bloqueados como negativas de frase na JOGOS ("games" também
+  na lista Negativar 02). Grupo GAMES_PARA_EVENTOS (203152940535) pronto e pausado até o Douglas decidir sobre as negativas.
   **JOGOS é a campanha principal da Entretec (Douglas, 11/12/2026):** não propor corte; precisa de atenção e verba.
   Proposta de verba para ela entra mesmo com a regra geral de não escalar.
 
@@ -49,6 +51,7 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Fabioli (Meta):** a otimização segue por conversa, mas toda revisão traz também o custo por lead
   do rastreio (`fabioli_tracking`, origem `mensagem_direto`; `link_bio` é orgânico e fica de fora),
   por anúncio quando der. O Douglas prefere manter esse custo baixo (04/12/2026).
+- **Grupo Confiança (Meta), vagas:** não mexer nas campanhas de vaga nem propor pausa delas (Douglas, 14/12/2026).
 - **Grupo Confiança (Meta):** não produzimos criativo para o Confiança. Criativo novo só reaproveitando
   os validados da central (04/12/2026). A SIMPLES segue rodando para achar outro criativo dentro dela;
   Em 08/12/2026 o AD05_C_01_VD_MOTO_OU_BIZ entrou no VALIDADOS (ad 120250059519840046) e foi pausado em 11/12
