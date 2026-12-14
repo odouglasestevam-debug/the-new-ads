@@ -79,9 +79,9 @@
       "pasta": "fatima-crianca",
       "pasta_gestor": "Fátima Criança",
       "carteira": "Fátima Criança",
-      "destinatario": "Fernanda",
+      "destinatario": "equipe",
       "grupo": null,
-      "canal": "privado",
+      "canal": "grupo",
       "ativo": true,
       "apresentacao_enviada": null
     },
@@ -91,9 +91,9 @@
       "pasta": "fatima-esportes",
       "pasta_gestor": "Fátima Esportes",
       "carteira": "Fátima Esportes",
-      "destinatario": "Luiz e Fernanda",
+      "destinatario": "Luis e Fernanda",
       "grupo": null,
-      "canal": "privado",
+      "canal": "grupo",
       "ativo": true,
       "apresentacao_enviada": null
     },

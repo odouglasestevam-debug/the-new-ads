@@ -17,6 +17,8 @@ API = "https://api.neoai.systems/send/text"
 
 def partes(pasta, data):
     s = (RAIZ / "clientes" / pasta / "relatorios/resumo-semanal" / f"{data}.md").read_text(encoding="utf-8")
+    if "NÃO ENVIAR" in s:
+        raise SystemExit(f"{pasta}: rascunho marcado como NÃO ENVIAR, resolver a pendência e tirar a marca antes")
     s = s.split("\n---\n")[0]
     saud = "Bom dia" if datetime.datetime.now().hour < 12 else "Boa tarde" if datetime.datetime.now().hour < 18 else "Boa noite"
     if "## Mensagem 2 (resumo)" in s:
@@ -36,10 +38,14 @@ def main():
     contatos = json.loads((SKILL / "registro/contatos.json").read_text(encoding="utf-8"))
     arq = SKILL / "registro/envios.json"
     envios = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    grupo = {c["pasta"]: c.get("grupo") for c in json.loads((SKILL / "clientes.json").read_text(encoding="utf-8"))["clientes"]}
     fila = []
     for p in pastas:
         if f"{data}/{p}" in envios:
             raise SystemExit(f"{p}: já enviado em {envios[f'{data}/{p}']['quando']}")
+        irmas = [q for q in grupo if q != p and grupo.get(p) and grupo[q] == grupo[p]]
+        if any(f"{data}/{q}" in envios or q in pastas for q in irmas):
+            raise SystemExit(f"{p}: divide o mesmo texto com {', '.join(irmas)}, enviar só uma das pastas")
         if p not in contatos:
             raise SystemExit(f"{p}: sem destino em contatos.json, confirmar antes")
         fila.append((p, contatos[p], partes(p, data)))
