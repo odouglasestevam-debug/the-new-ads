@@ -28,7 +28,7 @@ decidir enviar, isso vira uma etapa nova desta skill, combinada com ele.
 | `regras-por-cliente.md` | O que nunca dizer a cada cliente (assunto sensível, combinado, problema aberto). Ler sempre, inteiro. |
 | `registro/AAAA-Www.md` | Ações da semana por cliente, uma linha cada, gravadas pelas conversas. Fonte principal. Fora do Git. |
 | `registro/bruto/` | Cópia do que cada conversa fez, gravada pelo hook Stop (`scripts/registrar.py`). Rede de segurança. |
-| `scripts/sessoes.py` | Lista pedidos e ações das conversas do Claude num período. |
+| `scripts/sessoes.py` | Lista pedidos, ações e desfecho das conversas do Claude num período (horário local). |
 
 ## Período
 
@@ -54,11 +54,12 @@ que é erro nosso, problema aberto ou proposta: usar no filtro do passo 3, nunca
 conversa esqueceu de registrar:
 
 ```bash
-python .claude/skills/resumo/scripts/sessoes.py <início> <fim> > "%TEMP%/resumo-sessoes.txt"
+python .claude/skills/resumo/scripts/sessoes.py <início> <fim> > "$TEMP/resumo-sessoes.txt"
 ```
 
 Lê os registros de conversa das pastas de projeto deste workspace (a atual em D: e a antiga do
-OneDrive) e lista, por conversa, os pedidos do Douglas e as ações. Os registros do Claude duram
+OneDrive) e lista, por conversa, os pedidos do Douglas, as ações e o **DESFECHO** (última resposta).
+Ação tentada não é ação feita: só vale o que o desfecho confirma. Os registros do Claude duram
 cerca de 30 dias; `registro/bruto/` guarda uma cópia de cada conversa (hook Stop), então rodar
 sobre ela se a semana for antiga. Ignorar conversa pessoal do Douglas (casa, computador,
 estudos), financeiro (Asaas, fatura) e organização interna. O que for de cliente e não estiver no
@@ -73,12 +74,13 @@ para o cliente).
 **d) Tarefas concluídas no gestor (complemento).** (conector `supabase-app`, `execute_sql`):
 
 ```sql
-select p.nome espaco, pa.nome pasta, l.nome lista, t.titulo, t.descricao, t.concluida_em::date
+select p.nome espaco, pa.nome pasta, l.nome lista, t.titulo, t.descricao, t.data_entrega,
+  (t.concluida_em at time zone 'America/Sao_Paulo')::timestamp(0) concluida
 from tarefas.tarefas t
 join tarefas.listas l on l.id = t.lista_id
 join tarefas.projetos p on p.id = l.projeto_id
 left join tarefas.pastas pa on pa.id = l.pasta_id
-where t.concluida_em >= '<início>' and t.concluida_em < '<fim + 1 dia>'
+where t.concluida_em >= '<início> 00:00-03' and t.concluida_em < '<fim + 1 dia> 00:00-03'
   and p.nome in ('The New Ads', 'Tubarão Ads')
 order by pa.nome, t.concluida_em;
 ```
@@ -93,6 +95,29 @@ só com ações.
 
 **f) Memórias e contexto do cliente.** Abrir as memórias do MEMORY.md que citam o cliente e o
 `clientes/<pasta>/CLAUDE.md` se existir. Servem pra entender, nunca pra copiar para o texto.
+
+### 1.5. Provar que foi feito, e que foi nesta semana (obrigatório)
+
+O texto vai pro cliente com o nome do Douglas: frase falsa compromete mais do que frase faltando.
+Na primeira rodada (dezembro/2026), três coisas quase saíram erradas por falta desta etapa.
+
+1. **Baixa em lote no gestor.** Várias tarefas concluídas com segundos de diferença, ou com
+   `data_entrega` de semanas antes, são limpeza de lista: a data de conclusão não é a data do
+   trabalho. Só entra com prova de que foi feito na semana (conversa do Claude, ALTERAÇÕES do
+   `analise.txt`, histórico em `clientes/<pasta>/CLAUDE.md` ou `docs/`). Sem prova: "Cortado".
+   Caso real: 6 tarefas da loja da Arcan baixadas em 33 segundos em 07/12, feitas entre 25/11 e
+   04/12, e o upsell nem estava feito.
+2. **Ação citada na conversa.** Conferir o desfecho: criou mesmo, ativou mesmo, ou parou no meio?
+3. **Tarefa pedida a outra pessoa** (ex.: Pedro) só conta quando concluída.
+4. **"Precisamos de..."**: procurar no gestor se o item não é tarefa nossa em aberto. Caso real: o
+   pixel da Orbya ia ser cobrado do Allan, mas criar o pixel era tarefa nossa, não feita.
+5. **Cliente sem certeza** (conversa não diz de quem é): não entra no texto, vai pro fim como
+   pergunta, com a linha pronta pra encaixar.
+
+Responder sozinho o que dá pra checar. Só perguntar ao Douglas o que não está em lugar nenhum.
+
+Cliente com onboarding atrasado (muitas tarefas abertas e vencidas) e só uma linha na semana:
+recomendar **não mandar**, porque o resumo magro chama atenção pro atraso.
 
 ### 2. Transformar em texto de cliente
 
@@ -190,7 +215,8 @@ pedida, listar em "Cortado" com a pergunta "isso já foi pedido a ele?".
 - Canal privado sem nome do dono em `clientes.json`: começar com "Oi!" e marcar no fim pro Douglas
   preencher.
 - Cliente com `grupo` igual (ex.: as 3 Sapatarias): um texto só, uma seção por unidade, se o
-  `destinatario` for o mesmo.
+  `destinatario` for o mesmo. Os 4 do Igor também saem num texto só, uma seção por cliente. O
+  mesmo rascunho é salvo na pasta de cada um.
 
 ### 5. Revisar, salvar e mostrar
 

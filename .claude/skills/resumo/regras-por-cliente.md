@@ -22,6 +22,7 @@ aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md
 ## Fisiolaser
 - Rastreio caiu junto com o servidor em 05/12/2026: nenhum número de 05/12 em diante até o
   Douglas confirmar que voltou. Problema de servidor não entra enquanto estiver aberto.
+  (14/12/2026: conferido, ainda fora, certificado inválido)
 
 ## Agari Drinks
 - Google Ads sem imprimir / verificação de anunciante: só entra quando resolvido.
@@ -38,3 +39,11 @@ aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md
 - Monitor de atendimento do WhatsApp pode ser citado pra Renita (ela pediu), nunca com nota de
   funcionário ou unidade no resumo.
 - Não confundir números de WhatsApp das lojas. (memória whatsapp-numeros-lojas-confundiveis)
+
+## Orbya
+- Pixel, BM e conta de anúncio são tarefas nossas em aberto no gestor: não cobrar do Allan sem o
+  Douglas confirmar que já pediu. (14/12/2026)
+
+## Bennu Print
+- Onboarding com a maior parte das tarefas vencida: não mandar resumo até ter entrega pra mostrar.
+  (recomendação de 14/12/2026, Douglas decide)

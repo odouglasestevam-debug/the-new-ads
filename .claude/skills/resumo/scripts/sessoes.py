@@ -4,24 +4,41 @@ Uso: python sessoes.py AAAA-MM-DD AAAA-MM-DD > sessoes.txt   (início e fim, inc
 
 Lê os registros (.jsonl) de todas as pastas de projeto do Claude que são deste workspace
 (a atual em D: e a antiga do OneDrive). Para cada conversa imprime: período, pedidos do
-Douglas e ações (arquivos escritos, chamadas de ferramentas externas e descrições de comandos).
+Douglas, ações (arquivos escritos, chamadas de ferramentas externas e descrições de comandos) e o
+DESFECHO (última resposta do Claude): é ele que diz se a ação deu certo. Datas no horário local.
 Só leitura. Os registros duram cerca de 30 dias: rodar o resumo toda semana.
 """
-import glob, json, os, sys, time, collections
+import datetime, glob, json, os, re, sys, time
 
 BASE = os.path.expanduser("~/.claude/projects")
 LEITURA = ("get", "list", "read", "search", "query", "execute_sql", "guide", "describe")
 
+# blocos que o programa injeta na mensagem e não são pedido do Douglas
+INJETADO = re.compile(r"<(system-reminder|ide_[a-z_]+|task-notification|command-[a-z]+|local-command-[a-z]+)\b.*?</\1>", re.S)
+TAG = re.compile(r"</?[a-z_-]+(?: [^>]*)?>")
+
+
+def hora_local(t):
+    """O registro vem em UTC; devolve AAAA-MM-DDTHH:MM no horário da máquina."""
+    try:
+        return datetime.datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%dT%H:%M")
+    except ValueError:
+        return ""
+
+
+def limpar(txt):
+    return re.sub(r"\s+", " ", TAG.sub(" ", INJETADO.sub(" ", txt))).strip()
+
 
 def resumo_arquivo(f, ini, fim):
     """Texto com pedidos e ações de uma conversa entre ini e fim (AAAA-MM-DD), ou '' se nada."""
-    ts, pedidos, acoes = [], [], []
+    ts, pedidos, acoes, desfecho = [], [], [], ""
     for linha in open(f, encoding="utf-8", errors="ignore"):
         try:
             o = json.loads(linha)
         except ValueError:
             continue
-        t = o.get("timestamp") or ""
+        t = hora_local(o.get("timestamp") or "")
         if not (ini <= t[:10] <= fim):
             continue
         ts.append(t)
@@ -29,11 +46,13 @@ def resumo_arquivo(f, ini, fim):
         if o.get("type") == "user" and not o.get("isMeta"):
             txt = c if isinstance(c, str) else " ".join(
                 x.get("text", "") for x in (c or []) if isinstance(x, dict) and x.get("type") == "text")
-            txt = txt.strip()
-            if txt and not txt.startswith("<") and not txt.startswith("This session is being continued"):
-                pedidos.append(t[5:16] + " " + txt[:300].replace("\n", " "))
+            txt = limpar(txt)
+            if txt and not txt.startswith("This session is being continued"):
+                pedidos.append(t[5:16] + " " + txt[:300])
         if o.get("type") == "assistant" and isinstance(c, list):
             for x in c:
+                if x.get("type") == "text" and len(x.get("text", "")) > 60:
+                    desfecho = x["text"]
                 if x.get("type") != "tool_use":
                     continue
                 n, i = x["name"], x.get("input", {})
@@ -50,6 +69,8 @@ def resumo_arquivo(f, ini, fim):
     if len(pedidos) > 15:
         out.append("  PEDIDO: ... %d mais" % (len(pedidos) - 15))
     out += ["   - " + a for a in list(dict.fromkeys(acoes))[:60]]
+    if desfecho:
+        out.append("  DESFECHO: " + re.sub(r"\s+", " ", desfecho)[:700])
     return "\n".join(out)
 
 

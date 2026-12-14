@@ -1,6 +1,6 @@
 {
   "_leia": "Quem recebe resumo semanal. nome = como aparece pro cliente. agencia = quem assina (The New Ads ou Tubarão Ads). pasta = clientes/<pasta>. pasta_gestor = nome da pasta no gestor de tarefas. carteira = nome em .claude/skills/otimizacao/carteira.json (null se não tem conta de anúncio lá). destinatario = como abrir a mensagem (nome no privado; no grupo, quem é saudado, null = pessoal). canal = privado (WhatsApp de quem está em destinatario) ou grupo (grupo do cliente, a equipe lê); nenhum = não recebe resumo; null = Douglas define. Igor é o sócio da Tubarão Ads: os clientes dele recebem o resumo pelo Igor. grupo = clientes com o mesmo grupo e destinatário saem num texto só. Cliente que sai: ativo false no mesmo dia.",
-  "atualizado_em": "2026-12-11",
+  "atualizado_em": "2026-12-14",
   "clientes": [
     {
       "nome": "Agari Drinks",
@@ -42,7 +42,7 @@
       "pasta_gestor": null,
       "carteira": "Chocolate da Zeza",
       "destinatario": "Igor",
-      "grupo": null,
+      "grupo": "tubarao",
       "canal": "privado",
       "ativo": true
     },
@@ -174,7 +174,7 @@
       "pasta_gestor": "Aline Paixão",
       "carteira": "Aline Paixão (imoveis-paixao)",
       "destinatario": "Igor",
-      "grupo": null,
+      "grupo": "tubarao",
       "canal": "privado",
       "ativo": true
     },
@@ -185,7 +185,7 @@
       "pasta_gestor": "Fisiolaser",
       "carteira": "Fisiolaser",
       "destinatario": "Igor",
-      "grupo": null,
+      "grupo": "tubarao",
       "canal": "privado",
       "ativo": true
     },
@@ -196,7 +196,7 @@
       "pasta_gestor": "Suítes Meu Farol",
       "carteira": "Suítes Meu Farol",
       "destinatario": "Igor",
-      "grupo": null,
+      "grupo": "tubarao",
       "canal": "privado",
       "ativo": true
     }
