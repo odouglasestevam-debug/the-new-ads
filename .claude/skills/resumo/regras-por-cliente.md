@@ -28,8 +28,9 @@ aqui no mesmo momento, com a data. Regra geral (vale pra todos) fica no SKILL.md
 
 ## Fisiolaser
 - Rastreio caiu junto com o servidor em 05/12/2026: nenhum número de 05/12 em diante até o
-  Douglas confirmar que voltou. Problema de servidor não entra enquanto estiver aberto.
-  (14/12/2026: conferido, ainda fora, certificado inválido)
+  Douglas confirmar que voltou. (14/12/2026: conferido, ainda fora, certificado inválido)
+- Pode dizer ao Igor que o servidor caiu e que já estamos trabalhando nele, exceção à regra de
+  problema aberto. Testar o servidor antes de escrever: se voltou, a linha muda. (Douglas, 14/12/2026)
 
 ## Agari Drinks
 - Google Ads sem imprimir / verificação de anunciante: só entra quando resolvido.

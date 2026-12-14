@@ -114,6 +114,9 @@ Na primeira rodada (dezembro/2026), três coisas quase saíram erradas por falta
    pixel da Orbya ia ser cobrado do Allan, mas criar o pixel era tarefa nossa, não feita.
 5. **Cliente sem certeza** (conversa não diz de quem é): não entra no texto, vai pro fim como
    pergunta, com a linha pronta pra encaixar.
+6. **Tarefa aberta de título genérico** ("subir os criativos novos") não vira "Em acompanhamento"
+   sem saber qual é a peça. Caso real: a linha da Fátima Esportes que o Douglas não reconheceu
+   em 14/12/2026; as peças que ele ia subir eram os anúncios da raquete.
 
 Responder sozinho o que dá pra checar. Só perguntar ao Douglas o que não está em lugar nenhum.
 
@@ -171,7 +174,7 @@ Douglas ver (passo 5).
 2. Erro que foi nosso, mesmo corrigido: anúncio subido errado, número trocado, campanha com
    configuração errada, "julguei por pouco tempo". Correção de erro nosso não vira "melhoria".
 3. Problema técnico ainda aberto (pixel parado, servidor fora, rastreio caído, conta bloqueada,
-   verificação pendente). Problema técnico **já resolvido** e que não foi erro nosso pode entrar
+   verificação pendente), salvo exceção que o Douglas liberou em `regras-por-cliente.md`. Problema técnico **já resolvido** e que não foi erro nosso pode entrar
    como "identificamos e corrigimos X".
 4. Bastidor: "API", "Claude", "IA", "PH Machado", nome de regra automática, ID, nome técnico de
    campanha/conjunto/anúncio, nome de ferramenta interna (n8n, NeoGo, Supabase, Stape, gestor).
