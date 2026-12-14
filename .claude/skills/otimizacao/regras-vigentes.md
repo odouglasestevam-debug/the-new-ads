@@ -15,8 +15,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
-  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele. Em 09/12 a regra pausou o AD11 (R$ 20,20 por cadastro); em 11/12 o AD14 formatura nativo entrou na vaga (rodada 3: AD13 x AD14). Rodada 3 fechou sem vencedor em 14/12; rodada 4 (casamento x equipe) produzida em 14/12 em
-  `clientes/agari-drinks/assets/anuncios-meta/rodada-4`, espera o ok do Douglas para subir (incluir os conjuntos novos nas duas regras). Duas regras automáticas pausam o conjunto: sem cadastro depois de
+  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele. Em 09/12 a regra pausou o AD11 (R$ 20,20 por cadastro); em 11/12 o AD14 formatura nativo entrou na vaga (rodada 3: AD13 x AD14). Rodada 3 fechou sem vencedor em 14/12; rodada 4 no ar desde 14/12 às 15h16, aprovada pelo Douglas: AD15 casamento (conjunto 120251977141830774) x AD16 equipe (120251977165080774), os dois nas duas regras; artes em
+  `clientes/agari-drinks/assets/anuncios-meta/rodada-4`. Duas regras automáticas pausam o conjunto: sem cadastro depois de
   R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 16,77 sobre R$ 12,90 da
   principal em 30 dias, atualizado em 14/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
   × 1,3) e atualizar a regra 2179544266771516 se mudar mais de R$ 0,50. Quando a rodada fechar (os dois pausados ou com
@@ -31,8 +31,9 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   Desde 14/12 (Douglas: "aplica a redução sim"): EQUIPAMENTOS R$ 120, GRUA R$ 70, GERAL R$ 50, CABINE R$ 50, OSCAR R$ 30,
   MARCA R$ 30, JOGOS R$ 200, INTERATIVIDADE R$ 370. Soma ativa **R$ 920**.
 - **Entretec (Google), termo "game" (Douglas, 14/12/2026):** não pausar "game para evento"; o caminho é anúncio relevante
-  para o termo, com fotos reais de feiras. "game" e "games" estão bloqueados como negativas de frase na JOGOS ("games" também
-  na lista Negativar 02). Grupo GAMES_PARA_EVENTOS (203152940535) pronto e pausado até o Douglas decidir sobre as negativas.
+  para o termo, com fotos reais de feiras. Liberado em 14/12 com ok dele: grupo GAMES_PARA_EVENTOS (203152940535) **ativo**, e só ele
+  pode aparecer para "game"/"games". As negativas de frase saíram da campanha JOGOS e da lista Negativar 02 e foram recolocadas
+  nos outros 4 grupos da JOGOS ("game" e "games") e em 9 campanhas ("games"). Não recolocar na campanha nem na lista: desliga o grupo.
   **JOGOS é a campanha principal da Entretec (Douglas, 11/12/2026):** não propor corte; precisa de atenção e verba.
   Proposta de verba para ela entra mesmo com a regra geral de não escalar.
 
