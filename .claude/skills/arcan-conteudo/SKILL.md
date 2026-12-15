@@ -105,7 +105,7 @@ Em cada `roteiro.json`, pôr `"hora": "18:00"` junto da `"data"` e, se houver, `
 python .claude/skills/arcan-conteudo/motor/aprovacao.py clientes/arcan/conteudo/<AAAA-MM>
 ```
 
-Cria `APROVACAO/` no mês: uma subpasta por post ("16-12 quarta 21h - Como guardar suas cartas") com as artes em JPG e a legenda, e o `CALENDARIO.html` para abrir primeiro. Post sem `hora` fica de fora. É sempre cópia: a correção é no roteiro, nunca dentro de `APROVACAO/`. **Nada é publicado nem programado sem o ok explícito do Douglas.**
+Cria `APROVACAO/` no mês: uma subpasta por post ("16-12 quarta 21h - Como guardar suas cartas") com as artes em JPG e a legenda, e o `CALENDARIO.html` para abrir primeiro. Post sem `hora` fica de fora. Pergunta que o cliente precisa responder vai em `"perguntas": [...]`, escrita para ele ler. **Versão para o cliente** (só quando o Douglas pedir): somar `--cliente the-new-ads-site calendario-arcan` e publicar pela skill `publicar-site`; sai sem os recados internos, com as perguntas numeradas. É sempre cópia: a correção é no roteiro, nunca dentro de `APROVACAO/`. **Nada é publicado nem programado sem o ok explícito do Douglas.**
 
 ### 6. Entregar
 
