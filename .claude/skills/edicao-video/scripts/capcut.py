@@ -5,6 +5,7 @@ Uma fonte só, `<work>/capcut.json`, gera as duas saídas:
   previa    MP4 da mesma receita, para conferir antes (animações da biblioteca aparecem simplificadas)
 
 Uso:
+  python capcut.py base     VIDEO --work DIR [--contraste 1.05]  bruto inteiro em 1440 px, SDR e voz nivelada (base.mp4)
   python capcut.py tempos   --work DIR                      fala com o tempo de cada palavra no vídeo final
   python capcut.py validar  --work DIR                      resolve os tempos e aponta problema, sem gerar nada
   python capcut.py previa   --work DIR [--quadros 3.1,8.4]  quadros soltos (segundos) ou o MP4 inteiro
@@ -690,6 +691,37 @@ def previa(r: Receita, quadros=None, saida=None):
     print(f"{sai} | {time.time() - t0:.0f}s de render | volume {re.findall(r'I: +(-?[0-9.]+) LUFS', med)[-1]} LUFS | pico {re.findall(r'Peak: +(-?[0-9.]+) dBFS', med)[-1]} dBFS")
 
 
+# ------------------------------------------------------------------ base
+
+def base(video: Path, work: Path, larg: int, contraste: float):
+    """Bruto INTEIRO (os cortes ficam no CapCut e continuam editáveis), 30 fps, SDR bt709 e voz nivelada. Eco não sai: só a pedido."""
+    FF = ffmpeg(); os.environ["TNA_FFMPEG"] = FF
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from common import probe
+    from render import loudnorm_two_pass
+    from voz_eq import eq_auto
+    work.mkdir(parents=True, exist_ok=True)
+    info = probe(video)
+    alt = round(larg * info["h"] / info["w"] / 2) * 2
+    P = json.loads((SKILL / "presets.json").read_text(encoding="utf-8"))
+    eq, resumo = eq_auto(video, "highpass=f=85")
+    voz = P["voz"]["cadeia"].replace("{denoise}", "").replace("{eq}", eq)
+    print("voz: equalização medida", resumo, flush=True)
+    run = lambda *a: subprocess.run([FF, "-v", "error", "-y", *a], check=True)
+    run("-i", str(video), "-vn", "-af", voz + ",aresample=48000", "-c:a", "pcm_s16le", str(work / "voz0.wav"))
+    print("voz", loudnorm_two_pass(work / "voz0.wav", work / "voz.wav", -15.0, -2.0)["input_i"], "LUFS -> -15", flush=True)
+    (work / "voz0.wav").unlink()
+    # HDR do iPhone: converter só a matriz (2020 -> 709). Tonemap (hable) deixa a pele laranja; sem conversão fica verde. Medido em 15/12/2026.
+    cor = ("format=yuv420p10le,zscale=min=2020_ncl:pin=2020:tin=709:rin=tv:m=709:p=709:t=709:r=tv," if info["hdr"] else "")
+    vf = (f"fps={FPS},scale={larg}:{alt}:flags=lanczos,setsar=1,{cor}format=yuv420p" + (f",eq=contrast={contraste}" if contraste != 1 else "")
+          + ",sidedata=delete,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv")
+    tmp = work / "base.tmp.mp4"
+    run("-i", str(video), "-i", str(work / "voz.wav"), "-map", "0:v:0", "-map", "1:a:0", "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-g", str(FPS),
+        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "256k", "-map_metadata", "-1", "-movflags", "+faststart", str(tmp))
+    os.replace(tmp, work / "base.mp4")
+    print(f"base pronta: {work / 'base.mp4'} | {larg}x{alt} | HDR convertido: {info['hdr']}")
+
+
 # ------------------------------------------------------------------ catálogo
 
 def catalogo(tipo, filtro=""):
@@ -706,14 +738,17 @@ def catalogo(tipo, filtro=""):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["tempos", "validar", "previa", "montar", "conferir", "catalogo"])
+    ap.add_argument("cmd", choices=["base", "tempos", "validar", "previa", "montar", "conferir", "catalogo"])
     ap.add_argument("extra", nargs="*")
     ap.add_argument("--work")
     ap.add_argument("--quadros")
     ap.add_argument("--saida")
+    ap.add_argument("--largura", type=int, default=1440, help="base: largura (1440 = 4K vertical reduzido; o CapCut exporta em 1080)")
+    ap.add_argument("--contraste", type=float, default=1.0)
     a = ap.parse_args()
     if a.cmd == "catalogo": return catalogo(*a.extra)
     if not a.work: sys.exit("falta --work PASTA")
+    if a.cmd == "base": return base(Path(a.extra[0]), Path(a.work), a.largura, a.contraste)
     if a.cmd == "montar": no_vectcut()
     r = Receita(Path(a.work).resolve())
     if a.cmd == "tempos":

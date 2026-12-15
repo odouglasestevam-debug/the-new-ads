@@ -1,11 +1,13 @@
 ---
 name: edicao-video
-description: Edita vídeo de fala (talking head, reels, criativo de anúncio) com a personalidade do cliente. Transcreve local, corta pausas, dá zoom de retenção, faz legenda animada com destaque na palavra falada (highlight, pop, karaokê, bounce), aplica efeitos sonoros, corrige a imagem conforme o ambiente (luz fraca, sol, contraluz, HDR), mixa música e entrega em -14 LUFS. Use quando o Douglas pedir "edita esse vídeo", "legenda animada", "legenda estilo capcut", "corta as pausas", "tira os vazios", "deixa com mais retenção", "reel", "criativo em vídeo", "coloca efeito sonoro", "acervo de sons", "riser", "hit", "zoom" ou "transição". Também tem a caixa de ferramentas de edição profissional: texto atrás da pessoa, texto em perspectiva no chão ou na parede, transição por foco, clone, rastro, moldura com título, print e B-roll, tipografia cinética com marca-texto, CTA com cursor e quadro branco desenhado sincronizado com a fala. Use também quando ele pedir "edição profissional", "efeito de texto atrás", "texto no chão", "clone", "motion", "quadro branco" ou mandar um reel de referência. Tudo roda local, sem serviço pago.
+description: Edita vídeo de fala (talking head, reels, criativo de anúncio) com a personalidade do cliente. A entrega principal é um PROJETO DO CAPCUT na lista do Douglas (VectCutAPI local), em camadas editáveis com cortes, zoom, transições e animações da biblioteca do CapCut, artes, textos, legenda, música e sons, mais uma prévia em MP4 da mesma receita. Transcreve local, corta pausas, dá zoom de retenção, faz legenda animada com destaque na palavra falada (highlight, pop, karaokê, bounce), aplica efeitos sonoros, corrige a imagem conforme o ambiente (luz fraca, sol, contraluz, HDR), mixa música e entrega em -14 LUFS. Use quando o Douglas pedir "edita esse vídeo", "legenda animada", "legenda estilo capcut", "corta as pausas", "tira os vazios", "deixa com mais retenção", "reel", "criativo em vídeo", "coloca efeito sonoro", "acervo de sons", "riser", "hit", "zoom" ou "transição". Também tem a caixa de ferramentas de edição profissional: texto atrás da pessoa, texto em perspectiva no chão ou na parede, transição por foco, clone, rastro, moldura com título, print e B-roll, tipografia cinética com marca-texto, CTA com cursor e quadro branco desenhado sincronizado com a fala. Use também quando ele pedir "edição profissional", "efeito de texto atrás", "texto no chão", "clone", "motion", "quadro branco" ou mandar um reel de referência. Tudo roda local, sem serviço pago.
 ---
 
 # Edição de vídeo da The New Ads
 
-Motor local (ffmpeg + faster-whisper + MediaPipe). Nada do vídeo sai da máquina. Foi montado depois de auditar 4 skills de terceiros (ver `references/auditoria.md`) e herda o que já funcionou nos vídeos da Regularize.
+**Mecanismo principal: o CapCut (Douglas, 15/12/2026: "o principal mecanismo de edição deve ser a api do capcut").** A edição sai como projeto na lista do CapCut dele, montado por `scripts/capcut.py` sobre o VectCutAPI local, com a biblioteca do CapCut (transições, animações, fontes) e tudo em camadas que ele ainda pode mexer. Ele abre, ajusta e exporta. Formato da receita, segurança do projeto e o que o arquivo do CapCut exige: `references/capcut.md`. Ler antes de montar.
+
+O motor local (ffmpeg + faster-whisper + MediaPipe) faz o que o CapCut não faz por API: transcrição, plano de cortes, olhar para baixo, conversão de cor do HDR, medição de voz e a prévia em MP4. O render em MP4 (`render.py`, etapas 5 a 6c) virou reserva: só quando ele pedir MP4 direto ou o CapCut não puder ser usado. Nada do vídeo sai da máquina. Foi montado depois de auditar 4 skills de terceiros (ver `references/auditoria.md`) e herda o que já funcionou nos vídeos da Regularize.
 
 Scripts em `.claude/skills/edicao-video/scripts/`. Saídas em `<pasta do vídeo>/_edicao/<nome do vídeo>/`.
 
@@ -20,6 +22,10 @@ Scripts em `.claude/skills/edicao-video/scripts/`. Saídas em `<pasta do vídeo>
 7. **Não baixar nem rodar nada de terceiros.** Só `fetch_assets.py` usa rede (fontes OFL e modelo do MediaPipe), uma vez.
 8. **Sempre terminar mandando o caminho completo do arquivo final** para abrir com 1 clique.
 9. **Não entregar copy de anúncio em arquivo.** Gancho e texto vão no chat; só salvar se ele pedir.
+10. **Entrega principal = projeto do CapCut** (etapa 4c), com a prévia em MP4 da mesma receita. Se for usar outro caminho, dizer antes por quê.
+11. **Eco só a pedido** (Douglas, 11/12/2026: "remover o eco somente se eu solicitar"). Sem pedido, não rodar `voz.py`/VoiceFixer: só nivelar e equalizar.
+12. **Olhar o que já existe antes de começar.** Procurar `_edicao/<nome do vídeo>/` (cortes aprovados, `words.json`) e projeto do mesmo vídeo na lista do CapCut. Transcrever de novo sobrescreve o `words.json`. Projeto que ele abriu nunca é sobrescrito nem apagado: o novo ganha outro nome.
+13. **CapCut fechado para montar, e nunca dirigir a interface dele.** Não existe exportação por código: ele exporta.
 
 ## Primeira vez (uma vez por máquina)
 
@@ -70,7 +76,7 @@ Mostra cada corte, quanto tira, pausas longas (podem ser dramáticas), regravaç
 
 **Transcrição ruim:** se os tempos das palavras ficarem absurdos (palavra de vários segundos, texto alucinado no fim), refazer com `transcribe.py --vad`. Erros recorrentes de grafia (o Whisper escreve "PTU" para "IPTU") vão em `correcoes` no perfil ou em `correcoes.json` na pasta de trabalho. Ajustes: `--gap` maior corta só pausas maiores, `--fillers` (só com pedido) tira "ãh/hum", `--no-cuts` não corta nada, `--interrupt 0` desliga trocas de zoom sem corte. Apresentar o resumo ao Douglas e esperar confirmação antes de seguir. Se houver regravação, perguntar qual take fica.
 
-### 4b. Voz: tratar o áudio de mic distante (quase sempre vale)
+### 4b. Voz: tratar o eco de mic distante (SÓ A PEDIDO, regra 11)
 ```
 python ".claude/skills/edicao-video/scripts/voz.py" "VIDEO" --work "PASTA"      # VoiceFixer, ~1,5x a duração, em segundo plano
 ```
@@ -82,6 +88,23 @@ Tira eco e ruído, alinha com o áudio da câmera (o VoiceFixer adianta ou atras
 - **Como conferir:** `python scripts/voz_eq.py ARQUIVO --pre "highpass=f=70"` mostra medido, alvo, depois e o erro médio por terço de oitava. Em 01/10 o erro caiu de 3,1 para 1,3 dB na TNA e de 5,2 para 2,2 dB no IPTU. No IPTU, a correção medida bateu com a EQ que tinha sido calibrada nele.
 - **Transcrição:** conferir a do áudio final contra o roteiro.
 - **Limite:** Claude não ouve. Se o Douglas ainda achar fanho, testar a versão sem VoiceFixer (`--voz original`), que também passa pela EQ medida.
+
+### 4c. Montar no CapCut (caminho principal desde 15/12/2026)
+Com os cortes aprovados, tudo vai para uma receita (`capcut.json`) que gera o projeto e a prévia. Detalhes em `references/capcut.md`.
+```
+python ".claude/skills/edicao-video/scripts/capcut.py" base "VIDEO" --work "PASTA"           # bruto inteiro em 1440 px, SDR, voz nivelada (cortes ficam editáveis no CapCut)
+python ".claude/skills/edicao-video/scripts/capcut.py" tempos --work "PASTA"                 # a fala com o tempo de cada palavra no vídeo final
+# arte em camadas (HTML + Chrome sem cabeça, uma peça por PNG) e PASTA/capcut.json
+python ".claude/skills/edicao-video/scripts/capcut.py" previa --work "PASTA" --quadros 0.5,6.6,12,...   # folha de quadros, iterar aqui
+python ".claude/skills/edicao-video/scripts/capcut.py" previa --work "PASTA"                 # previa.mp4 com LUFS e pico
+python ".claude/skills/edicao-video/scripts/capcut.py" montar --work "PASTA"                 # CapCut fechado
+python ".claude/skills/edicao-video/scripts/capcut.py" conferir --work "PASTA"               # antes de entregar e de novo depois que ele abrir
+```
+- As decisões editoriais são as mesmas das etapas 5 a 6c (palavra-chave, onde entra cada elemento, direção de som, música, teto de densidade), só que escritas na receita.
+- **Contar a história com a arte**: documento, selo, check, X, botão, desenhados para o assunto do vídeo (modelo: Regularize "Qual deles prova que é seu", 15/12/2026). Painel escuro com a cor da marca por cima do logo da parede tira a disputa com o logo.
+- Transições e animações: as da lista `CONFIRMADOS` do script já abriram no CapCut dele. Nome novo da biblioteca (`capcut.py catalogo ...`) pode entrar, mas avisar que só se confirma depois que ele abrir e rodar `conferir`.
+- Sons só do acervo próprio. Som da biblioteca do CapCut não tem licença para anúncio na Meta.
+- Entregar: nome do projeto na lista do CapCut, caminho completo da `previa.mp4`, o que foi feito, os números e o que ele precisa olhar ao abrir (animação que a prévia só aproxima, biblioteca nova).
 
 ### 5. Legendas e palavras-chave
 Claude lê a transcrição e escolhe as palavras-chave (em média 1 a cada 2 frases: o número, o termo do negócio, a promessa, o "não"). Nada de destacar tudo.
@@ -226,7 +249,7 @@ Só informar a categoria: o `sfx.py` escolhe o som (cabe antes do próximo event
 Abrir `verify/contato.png` e `verify/antes_depois.png` com a ferramenta de leitura de imagem. Procurar: legenda sobre logo ou rosto, gancho colado em algo, corte no meio de gesto, rosto cortado no zoom, pele alaranjada. Se `--gaze` achar trechos: conferir os quadros e decidir entre cortar logo depois da última sílaba, L-cut, ou cutaway tipográfico com o mesmo texto da fala. Corrigir e renderizar de novo (máximo 3 rodadas; se persistir, avisar o Douglas).
 
 ### 8. Entregar
-Render final (sem `--preview`), `verify.py` de novo, e mandar: caminho completo do `final.mp4`, o que foi feito (cortes, estilo, cor de destaque, efeitos), os números medidos, e o que NÃO foi conferido (áudio ouvido, por exemplo). Se o trabalho mostrou algo repetível (estilo aprovado para o cliente), salvar no perfil do cliente e perguntar se quer registrar o aprendizado.
+Caminho principal: etapa 4c. No caminho de reserva (MP4): render final (sem `--preview`), `verify.py` de novo, e mandar: caminho completo do `final.mp4`, o que foi feito (cortes, estilo, cor de destaque, efeitos), os números medidos, e o que NÃO foi conferido (áudio ouvido, por exemplo). Se o trabalho mostrou algo repetível (estilo aprovado para o cliente), salvar no perfil do cliente e perguntar se quer registrar o aprendizado.
 
 ## O que entra na retenção (e o que não)
 
@@ -241,4 +264,7 @@ Não entra ainda: **speed ramp** (um dos efeitos mais usados, mas mexe na duraç
 - Claude não ouve o áudio: só mede. Eco, voz fanha e música alta demais exigem o ouvido do Douglas.
 - Zoom em torno do rosto depende da detecção; sem rosto (produto), cai no centro. Passe `--focus x,y` se precisar.
 - O recorte de pessoa (texto atrás, clone, rastro) é IA local: cabelo solto, braço esticado rápido e roupa da cor do fundo podem falhar por alguns quadros. Conferir a folha do `segment.py` e a prévia. Rastreio de câmera na mão escorrega em chicote e desfoque forte.
+- CapCut: a prévia aproxima animações, transições e efeitos da biblioteca; o que vale é o que ele vê ao abrir. Biblioteca fora da lista `CONFIRMADOS` pode não carregar (rodar `conferir` depois que ele abrir).
+- ffmpeg do PATH (9.1 do winget) não aceita `-filter_complex_script`: o `render.py` quebra. Usar `TNA_FFMPEG` com o ffmpeg do imageio (`python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())"`). O `capcut.py` já usa esse.
+- HDR do iPhone: converter só a matriz (`zscale=min=2020_ncl:pin=2020:tin=709:rin=tv:m=709:p=709:t=709:r=tv`). Tonemap hable deixa a pele laranja; sem conversão, verde. Do bruto 4K não precisa corrigir verde (medido em 15/12: a correção deixava a parede rosa).
 - Tempo com elementos (medido em 01/10, 36 s com 13 elementos): prévia ~2,5 min (recorte rápido), render final ~7,5 min (resolução cheia e recorte fino). Para iterar, usar `elementos.py --previa` (segundos) em vez de renderizar tudo. 4K HDR de iPhone (70 s) é bem mais lento: a prévia levou ~20 min com o VoiceFixer rodando junto, por causa da conversão HDR quadro a quadro em 4K.
