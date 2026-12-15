@@ -10,8 +10,8 @@ grava calendario-arcan.html e as artes em arcan/calendario-<mês>/. Publicar é 
 publicar-site, só quando o Douglas pedir.
 
 Entra todo post cujo roteiro.json tem "data" e "hora" (sem "hora" fica de fora).
-"aprovado": data em que o cliente aprovou (AAAA-MM-DD). Só post aprovado entra na agenda.json,
-que o fluxo do n8n "Arcan - Instagram publica posts agendados" lê para publicar sozinho.
+"aprovado": data em que o cliente aprovou (AAAA-MM-DD). Só post aprovado entra em
+the-new-ads-site/arcan/instagram-agenda.json (endereço fixo, todos os meses), que o fluxo do n8n "Arcan - Instagram publica posts agendados" lê para publicar sozinho.
 "conferir": recado interno, só na pasta de aprovação. "perguntas": o que o cliente precisa
 responder, aparece nas duas versões com número. Só cria cópias: as pastas de origem não
 mudam, e uma APROVACAO anterior vai para _versoes-anteriores.
@@ -211,6 +211,15 @@ if '--cliente' in sys.argv:
     agenda = [dict(pasta=i['origem'], titulo=i['nome'], quando=i['q'].strftime('%Y-%m-%dT%H:%M:00-03:00'),
                    legenda=i['legenda'], imagens=[f'https://thenewads.com.br/{pasta_web}/{i["origem"]}/{n:02d}.jpg' for n in range(1, i['n'] + 1)])
               for i in itens if i['aprovado']]
-    json.dump(dict(gerado_em=d.datetime.now().strftime('%Y-%m-%dT%H:%M:%S-03:00'), conta='arcantcg.oficial', posts=agenda),
-              open(os.path.join(web, 'agenda.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-    print(f'agenda.json: {len(agenda)} posts aprovados de {len(itens)}')
+    # agenda única (endereço fixo que o n8n lê): troca só os posts deste mês e mantém os outros
+    arq = os.path.join(site, 'arcan', 'instagram-agenda.json')
+    mes_id = os.path.basename(mes)
+    outros = []
+    if os.path.exists(arq):
+        outros = [p for p in json.load(open(arq, encoding='utf8'))['posts'] if p.get('mes') != mes_id]
+    for p in agenda:
+        p['mes'] = mes_id
+    todos_posts = sorted(outros + agenda, key=lambda p: p['quando'])
+    json.dump(dict(gerado_em=d.datetime.now().strftime('%Y-%m-%dT%H:%M:%S-03:00'), conta='arcantcg.oficial', posts=todos_posts),
+              open(arq, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    print(f'instagram-agenda.json: {len(agenda)} posts aprovados de {len(itens)} neste mês, {len(todos_posts)} no total')

@@ -107,7 +107,19 @@ python .claude/skills/arcan-conteudo/motor/aprovacao.py clientes/arcan/conteudo/
 
 Cria `APROVACAO/` no mês: uma subpasta por post ("16-12 quarta 21h - Como guardar suas cartas") com as artes em JPG e a legenda, e o `CALENDARIO.html` para abrir primeiro. Post sem `hora` fica de fora. Pergunta que o cliente precisa responder vai em `"perguntas": [...]`, escrita para ele ler. **Versão para o cliente** (só quando o Douglas pedir): somar `--cliente the-new-ads-site calendario-arcan` e publicar pela skill `publicar-site`; sai sem os recados internos, com as perguntas numeradas. É sempre cópia: a correção é no roteiro, nunca dentro de `APROVACAO/`. **Nada é publicado nem programado sem o ok explícito do Douglas.**
 
-### 6. Entregar
+### 6. Programar (depois do ok do Douglas)
+
+A publicação é automática: o fluxo n8n `H17dQBO0VRxXObFQ` lê `thenewads.com.br/arcan/instagram-agenda.json` e publica cada post na hora. Detalhes, ensaio e o que fazer se falhar em `clientes/arcan/automacoes/instagram/README.md`.
+
+1. Em cada roteiro aprovado, pôr `"aprovado": "AAAA-MM-DD"` (data do ok) e tirar as `"perguntas"` respondidas
+2. Rodar o `aprovacao.py ... --cliente the-new-ads-site calendario-arcan`. Ele grava as artes em JPEG no site e a agenda única (`the-new-ads-site/arcan/instagram-agenda.json`, troca só os posts daquele mês). Post sem `aprovado` não entra
+3. Publicar o site inteiro (skill `publicar-site`) e conferir a agenda e as artes no ar
+4. Ensaio de cada post, que monta no Instagram sem publicar: `python clientes/arcan/automacoes/instagram/montar_fluxo.py --ensaio <pasta>`. Conferir na execução que todas terminam em "Ensaio Ok" e que o `media_count` do perfil não mudou
+5. Hora fora de 12h, 18h e 21h: somar em `HORAS` no montador e rodar `python montar_fluxo.py`
+
+Mudar ou tirar um post programado é o mesmo caminho: roteiro, gerar, `aprovacao.py --cliente`, publicar o site. O fluxo lê a agenda na hora do post.
+
+### 7. Entregar
 
 - `clientes/arcan/conteudo/<AAAA-MM>/LEIA-ME.md`: calendário do mês (data, post, fundo, slides), o que conferir no dia de postar e as pendências com o Lucas
 - Responder com o caminho completo da pasta do mês
@@ -121,7 +133,7 @@ Cria `APROVACAO/` no mês: uma subpasta por post ("16-12 quarta 21h - Como guard
 | `motor/catalogo.py` | catálogo da loja e banco de imagens recortadas |
 | `motor/recortar.py` | tira o fundo branco de uma foto (`python recortar.py origem.jpg destino.png`) |
 | `motor/gerar.cjs` | roteiro para HTML e PNG, conferências e folha |
-| `motor/aprovacao.py` | pasta de aprovação do mês, por dia e hora, com o calendário |
+| `motor/aprovacao.py` | pasta de aprovação do mês, por dia e hora, com o calendário; com `--cliente`, a página do cliente, as artes em JPEG no site e a agenda de publicação |
 | `motor/marca.css` | o sistema visual sem cabeçalho e rodapé. Mudança de padrão visual é feita aqui |
 
 O Playwright é carregado de qualquer `node_modules` do repositório (`financeiro/`, `gestor-tarefas/`, `sistema-novo/`) ou de `PLAYWRIGHT_PATH`.
