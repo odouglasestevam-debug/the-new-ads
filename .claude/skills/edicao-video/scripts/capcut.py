@@ -280,7 +280,7 @@ class Receita:
                 for a in range(max(0, b - g.get("palavras", 4)), b):
                     larg = self.largura(" ".join(x["w"] for x in fr[a:b]), f, tam)
                     if larg > lim and b - a > 1: continue
-                    c = custo[a] + (1 - larg / lim) ** 2 + .25 + (.5 if b < len(fr) and fr[b - 1]["n"] in fraco else 0) + (.6 if b - a == 1 and len(fr) > 1 else 0)
+                    c = custo[a] + (1 - larg / lim) ** 2 + .25 + (.5 if b < len(fr) and fr[b - 1]["n"] in fraco else 0) + (.6 if b - a == 1 and len(fr) > 1 else 0) - (.7 if b < len(fr) and fr[b - 1]["w"].endswith(",") else 0)
                     c += .8 if fr[b - 1]["e"] - fr[a]["s"] < .45 and len(fr) > 1 else 0
                     if c < custo[b]: custo[b], vem[b] = c, a
             b, partes = len(fr), []
