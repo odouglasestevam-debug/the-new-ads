@@ -46,7 +46,7 @@ Recorte novo: conferir numa folha antes de usar. Carta avulsa e foto da mesa ent
 
 ### 3. Escrever o roteiro
 
-Uma pasta por post: `clientes/arcan/conteudo/<AAAA-MM>/<NN>-<tema>/roteiro.json`. Modelo completo em [referencia/roteiro-exemplo.json](referencia/roteiro-exemplo.json) e posts reais em `clientes/arcan/conteudo/2026-12/`.
+Uma pasta por post (carrossel ou estático): `clientes/arcan/conteudo/<AAAA-MM>/<NN>-<tema>/roteiro.json`. Modelo completo em [referencia/roteiro-exemplo.json](referencia/roteiro-exemplo.json) e posts reais em `clientes/arcan/conteudo/2026-12/`.
 
 ```json
 {
@@ -72,6 +72,13 @@ Uma pasta por post: `clientes/arcan/conteudo/<AAAA-MM>/<NN>-<tema>/roteiro.json`
 | `lista` | `titulo`, `texto`, `itens` (`[{t, d}]`) | passo a passo e guia numerado |
 | `destaque` | `titulo`, `texto`, `produto`, `fatos`, `preco_texto`, `preco_rotulo` | um produto grande com fatos e preço embaixo |
 | `fechamento` | `titulo`, `texto`, `garantias`, `cta`, `simbolo` (false tira o lobo) | último slide, fundo invertido |
+| `loja` | `dados`, `titulo`, `tamanho`, `produto` (handle), `garantias`, `cta`, `cta_seta` | **post estático** de produto: produto grande à direita, preço grande, garantias e botão no rodapé |
+| `cartas` | `dados`, `titulo`, `texto`, `cartas` (2 a 4 `{imagem, nome, dados, valor}`, imagem relativa a `_imagens/`) | **post estático** com foto de carta da mesa: arrematados, prévia, Pokémon |
+| `institucional` | os mesmos do `fechamento` | **post estático** de data ou aviso da marca, com o símbolo e no fundo do próprio post |
+
+**Post estático** é um roteiro com um slide só (`"formato": "estatico"` no roteiro, só para leitura). Além de `loja`, `cartas` e `institucional`, os tipos `texto`, `lista`, `produtos` e `destaque` também servem e aceitam a chamada no rodapé: `cta` (texto do botão), `cta_estilo: "linha"` (contornado; sem ele é cheio), `cta_seta: true` e `cta_texto` (frase curta à esquerda do botão). Exemplos reais em `clientes/arcan/conteudo/2026-12/05` a `12`. Ajuste fino de um post só vai em `"css"` no slide, nunca no `marca.css`.
+
+**Foto de carta do leilão:** o banco dos leilões (`automacoes/leilao`, tabelas `vendas` e `cartas`, campo `foto_url`) guarda a foto que o vendedor postou no grupo, mas o link expira em 7 dias. Baixar na semana para `_imagens/cartas/leilao/_original/`, recortar justo na carta (dentro do sleeve, cantos arredondados) e conferir na imagem se a carta é a do título: já houve foto trocada no banco. Valor de arremate e número de leilão só do banco, nunca de cabeça.
 
 `preco` do produto: deixar fora e o motor usa o preço da loja. Se escrever um valor, ele confere com a loja e acusa erro se diferir. `preco: false` esconde o preço. `dados` é a linha pequena acima do título: só informação do produto (idioma, coleção, quantidade), nunca rótulo de série ou categoria.
 

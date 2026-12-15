@@ -61,6 +61,14 @@ function gerar(pasta) {
   const dados = arr => arr && arr.length ? `<p class="dados">${arr.map((d, i) => i === 0 ? `<b>${esc(d)}</b>` : `<i></i>${esc(d)}`).join('')}</p>` : '';
   const lobo = s => s.marca_dagua ? `<img class="lobo-agua logo" src="${logo('arcan-simbolo-branco.svg')}" alt="">` : '';
   const titulo = (s, tag, padrao) => `<${tag} class="t1" style="font-size:${s.tamanho || padrao}px">${fmt(s.titulo)}</${tag}>`;
+  const seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const garantias = g => g ? `<div class="confianca">${g.map(x => `<span><i class="losango"></i>${fmt(x)}</span>`).join('')}</div>` : '';
+  // chamada do post único: botão no rodapé à direita, com texto ou garantias à esquerda
+  const chamada = (s, esquerda) => {
+    esquerda = esquerda || (s.cta_texto ? `<p class="texto cinza">${fmt(s.cta_texto)}</p>` : '');
+    if (!s.cta && !esquerda) return '';
+    return `<div class="chamada${esquerda ? ' com-esquerda' : ''}">${esquerda}${s.cta ? `<span class="cta${s.cta_estilo === 'linha' ? ' linha' : ''}">${esc(s.cta)}${s.cta_seta ? seta : ''}</span>` : ''}</div>`;
+  };
 
   const tipos = {
     capa(s, n) {
@@ -96,22 +104,45 @@ function gerar(pasta) {
         <div class="base"><ul class="fatos">${(s.fatos || []).map(f => `<li><i class="losango"></i><span>${fmt(f)}</span></li>`).join('')}</ul>${faixa}</div></div>`;
     },
     fechamento(s) {
-      const seta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
       return `${s.simbolo === false ? '' : `<img class="simbolo logo" src="${logo('arcan-simbolo-branco.svg')}" alt="Arcan TCG">`}
         ${titulo(s, 'h2', 100)}${s.texto ? `<p class="texto">${fmt(s.texto)}</p>` : ''}
-        ${s.garantias ? `<div class="confianca">${s.garantias.map(g => `<span><i class="losango"></i>${fmt(g)}</span>`).join('')}</div>` : '<div style="height:50px"></div>'}
+        ${s.garantias ? garantias(s.garantias) : '<div style="height:50px"></div>'}
         ${s.cta ? `<span class="cta">${esc(s.cta)}${seta}</span>` : ''}`;
     },
+    // ---- post único (estático) ----
+    // loja: um produto grande à direita, preço grande, garantias e botão no rodapé
+    loja(s, n) {
+      const p = produto(s.produto, `slide ${n}`);
+      return `<div class="cab">${dados(s.dados)}${titulo(s, 'h1', 88)}${s.texto ? `<p class="texto cinza">${fmt(s.texto)}</p>` : ''}</div>
+        <div class="vitrine"><div class="palco"><img class="produto" src="${p.src}" alt=""></div></div>
+        <div class="meio">${p.preco === false ? '' : `<div class="preco grande"><small>R$</small><span>${esc(p.preco)}</span></div>`}</div>
+        ${chamada(s, garantias(s.garantias))}`;
+    },
+    // cartas: 2 a 4 fotos de carta (banco _imagens/cartas/) com nome, dados e valor embaixo de cada uma
+    cartas(s, n) {
+      const cs = (s.cartas || []).map((c, i) => {
+        const img = path.join(BANCO, c.imagem);
+        if (!fs.existsSync(img)) erros.push(`slide ${n}: imagem da carta ${i + 1} não encontrada (${path.relative(RAIZ, img)}).`);
+        return { ...c, src: rel(img) };
+      });
+      return `<div class="cab">${dados(s.dados)}${titulo(s, 'h2', 100)}${s.texto ? `<p class="texto cinza">${fmt(s.texto)}</p>` : ''}</div>
+        <div class="mesa-cartas n${cs.length}">${cs.map(c => `<figure class="carta-item"><div class="carta-foto"><img src="${c.src}" alt=""></div>
+          <figcaption><h3>${fmt(c.nome)}</h3>${c.dados ? dados(c.dados) : ''}${c.valor ? `<div class="preco"><small>R$</small><span>${esc(c.valor)}</span></div>` : ''}</figcaption></figure>`).join('')}</div>`;
+    },
   };
+  // institucional: o fechamento com o símbolo, mas no fundo do próprio post (data comemorativa, aviso da marca)
+  tipos.institucional = tipos.fechamento;
+  const semChamada = ['capa', 'fechamento', 'institucional', 'loja'];
 
   const claroPost = r.fundo === 'branco';
   const arquivos = r.slides.map((s, i) => {
     const n = String(i + 1).padStart(2, '0');
-    if (!tipos[s.tipo]) throw new Error(`slide ${n}: tipo "${s.tipo}" não existe (capa, texto, produtos, lista, destaque, fechamento)`);
+    if (!tipos[s.tipo]) throw new Error(`slide ${n}: tipo "${s.tipo}" não existe (capa, texto, produtos, lista, destaque, fechamento, loja, cartas, institucional)`);
     const claro = s.tipo === 'fechamento' ? !claroPost : claroPost;
+    const corpo = tipos[s.tipo](s, n) + (semChamada.includes(s.tipo) ? '' : chamada(s));
     const html = `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${esc(r.titulo)} ${n}</title>
 <link rel="stylesheet" href="marca.css">${s.css ? `<style>${s.css}</style>` : ''}
-<div class="post ${claro ? 'claro ' : ''}${s.tipo === 'texto' ? 'texto-slide' : s.tipo}">${tipos[s.tipo](s, n)}</div></html>`;
+<div class="post ${claro ? 'claro ' : ''}${s.tipo === 'texto' ? 'texto-slide' : s.tipo}">${corpo}</div></html>`;
     const f = path.join(fonte, `slide-${n}.html`); fs.writeFileSync(f, html); return { n, f };
   });
 
@@ -138,7 +169,7 @@ async function renderizar(lotes) {
           if (r.right > post.right - 40 || r.left < post.left + 40 || r.bottom > post.bottom - 40) out.push('fora da margem: ' + (e.className || e.tagName));
         });
         const cab = document.querySelector('.cab');
-        const baixo = document.querySelector('.fila .produto, .painel, .duo .produto, .item, .numero, .marcos');
+        const baixo = document.querySelector('.fila .produto, .painel, .duo .produto, .item, .numero, .marcos, .vitrine .produto, .carta-foto img');
         if (cab && baixo) {
           const topo = [...document.querySelectorAll('.fila .produto')].reduce((m, i) => Math.min(m, i.getBoundingClientRect().top), baixo.getBoundingClientRect().top);
           if (cab.getBoundingClientRect().bottom > topo - 12) out.push('o texto encosta no que vem embaixo');
