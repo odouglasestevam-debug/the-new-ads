@@ -50,6 +50,12 @@ npm run test:ui     # telas com Supabase simulado e dados inventados, capturas e
 npx deno@2.9.5 check --no-config --node-modules-dir=none supabase/functions/financeiro/index.ts
 ```
 
+## Estado
+
+No ar em **modo teste** desde 15/12/2026: banco, função, webhook do Asaas, agendamentos e tela publicados; primeira leitura com 25 clientes, 15 assinaturas e 146 cobranças. Nada sai para cliente: `cobranca_ativa` está desligada e `whatsapp_url`/`whatsapp_token` ainda não existem no Vault. As notificações do Asaas continuam ligadas até a virada.
+
+Os segredos foram para o Vault por uma função de uso único (senha aleatória, só o hash no SQL, apagada em seguida), para a chave do Asaas não passar por comando nem conversa. Repetir esse caminho ao gravar os do WhatsApp.
+
 ## Publicação (pede o ok do Douglas a cada passo)
 
 1. `apply_migration` da `0001_estrutura.sql`.

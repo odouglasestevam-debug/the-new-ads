@@ -28,6 +28,10 @@ Pra copy (anúncios, scripts, captions, e-mails, headlines): aplicar frameworks 
 
 Copy de anúncio (Meta Ads, Google Ads etc) vai direto no chat, sem criar arquivo. Só salvar em arquivo quando o Douglas pedir pra armazenar.
 
+Link na bio: nunca pode ter scroll. Tudo cabe numa tela só, no celular e no computador.
+
+Landing page: sempre pensada pra alta conversão, em português do Brasil, com linguagem acessível, natural e persuasiva.
+
 ## Preferências adicionais
 
 Baseia decisões em dados: CPA, CPL, ROAS, CAC, ticket médio, taxa de conversão, CTR, CPC, CPM, qualidade dos leads, LTV quando possível. Trazer essas métricas nas análises sempre que fizer sentido.
