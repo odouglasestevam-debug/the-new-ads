@@ -97,7 +97,17 @@ Saída em cada pasta: `01.png`, `02.png`... (prontos para postar), `legenda.txt`
 
 Conferir o visual pela `_fonte/folha.png` de cada post (uma imagem por post, economiza contexto). Abrir um slide sozinho só para olhar um detalhe. Corrigir no roteiro e gerar de novo.
 
-### 5. Entregar
+### 5. Montar a pasta de aprovação
+
+Em cada `roteiro.json`, pôr `"hora": "18:00"` junto da `"data"` e, se houver, `"conferir": ["o que falta confirmar"]`. Depois:
+
+```bash
+python .claude/skills/arcan-conteudo/motor/aprovacao.py clientes/arcan/conteudo/<AAAA-MM>
+```
+
+Cria `APROVACAO/` no mês: uma subpasta por post ("16-12 quarta 21h - Como guardar suas cartas") com as artes em JPG e a legenda, e o `CALENDARIO.html` para abrir primeiro. Post sem `hora` fica de fora. É sempre cópia: a correção é no roteiro, nunca dentro de `APROVACAO/`. **Nada é publicado nem programado sem o ok explícito do Douglas.**
+
+### 6. Entregar
 
 - `clientes/arcan/conteudo/<AAAA-MM>/LEIA-ME.md`: calendário do mês (data, post, fundo, slides), o que conferir no dia de postar e as pendências com o Lucas
 - Responder com o caminho completo da pasta do mês
@@ -111,6 +121,7 @@ Conferir o visual pela `_fonte/folha.png` de cada post (uma imagem por post, eco
 | `motor/catalogo.py` | catálogo da loja e banco de imagens recortadas |
 | `motor/recortar.py` | tira o fundo branco de uma foto (`python recortar.py origem.jpg destino.png`) |
 | `motor/gerar.cjs` | roteiro para HTML e PNG, conferências e folha |
+| `motor/aprovacao.py` | pasta de aprovação do mês, por dia e hora, com o calendário |
 | `motor/marca.css` | o sistema visual sem cabeçalho e rodapé. Mudança de padrão visual é feita aqui |
 
 O Playwright é carregado de qualquer `node_modules` do repositório (`financeiro/`, `gestor-tarefas/`, `sistema-novo/`) ou de `PLAYWRIGHT_PATH`.
