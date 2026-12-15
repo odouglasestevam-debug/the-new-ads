@@ -169,7 +169,7 @@ def main() -> None:
               f"conferir no antes/depois antes de trocar para luz_quente.")
 
     # ---- vídeo: um trim por clipe, zoom por recorte na origem
-    fc = []
+    fc, vt0 = [], 0.0
     for n, c in enumerate(clips):
         vin, vout = c.get("vin", c["in"]), c.get("vout", c["out"])      # L-cut: a imagem pode trocar antes do áudio
         d = vout - vin
@@ -187,7 +187,11 @@ def main() -> None:
             if c.get("push"):                           # gancho: aproximação lenta
                 v += (f",scale=w='trunc({W}*(1+{c['push']}*t/{d:.3f})/2)*2':h=-2:eval=frame:flags=bicubic,"
                       f"crop={W}:{H}:'(iw-{W})*{face_u:.4f}':'(ih-{H})*{face_v:.4f}'")
-        fc.append(v + f",setsar=1,fps={a.fps}[v{n}]")
+        # nº exato de quadros por clipe, contado pela linha do tempo: o fps sozinho perdia 1 quadro por clipe e a imagem
+        # terminava antes do áudio (achado em 15/12/2026: 1 s em 28 clipes, boca fora da voz no fim do vídeo)
+        nq = round((vt0 + d) * a.fps) - round(vt0 * a.fps)
+        vt0 += d
+        fc.append(v + f",setsar=1,fps={a.fps},tpad=stop=3:stop_mode=clone,trim=end_frame={nq},setpts=N/{a.fps}/TB[v{n}]")
     fc.append("".join(f"[v{n}]" for n in range(len(clips))) + f"concat=n={len(clips)}:v=1:a=0[vc]")
 
     # efeitos e transições (por cima, não mudam a duração), depois cor, look, legenda e barra

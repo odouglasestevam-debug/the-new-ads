@@ -199,11 +199,14 @@ def monta_web():
                             MAPAS("eventSettingsTable", extras, "parameter", "parameterValue")], gatilho, pronta)
 
     def meta(nome, evento, matching, gatilho):
+        # Sem matching, a lista tem que sumir da tag (e nao ir vazia): qualquer lista no PageView, ate so com
+        # external_id, faz a Meta ignorar nome/telefone/email do Lead ("Duplicate Pixel ID"). Testado em 15/12/2026.
+        lista = [MAPAS("advancedMatchingList", matching, "name", "value")] if matching else []
         tag(nome, META, [T("pixelId", "{{00 | id-meta ads}}"), T("eventName", "standard"), T("standardEventName", evento),
-                         T("eventId", "{{api-event_id}}"), B("advancedMatching", True), B("consent", True),
+                         T("eventId", "{{api-event_id}}"), B("advancedMatching", bool(matching)), B("consent", True),
                          B("disableAutoConfig", False), B("disablePushState", False), B("enhancedEcommerce", False),
-                         B("useGA4Ecommerce", False), B("objectPropertiesFromVariable", False), B("dpoLDU", False),
-                         MAPAS("advancedMatchingList", matching, "name", "value")], gatilho, bool(a.pixel))
+                         B("useGA4Ecommerce", False), B("objectPropertiesFromVariable", False), B("dpoLDU", False)]
+            + lista, gatilho, bool(a.pixel))
 
     form = [("form_id", "{{dlv - form_id}}"), ("cta_origem", "{{dlv - cta_origem}}")]
     tag("[GA4] 1 | Tag do Google", "googtag", [T("tagId", "{{00 | id-ga4}}"),
@@ -212,7 +215,7 @@ def monta_web():
     ga4("[GA4] 3 | generate_lead", "generate_lead", form, LEAD)
 
     ext = [("external_id", "{{cookie-ga}}")]
-    meta("[Meta Ads] 1 | PageView", "PageView", ext, ALL)
+    meta("[Meta Ads] 1 | PageView", "PageView", [], ALL)  # sem contato de proposito, ver meta()
     meta("[Meta Ads] 2 | Lead", "Lead", [("fn", "{{lead - primeiro nome}}"), ("ln", "{{lead - sobrenome}}")]
          + ([] if a.sem_email else [("em", "{{lead - email}}")]) + [("ph", "{{lead - telefone digitos}}")] + ext, LEAD)
 
