@@ -10,6 +10,8 @@ grava calendario-arcan.html e as artes em arcan/calendario-<mês>/. Publicar é 
 publicar-site, só quando o Douglas pedir.
 
 Entra todo post cujo roteiro.json tem "data" e "hora" (sem "hora" fica de fora).
+"aprovado": data em que o cliente aprovou (AAAA-MM-DD). Só post aprovado entra na agenda.json,
+que o fluxo do n8n "Arcan - Instagram publica posts agendados" lê para publicar sozinho.
 "conferir": recado interno, só na pasta de aprovação. "perguntas": o que o cliente precisa
 responder, aparece nas duas versões com número. Só cria cópias: as pastas de origem não
 mudam, e uma APROVACAO anterior vai para _versoes-anteriores.
@@ -62,7 +64,7 @@ for q, origem, r in posts:
         jpg = os.path.splitext(os.path.basename(a))[0] + '.jpg'
         Image.open(a).convert('RGB').save(os.path.join(saida, pasta, jpg), quality=95, subsampling=0)
     shutil.copy(os.path.join(origem, 'legenda.txt'), os.path.join(saida, pasta, 'legenda.txt'))
-    itens.append(dict(q=q, pasta=pasta, nome=r['titulo'], n=len(artes), conferir=r.get('conferir', []), perguntas=r.get('perguntas', []), origem=os.path.basename(origem),
+    itens.append(dict(q=q, pasta=pasta, nome=r['titulo'], n=len(artes), conferir=r.get('conferir', []), perguntas=r.get('perguntas', []), aprovado=r.get('aprovado'), origem=os.path.basename(origem),
                       legenda=open(os.path.join(origem, 'legenda.txt'), encoding='utf8').read().strip()))
     print(f'{pasta}: {len(artes)} arte(s)')
 
@@ -155,19 +157,26 @@ def montar(cliente, base):
     titulo = f'Instagram da Arcan, {MESES[itens[0]["q"].month]} de {itens[0]["q"].year}'
     total = sum(i['n'] for i in itens)
     horas = sorted({hora(i['q']) for i in itens})
+    todos = all(i['aprovado'] for i in itens) and not num
+    if todos:
+        dia_ok = d.datetime.strptime(max(i['aprovado'] for i in itens), '%Y-%m-%d')
     if cliente:
-        intro = (f'<p>São {len(itens)} posts, de {itens[0]["q"]:%d/%m} a {itens[-1]["q"]:%d/%m}, com dia e hora. Nada foi publicado ainda. '
-                 f'Toque num dia para ver as artes e a legenda, e diga o que aprova e o que quer mudar.</p>'
-                 f'<p>Os horários alternam entre {", ".join(horas[:-1])} e {horas[-1]} (Brasília) para descobrirmos qual dá mais resultado. Os preços são conferidos de novo na loja no dia de cada post.</p>')
+        if todos:
+            intro = (f'<p>São {len(itens)} posts, de {itens[0]["q"]:%d/%m} a {itens[-1]["q"]:%d/%m}, aprovados em {dia_ok:%d/%m} e programados para sair sozinhos no dia e na hora de cada um. '
+                     f'Toque num dia para ver as artes e a legenda.</p>')
+        else:
+            intro = (f'<p>São {len(itens)} posts, de {itens[0]["q"]:%d/%m} a {itens[-1]["q"]:%d/%m}, com dia e hora. Nada foi publicado ainda. '
+                     f'Toque num dia para ver as artes e a legenda, e diga o que aprova e o que quer mudar.</p>')
+        intro += (f'<p>Os horários alternam entre {", ".join(horas[:-1])} e {horas[-1]} (Brasília) para descobrirmos qual dá mais resultado.' + ('' if todos else ' Os preços são conferidos de novo na loja no dia de cada post.') + '</p>')
         perg = (f'<section class="faixa perguntas"><h2>{num} perguntas para liberar os posts</h2><p>Pode responder pelo número, no WhatsApp.</p><ol>{lista}</ol></section>') if num else ''
         marca = f'<div class="marca">{LOGO}</div>'
-        desc = f'{len(itens)} posts de {itens[0]["q"]:%d/%m} a {itens[-1]["q"]:%d/%m} para você aprovar, com artes, legendas e horários.'
+        desc = f'{len(itens)} posts de {itens[0]["q"]:%d/%m} a {itens[-1]["q"]:%d/%m}' + (' programados, com artes, legendas e horários.' if todos else ' para você aprovar, com artes, legendas e horários.')
         cabeca = (f'<meta name="robots" content="noindex, nofollow"><meta name="description" content="{desc}">'
                   f'<meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">'
                   f'<meta property="og:image" content="https://thenewads.com.br/{pasta_web}/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">')
         pe = '<footer class="faixa">Conteúdo produzido pela The New Ads.</footer>'
     else:
-        intro = f'<p>{len(itens)} posts, {total} artes. Horários de Brasília. Nada foi publicado nem programado. Clique num dia para ver as artes e a legenda.</p>'
+        intro = f'<p>{len(itens)} posts, {total} artes. Horários de Brasília. {f"Aprovados em {dia_ok:%d/%m}, publicação automática pelo n8n." if todos else "Nada foi publicado nem programado."} Clique num dia para ver as artes e a legenda.</p>'
         perg = marca = cabeca = pe = ''
     pagina = (f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
               f'<title>{titulo}</title>{cabeca}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">'
@@ -191,7 +200,7 @@ if '--cliente' in sys.argv:
         os.makedirs(os.path.join(web, i['origem']))
         for n in range(1, i['n'] + 1):
             Image.open(os.path.join(mes, i['origem'], f'{n:02d}.png')).convert('RGB').save(
-                os.path.join(web, i['origem'], f'{n:02d}.jpg'), quality=86, optimize=True, progressive=True)
+                os.path.join(web, i['origem'], f'{n:02d}.jpg'), quality=92, subsampling=0, optimize=True)
     logo = Image.open(os.path.join(raiz, '..', 'assets', 'marca', 'png', 'arcan-logo-vertical-branco.png')).convert('RGBA')
     logo.thumbnail((760, 430))
     capa = Image.new('RGB', (1200, 630), '#0A0A0A')
@@ -199,3 +208,9 @@ if '--cliente' in sys.argv:
     capa.save(os.path.join(web, 'capa.jpg'), quality=88)
     open(os.path.join(site, rota + '.html'), 'w', encoding='utf8').write(montar(True, lambda i: f'/{pasta_web}/{i["origem"]}'))
     print('versão do cliente:', os.path.join(site, rota + '.html'))
+    agenda = [dict(pasta=i['origem'], titulo=i['nome'], quando=i['q'].strftime('%Y-%m-%dT%H:%M:00-03:00'),
+                   legenda=i['legenda'], imagens=[f'https://thenewads.com.br/{pasta_web}/{i["origem"]}/{n:02d}.jpg' for n in range(1, i['n'] + 1)])
+              for i in itens if i['aprovado']]
+    json.dump(dict(gerado_em=d.datetime.now().strftime('%Y-%m-%dT%H:%M:%S-03:00'), conta='arcantcg.oficial', posts=agenda),
+              open(os.path.join(web, 'agenda.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    print(f'agenda.json: {len(agenda)} posts aprovados de {len(itens)}')
