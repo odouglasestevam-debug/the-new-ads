@@ -12,6 +12,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   aberto R$ 26 (era R$ 20) e conjunto quente 00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO a R$ 10, ligado em
   09/12 com AD20/AD14/AD17/AD16 (número 9829-1012 gravado) por ordem do Douglas. Em 09/12 o Douglas subiu o aberto para R$ 40
   (confirmado em 11/12: "eu decidi subir a verba"), R$ 50/dia com o quente. Mais aumento só com nova aprovação dele.
+  Em 16/12 (letra E aprovada) o aberto voltou para **R$ 30** (conta de R$ 7,76 para R$ 12,17 por conversa depois da escala,
+  frequência 30d 4,5): total R$ 40/dia com o quente de R$ 10.
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
@@ -30,6 +32,10 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   para o limite semanal cobrir segunda a sexta.
   Desde 14/12 (Douglas: "aplica a redução sim"): EQUIPAMENTOS R$ 120, GRUA R$ 70, GERAL R$ 50, CABINE R$ 50, OSCAR R$ 30,
   MARCA R$ 30, JOGOS R$ 200, INTERATIVIDADE R$ 370. Soma ativa **R$ 920**.
+  Desde 16/12 (letra B aprovada): INTERATIVIDADE (23162713117) com **CPA desejado de R$ 130** (era maximizar conversões
+  sem alvo; média 30d R$ 122,93 e custo do clique subindo de R$ 15 para R$ 26). Esperar alguns dias de ajuste antes de julgar.
+- **Entretec (Meta FEIRAS), 16/12/2026 (letra A aprovada):** Agrishow (AD08 a AD10) pausada nos dois conjuntos e AD04 CIOSP
+  jogos pausado no aberto, sem cadastro. Verba de R$ 300 igual. A Agrishow (feira em 26/04) volta quando a CIOSP sair, em 12/01.
 - **Entretec (Google), termo "game" (Douglas, 14/12/2026):** não pausar "game para evento"; o caminho é anúncio relevante
   para o termo, com fotos reais de feiras. Liberado em 14/12 com ok dele: grupo GAMES_PARA_EVENTOS (203152940535) **ativo**, e só ele
   pode aparecer para "game"/"games". As negativas de frase saíram da campanha JOGOS e da lista Negativar 02 e foram recolocadas
@@ -63,6 +69,14 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   "animador" e "animadores" estão na lista de negativas da conta desde 27/11. Também não aluga
   karaokê, máquina de soco nem cassino (Douglas, 07/12/2026): negativados na mesma lista. Escape room e painel de LED também (frase, 09/12/2026).
   Negativar pouco: "audiovisual para eventos" fica (11/12/2026), só sai o que a Entretec com certeza não faz.
+  A Entretec não monta estande: "stand", "stands", "estande", "estandes" e "montadora" (frase) na lista da conta desde
+  16/12/2026 (letra C; R$ 610 em 90 dias sem conversão). Bloqueia também a palavra "game para stand" da JOGOS (1 impressão
+  em 90 dias). **Cenografia converte** (3 conversões em 90 dias): não negativar.
+- **Fisiolaser (Meta):** SITE_JULHO_26 (120249793251850103) pausada em 16/12/2026 (letra D) porque o servidor de rastreio
+  (servidor.dyovanafisio.com.br, Stape) está fora e a campanha gastava sem medir. Religar no dia em que o servidor responder.
+- **Arcan (Meta):** desde 16/12/2026 os anúncios da SITE_JUNHO_26 apontam para lp.arcantcg.com.br (letra H), e o GTM v13
+  grava os cookies em .arcantcg.com.br. A página antiga contava cada cadastro duas vezes: comparar Meta x planilha só a
+  partir de 16/12, e os anúncios voltaram para análise nesse dia.
 - **Fátima Esportes (Meta):** religada em 04/12/2026 por ordem do Douglas (estava desligada desde 23/11). Campanha 52577978647370 com AD27 a AD37 novos (Nimbus 27 a R$ 599,99 à vista e bolas Nike a R$ 199,99, tema Natal/presente/amigo secreto/pelada) nos 2 conjuntos, mais os 16 antigos que já estavam ativos. Orçamento mantido em R$ 29/dia (R$ 6 envolvimento + R$ 23 aberto). Primeira leitura dos criativos novos a partir de 08/12. Desde 07/12: envolvimento pausado e aberto com os R$ 29. Em 14/12 entraram AD38 a AD40 (raquete Clipper La Conquista, sem preço na arte) no aberto, verba igual; AD39 é tema Natal, pausar até 24/12. AD41 (vídeo 10 raquetes) subiu pausado, esperando o ok do Douglas. Em 15/12 entraram no ar, com ok do Douglas, 3 conjuntos de R$ 8/dia com fim em 24/12 23h59, para os criativos de Natal terem verba própria: NATAL_BOLAS_NIKE 52614397992170 (AD32, 33, 36, 37), NATAL_NIMBUS_27 52614398176170 (AD27, 28, 29, 31) e RAQUETES 52614398383370 (AD38 a AD40; AD41 vídeo segue pausado esperando o ok). Regra 1379940854153376 pausa neles o anúncio que gastar R$ 15 sem conversa. Os 11 que mudaram foram pausados no aberto, que baixou de R$ 29 para R$ 20 (total R$ 44). O Douglas aceitou aumentar desde que racione depois: de 25 a 31/12 fica só o aberto a R$ 20.
 
 - **SDF Tietê (Meta):** regras automáticas pausam o conjunto SHOPPING_8KM na segunda 00h e
