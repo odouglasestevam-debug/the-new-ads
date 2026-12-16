@@ -14,6 +14,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   (confirmado em 11/12: "eu decidi subir a verba"), R$ 50/dia com o quente. Mais aumento só com nova aprovação dele.
   Em 16/12 (letra E aprovada) o aberto voltou para **R$ 30** (conta de R$ 7,76 para R$ 12,17 por conversa depois da escala,
   frequência 30d 4,5): total R$ 40/dia com o quente de R$ 10.
+  Ainda em 16/12, depois da revisão, o Douglas mandou voltar o aberto para **R$ 40** (lido de volta: 4000 centavos): R$ 50/dia
+  com o quente. Valor dele; não propor nova redução sem número novo que justifique.
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
