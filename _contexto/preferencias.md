@@ -16,6 +16,7 @@ Espera que o Claude atue como parceiro de decisão: pense criticamente, question
 - Evitar textos exageradamente motivacionais ou floreios.
 - Evitar disclaimers óbvios e ressalvas desnecessárias.
 - Para copy: nada de "assinatura de IA" — linguagem específica, concreta, com ritmo de quem escreve de verdade.
+- Copy de página e anúncio sem chavão de agência (16/12/2026, landing da Bennu): nada de "Preço claro antes. Sem surpresa depois.", "Você sabe o que está pagando" nem da fórmula "de X a Y" ("Da ideia à entrega", "do orçamento à entrega", "da equipe pequena à campanha inteira"). Falar como o dono do negócio falaria com o cliente, com fato concreto no lugar do slogan.
 - Para configurações de interface (Meta Ads Manager, Google Ads, etc): só descrever o que corresponde à interface real. Se não tiver certeza, dizer isso.
 
 ## Estilo geral
