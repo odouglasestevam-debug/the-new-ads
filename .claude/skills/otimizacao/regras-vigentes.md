@@ -66,6 +66,14 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   Em 08/12/2026 o AD05_C_01_VD_MOTO_OU_BIZ entrou no VALIDADOS (ad 120250059519840046) e foi pausado em 11/12
   por ordem do Douglas (R$ 45,02 para 2 conversas contra R$ 5,87 do AD02); os R$ 22 voltaram só para o AD02.
   se não achar, volta o AD01_VD_5_MOTIVOS (pausado pelo Douglas em 03/12).
+- **Grupo Confiança (Meta), teste de criativo (17/12/2026):** o VALIDADOS é o conjunto controle e o teste roda dentro dele,
+  pela ferramenta Teste de criativo da Meta (estudo 1064518380025261, R$ 10/dia dos R$ 44 do conjunto, até 31/12).
+  Rodada 1: AD04 Quando Chove (120250191112760046) x AD03 Proteção é Caro (120250191113820046), os mesmos criativos,
+  que foram pausados na SIMPLES; a SIMPLES (R$ 12) fica só com o Moto ou Biz. Total da conta R$ 72,42/dia, para o saldo durar até 12/01.
+  Não editar o VALIDADOS durante o teste (cada edição reinicia o aprendizado) nem julgar anúncio pelo custo próprio:
+  ler o conjunto inteiro 7 dias depois de uma entrada contra os 14 dias anteriores (custo por conversa e leads do rastreio).
+  O criativo fica se o custo do conjunto subir no máximo 15% com volume igual ou maior; senão sai uma vez, sem liga e desliga.
+  Rodada 2 de 01 a 12/01 (Moto ou Biz pode entrar). Fusão da SIMPLES no VALIDADOS se decide depois da rodada 1.
 - **Fisiolaser (Meta):** recarga paga e confirmada na conta em 07/12/2026 (saldo R$ 999,99).
 - **Entretec (Google):** a Entretec trabalha com backdrop (não negativar). Animador de festa não:
   "animador" e "animadores" estão na lista de negativas da conta desde 27/11. Também não aluga
