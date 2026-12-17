@@ -217,9 +217,10 @@ Douglas lê e decide um cliente de cada vez. Meta e Google do mesmo cliente fica
   Orçamento vai em centavos (`--daily-budget 2000` = R$ 20).
 - Google: `google-ads-ratos/scripts/update.py` (ler `google-ads-ratos/aprendizados.md` antes).
 - Anúncio de WhatsApp novo ou trocado (inclusive criativo novo em conjunto que já roda): seguir a
-  regra 9 de segurança da `meta-ads-ratos` (número dos anúncios antigos pelo `contas.yaml`, na
-  dúvida perguntar ao Douglas, número gravado no criativo, subir pausado e ele confere antes de
-  ativar). A prévia da API não prova o número. Incidentes: Fátima Criança e SDF Tietê.
+  regra 9 de segurança da `meta-ads-ratos` (o número fica no conjunto: garantir que o conjunto abre o
+  número do `contas.yaml`, provado no rastreio; risco só ao reaproveitar criativo de outro número ou
+  ao criar criativo novo pela API sem número num conjunto antigo, e só nesse caso sobe pausado e o
+  Douglas confere). A prévia da API não prova o número. Incidentes: Fátima Criança e SDF Tietê.
 - Depois de cada mudança, ler de volta o objeto e confirmar o valor novo. Anúncio ativado: ler
   `effective_status` e `issues_info` uns 60 s depois.
 - Quando o Douglas der uma decisão que vale para as próximas revisões ("sem escala por
