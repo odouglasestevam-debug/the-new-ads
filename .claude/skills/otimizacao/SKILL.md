@@ -5,7 +5,8 @@ description: >
   feita nos dias de otimização (segunda, quarta e sexta). Coleta as contas com gasto, compara os
   últimos 7 dias com os 7 anteriores, confere se as ações da revisão anterior funcionaram, propõe
   ações cliente por cliente, aplica só o que o Douglas aprovar, lança as tarefas no gestor, registra
-  tudo no histórico e no fim conclui as tarefas de otimização diária dos clientes. Use quando o Douglas disser "dia de otimização", "vamos otimizar as contas",
+  tudo no histórico e no fim conclui as tarefas de otimização diária dos clientes. Abre o relatório
+  lembrando as tarefas do Douglas na central de demandas que vencem hoje ou estão atrasadas. Use quando o Douglas disser "dia de otimização", "vamos otimizar as contas",
   "revisão das contas", "apanhado das contas", "revisão diária", "/otimizacao".
 ---
 
@@ -73,6 +74,26 @@ data passada: `--fim AAAA-MM-DD` nos três scripts.
    abrir as que citam o cliente). Exemplos que mudam a leitura: GRUA da Entretec tem custo por
    lead enganoso, teto mensal da Entretec manda no gasto, rastreio da Fisiolaser cai junto com
    o servidor, Londrina/Ibiporã do Confiança ficam em campanha própria.
+4. As tarefas do Douglas na central de demandas (gestor, conector `supabase-app`) que vencem
+   hoje ou estão atrasadas. Viram o lembrete do topo do relatório (passo 5) e ajudam a ler a
+   conta (ex.: tarefa aberta de rastreio explica campanha pausada):
+
+   ```sql
+   select v.situacao, v.dias_atraso, p.nome as cliente, v.projeto_nome, v.lista_nome,
+     v.titulo, v.prioridade, v.status_nome
+   from tarefas.tarefas_visao v
+   join tarefas.tarefa_responsaveis r on r.tarefa_id = v.id
+   left join tarefas.pastas p on p.id = v.pasta_id
+   where r.user_id = (select user_id from tarefas.usuarios where email = 'odouglasestevam@gmail.com')
+     and v.situacao in ('atrasada', 'vence_hoje')
+     and v.projeto_nome not in ('Modelos', 'Churn')
+     -- a recorrente de revisão sai daqui: ela se conclui sozinha no passo 9
+     and not (v.recorrencia is not null and (v.titulo ilike '%revis%' or v.titulo ilike '%otimiza%'))
+   order by v.dias_atraso desc, p.nome;
+   ```
+
+   `situacao` já vem calculada no fuso de São Paulo; não trocar por `current_date`, que é UTC e
+   vira o dia às 21h.
 
 ### 3. Rodar a análise e ler inteira
 
@@ -168,9 +189,28 @@ Douglas lê e decide um cliente de cada vez. Meta e Google do mesmo cliente fica
 
 1. Uma linha de abertura: quantos clientes, gasto da semana (Meta e Google), períodos comparados
    e "nada foi alterado ainda".
-2. Ordem dos clientes: primeiro quem tem problema que custa dinheiro hoje, depois quem pede ajuste
+2. Logo abaixo, o lembrete da central de demandas (consulta do passo 2), único bloco que atravessa
+   a carteira porque não é decisão de conta:
+
+   ```markdown
+   **Central de demandas:** 3 vencem hoje, 12 atrasadas
+   - **Arcan:** Reconectar o WhatsApp do Lucas na NeoGo (3 dias, alta) · Conferir a página nova do grupo de leilão (1 dia, alta)
+   - **Fisiolaser:** Resolver Stape, servidor de rastreio fora do ar (6 dias)
+   - **Bennu Print:** 4 hoje e 38 atrasadas (até 15 dias). Alta: Fazer track do site (hoje), Otimizar Google Meu Negócio (1 dia)
+   ```
+
+   - Uma linha por cliente (pasta), clientes com a tarefa mais atrasada primeiro; tarefa interna
+     da agência fica numa linha "Interno".
+   - Cada tarefa com o atraso em dias ou "hoje", e "alta"/"urgente" quando tiver.
+   - Cliente com mais de 4 tarefas: só a contagem e as de prioridade alta ou urgente (ou as 3 mais
+     atrasadas, se não houver), para o bloco não empurrar as contas para baixo.
+   - Nenhuma: "Central de demandas: nada vencendo hoje nem atrasado". Sem o conector: dizer isso
+     em uma linha e seguir.
+   - Tarefa que mexe na conta revisada (rastreio, criativo pedido, acesso) volta no bloco do
+     cliente, em "Depende de você" ou "Criativos", sem repetir o resto da lista.
+3. Ordem dos clientes: primeiro quem tem problema que custa dinheiro hoje, depois quem pede ajuste
    na semana, por último os estáveis. Numerar os blocos (1, 2, 3…).
-3. Cada bloco segue este molde:
+4. Cada bloco segue este molde:
 
    ```markdown
    ## 1. Fátima Criança: agir hoje
@@ -203,12 +243,12 @@ Douglas lê e decide um cliente de cada vez. Meta e Google do mesmo cliente fica
    - As letras das propostas seguem de um cliente para o outro (A, B no primeiro, C no segundo…),
      para o Douglas responder só com as letras.
    - Linha sem conteúdo some (sem "Depende de você: nada").
-4. Cliente estável sem nada a propor: bloco curto (título, semana, uma ou duas linhas de "Como
+5. Cliente estável sem nada a propor: bloco curto (título, semana, uma ou duas linhas de "Como
    está" e "Manter"). Todo cliente da carteira aparece, inclusive os sem gasto.
-5. Cliente ativo sem gasto com campanha ligada (ex.: Agari no Google) é problema e vai no bloco
+6. Cliente ativo sem gasto com campanha ligada (ex.: Agari no Google) é problema e vai no bloco
    dele, com o motivo que o Google ou a Meta mostram.
-6. Escalar só se `regras-vigentes.md` permitir, e dentro do bloco do cliente.
-7. Fechamento: índice de uma linha por letra (`A · Fátima Criança · pausar Criciúma`) e a
+7. Escalar só se `regras-vigentes.md` permitir, e dentro do bloco do cliente.
+8. Fechamento: índice de uma linha por letra (`A · Fátima Criança · pausar Criciúma`) e a
    pergunta "Quais aplico?".
 
 ### 6. Aplicar só o que foi aprovado
