@@ -38,6 +38,9 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   sem alvo; média 30d R$ 122,93 e custo do clique subindo de R$ 15 para R$ 26). Esperar alguns dias de ajuste antes de julgar.
   Desde 18/12 (Douglas): CPA desejado **R$ 180** (era R$ 130). Com R$ 130 o gasto caiu de ~R$ 400/dia para R$ 202 (17/12) e R$ 3
   até 11h de 18/12. Conferir se volta a gastar perto dos R$ 370 e o custo por conversão fica abaixo de R$ 180.
+  Desde 18/12 (Douglas: "quero"): JOGOS_NORMAL (23148024642) R$ 200 para **R$ 300**. Soma ativa **R$ 1.020**. Motivo: semana de
+  14 a 17/12 gastou R$ 4.615 contra R$ 6.309 e perdeu 48 a 69% das impressões por orçamento; sobra no limite da conta. Conferir se
+  a JOGOS segue perto de R$ 196 por conversão e se a semana cabe nos R$ 8.500.
 - **Entretec (Meta FEIRAS), 16/12/2026 (letra A aprovada):** Agrishow (AD08 a AD10) pausada nos dois conjuntos e AD04 CIOSP
   jogos pausado no aberto, sem cadastro. Verba de R$ 300 igual. A Agrishow (feira em 26/04) volta quando a CIOSP sair, em 12/01.
 - **Entretec (Google), termo "game" (Douglas, 14/12/2026):** não pausar "game para evento"; o caminho é anúncio relevante
