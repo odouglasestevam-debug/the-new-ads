@@ -8,21 +8,16 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Sem aumento de verba.** Não propor escala em nenhuma conta, nem quando o custo estiver
   estável e melhorando. Desde 19/11/2026: "Sem escala por enquanto, cliente não quer investir
   mais." A seção "Escalar" fica fora do relatório.
-- **Fabioli (Meta), 04/12/2026 (Douglas):** dezembro é data importante; escala aprovada em 04/12:
-  aberto R$ 26 (era R$ 20) e conjunto quente 00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO a R$ 10, ligado em
-  09/12 com AD20/AD14/AD17/AD16 (número 9829-1012 gravado) por ordem do Douglas. Em 09/12 o Douglas subiu o aberto para R$ 40
-  (confirmado em 11/12: "eu decidi subir a verba"), R$ 50/dia com o quente. Mais aumento só com nova aprovação dele.
-  Em 16/12 (letra E aprovada) o aberto voltou para **R$ 30** (conta de R$ 7,76 para R$ 12,17 por conversa depois da escala,
-  frequência 30d 4,5): total R$ 40/dia com o quente de R$ 10.
-  Ainda em 16/12, depois da revisão, o Douglas mandou voltar o aberto para **R$ 40** (lido de volta: 4000 centavos): R$ 50/dia
-  com o quente. Valor dele; não propor nova redução sem número novo que justifique.
+- **Fabioli (Meta), 21/12/2026 (Douglas: "a conta deve ficar em 35 reais total"):** aberto R$ 25 e quente
+  00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO R$ 10, total **R$ 35/dia**. Motivo: na planilha de vendas dela, com R$ 22/dia
+  (21/11 a 08/12) cada venda custou R$ 50 e com R$ 49/dia (09 a 20/12) R$ 147. Mais aumento só com nova aprovação dele.
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
-  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele. Em 09/12 a regra pausou o AD11 (R$ 20,20 por cadastro); em 11/12 o AD14 formatura nativo entrou na vaga (rodada 3: AD13 x AD14). Rodada 3 fechou sem vencedor em 14/12; rodada 4 no ar desde 14/12 às 15h16, aprovada pelo Douglas: AD15 casamento (conjunto 120251977141830774) x AD16 equipe (120251977165080774), os dois nas duas regras; artes em
+  AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele. Em 09/12 a regra pausou o AD11 (R$ 20,20 por cadastro); em 11/12 o AD14 formatura nativo entrou na vaga (rodada 3: AD13 x AD14). Rodada 3 fechou sem vencedor em 14/12; rodada 4 no ar desde 14/12 às 15h16, aprovada pelo Douglas: AD15 casamento (conjunto 120251977141830774) x AD16 equipe (120251977165080774), os dois nas duas regras; AD16 venceu e entrou na principal em 21/12 (120252079254700774), AD15 pausado pela regra em 19/12; artes em
   `clientes/agari-drinks/assets/anuncios-meta/rodada-4`. Duas regras automáticas pausam o conjunto: sem cadastro depois de
-  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 16,77 sobre R$ 12,90 da
-  principal em 30 dias, atualizado em 14/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
+  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 17,68 sobre R$ 13,60 da
+  principal em 30 dias, atualizado em 21/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
   × 1,3) e atualizar a regra 2179544266771516 se mudar mais de R$ 0,50. Quando a rodada fechar (os dois pausados ou com
   R$ 40+ gastos cada), ligar a próxima dupla; vencedor (custo ≤ principal) vai para a campanha principal.
 - **Entretec (Meta), 30/11/2026:** a verba da Meta é R$ 250/dia (Douglas). Distribuição desde 04/12:
@@ -41,8 +36,15 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   Desde 18/12 (Douglas: "quero"): JOGOS_NORMAL (23148024642) R$ 200 para **R$ 300**. Soma ativa **R$ 1.020**. Motivo: semana de
   14 a 17/12 gastou R$ 4.615 contra R$ 6.309 e perdeu 48 a 69% das impressões por orçamento; sobra no limite da conta. Conferir se
   a JOGOS segue perto de R$ 196 por conversão e se a semana cabe nos R$ 8.500.
+  Desde 21/12 (Douglas: "pode colocar 180"): EQUIPAMENTOS (23713665485) com CPA desejado de **R$ 180** (era sem alvo).
+- **Entretec (Google), recesso de fim de ano (reunião com a Jéssica em 21/12/2026):** comercial parado de 23 a 25/12, atende 28 a
+  30/12, volta em 04/01. O saldo do Google roda até acabar, **sem mexer em orçamento e sem pausar campanha**. Recarga de R$ 3.060
+  (3 dias de R$ 1.020) em 28/12, feita pela Kathelyn a pedido do Douglas. Sem saldo de 31/12 a 03/01 é o combinado, não é
+  problema. Investimento normal em 04/01. A Meta fica ligada direto, por causa da CIOSP.
 - **Entretec (Meta FEIRAS), 16/12/2026 (letra A aprovada):** Agrishow (AD08 a AD10) pausada nos dois conjuntos e AD04 CIOSP
   jogos pausado no aberto, sem cadastro. Verba de R$ 300 igual. A Agrishow (feira em 26/04) volta quando a CIOSP sair, em 12/01.
+  Desde 21/12 (letra A aprovada): os dois conjuntos sem Audience Network.
+  Em 21/12 às 9h36 o Douglas religou AD08 a AD10 no quente: decisão dele, não propor pausa sem número novo.
 - **Entretec (Google), termo "game" (Douglas, 14/12/2026):** não pausar "game para evento"; o caminho é anúncio relevante
   para o termo, com fotos reais de feiras. Liberado em 14/12 com ok dele: grupo GAMES_PARA_EVENTOS (203152940535) **ativo**, e só ele
   pode aparecer para "game"/"games". As negativas de frase saíram da campanha JOGOS e da lista Negativar 02 e foram recolocadas
@@ -55,7 +57,19 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Nada de premissa genérica de sazonalidade aqui.** Em 27/11/2026 o Douglas mandou apagar a
   premissa da Black (escrita pelo Claude, não por ele). Só entra neste arquivo o que ele decidiu.
 
+## Datas marcadas
+
+- **24/12/2026, 18h:** regra "NATAL 2026" pausa os anúncios de Natal da Fátima Criança (1736506721403884), Fátima Esportes
+  (2449680245774560), Fabioli (1903077991002327) e Chocolate da Zeza (1841499707128206). Ela repete toda quinta:
+  **apagar as 4 em 28/12** e tirar esta linha.
+- **04/01/2027:** religar a central do Grupo Confiança (abaixo).
+
 ## Contexto fixo por conta
+
+- **Grupo Confiança (Meta), fim de ano (Douglas, 21/12/2026):** até 04/01 rodam só a campanha de visitas ao perfil
+  (`BRANDING_DEZEMBRO_26_ABO_VISITAS_TRAFEGO_F`, 120250245055040046, R$ 10/dia), a de Londrina e as de vagas. VALIDADOS_E_TESTES
+  (120249179526730046) e CENTRAL (120246260468590046) pausadas: não religam sozinhas, religar em 04/01.
+- **SDF Anália (Google):** manter a campanha inteligente (24053651220). Pausa reprovada pelo Douglas em 21/12/2026.
 
 - **Vet&Pet (Google):** o telefone do hospital é (48) 99630-0202 (o mesmo do WhatsApp), usado na
   extensão de chamada desde 27/11.
@@ -71,14 +85,10 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   Em 08/12/2026 o AD05_C_01_VD_MOTO_OU_BIZ entrou no VALIDADOS (ad 120250059519840046) e foi pausado em 11/12
   por ordem do Douglas (R$ 45,02 para 2 conversas contra R$ 5,87 do AD02); os R$ 22 voltaram só para o AD02.
   se não achar, volta o AD01_VD_5_MOTIVOS (pausado pelo Douglas em 03/12).
-- **Grupo Confiança (Meta), teste de criativo (17/12/2026):** o VALIDADOS é o conjunto controle e o teste roda dentro dele,
-  pela ferramenta Teste de criativo da Meta (estudo 1064518380025261, R$ 10/dia dos R$ 44 do conjunto, até 31/12).
-  Rodada 1: AD04 Quando Chove (120250191112760046) x AD03 Proteção é Caro (120250191113820046), os mesmos criativos,
-  que foram pausados na SIMPLES; a SIMPLES (R$ 12) fica só com o Moto ou Biz. Total da conta R$ 72,42/dia, para o saldo durar até 12/01.
-  Não editar o VALIDADOS durante o teste (cada edição reinicia o aprendizado) nem julgar anúncio pelo custo próprio:
-  ler o conjunto inteiro 7 dias depois de uma entrada contra os 14 dias anteriores (custo por conversa e leads do rastreio).
-  O criativo fica se o custo do conjunto subir no máximo 15% com volume igual ou maior; senão sai uma vez, sem liga e desliga.
-  Rodada 2 de 01 a 12/01 (Moto ou Biz pode entrar). Fusão da SIMPLES no VALIDADOS se decide depois da rodada 1.
+- **Grupo Confiança (Meta), teste de criativo:** começou em 17/12/2026 (estudo 1064518380025261, dentro do VALIDADOS) e parou em
+  21/12 com a pausa da central, sem conclusão. Recomeçar em 04/01 com a mesma régua: ler o conjunto inteiro 7 dias depois de uma
+  entrada contra os 14 dias anteriores, pelo rastreio; o criativo fica se o custo subir no máximo 15% com volume igual ou maior.
+  Rodada 1 era AD04 Quando Chove (120250191112760046) x AD03 Proteção é Caro (120250191113820046).
 - **Fisiolaser (Meta):** recarga paga e confirmada na conta em 07/12/2026 (saldo R$ 999,99).
 - **Entretec (Google):** a Entretec trabalha com backdrop (não negativar). Animador de festa não:
   "animador" e "animadores" estão na lista de negativas da conta desde 27/11. Também não aluga
@@ -109,7 +119,7 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   pausada e a SITE_..._PURCHASE ficou sozinha com R$ 60. Não propor religar a de cadastro só
   para trocar criativo (mesmo sem a Festa especial ela saía 26% mais cara). A imagem "Festa
   especial" foi a pior nas duas campanhas: não reaproveitar.
-- **Entretec (Google):** não negativar nomes de concorrentes (decisão do Douglas, 25/11).
+- **Entretec (Google):** não negativar nomes de concorrentes (decisão do Douglas, 25/11) nem "agencia de eventos" (21/12).
 - **Entretec (Google):** existe lista de negativas da conta ligada a todas as campanhas
   ("account-level negative keywords list", sharedSet 11806268313). Termo fora do que a Entretec
   vende entra nela, não campanha por campanha (pedido do Douglas, 25/11).
