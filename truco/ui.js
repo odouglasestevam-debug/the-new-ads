@@ -30,7 +30,7 @@
   const CH = {
     voce: { nome: 'Você', skin: '#e3b07a', hair: '#3a2618', look: 'curto' },
     tiao: { nome: 'Tião', skin: '#b97a45', hair: '#24170f', look: 'bone', bigode: 1 },
-    lurdes: { nome: 'Dona Lurdes', skin: '#f0c99a', hair: '#b9b3ab', look: 'coque', oculos: 1 },
+    lurdes: { nome: 'Dona Lurdes', curto: 'Lurdes', skin: '#f0c99a', hair: '#b9b3ab', look: 'coque', oculos: 1 },
     chico: { nome: 'Chico', skin: '#7a4a26', hair: '#15100c', look: 'careca', barba: 1 }
   };
   const charOf = p => {
@@ -39,6 +39,7 @@
     return [CH.voce, CH.lurdes, CH.tiao, CH.chico][p];
   };
   const nome = p => charOf(p).nome;
+  const curto = p => charOf(p).curto || charOf(p).nome;
   const posOf = p => S.match.n === 2 ? (p === 0 ? 'bottom' : 'top') : ['bottom', 'right', 'top', 'left'][p];
 
   function face(ch, ex) {
@@ -453,7 +454,6 @@
     let html = btn('b-truco', (V.calls[h.step] || 'Doze') + '!', mine && o.raise, 'truco' + (hot ? ' hot' : ''));
     html += btn('b-cober', 'Coberta', mine && o.cover, 'tog', `aria-pressed="${ui.cover}"`);
     if (m.n === 4) html += btn('b-sinal', 'Sinal', !h.over && h.special !== 'ferro' && h.hands[0].length > 0 && !ui.modal, '');
-    if (coach === 'narrar' || coach === 'dicas') html += btn('b-dica', 'Dica', mine && h.special !== 'ferro', '');
     html += btn('b-cont', 'Contador', true, 'tog only-d', `aria-pressed="${ui.counter}"`);
     html += btn('b-mais', 'Mais', true, 'only-m', 'aria-haspopup="dialog"');
     $('acoes').innerHTML = html;
@@ -474,8 +474,11 @@
     const adv = ui.advice && ui.advice.key === decisionKey() && ui.advice.kind === 'play' ? ui.advice : null;
     if (adv) html += `<div class="advice"><b>${esc(adv.head)}</b>${adv.raise ? `<p class="hot">${esc(adv.raise)}</p>` : ''}<p class="why">${esc(adv.text)}</p></div>`;
     else {
+      const m = S.match, h = m.hand, a = !h.over ? T.actor(m) : null;
+      const mine = !ui.busy && !ui.modal && !ui.showTrick && a && a.kind === 'play' && a.p === 0;
+      const canTip = mine && (S.settings.coach === 'dicas' || S.settings.coach === 'narrar') && h.special !== 'ferro';
       const last = S.log[S.log.length - 1];
-      if (last) html += `<p class="last k-${last.k}">${esc(last.t)}</p>`;
+      html += `<div class="tip-row"><p class="last k-${last ? last.k : 'sys'}">${last ? esc(last.t) : ''}</p>${canTip ? '<button id="b-dica" class="ghost sm">Dica</button>' : ''}</div>`;
     }
     $('tip').innerHTML = html;
     $('log').innerHTML = S.log.slice(-80).reverse().map(l => `<li class="k-${l.k}">${esc(l.t)}</li>`).join('');
@@ -552,7 +555,7 @@
     const m = S.match, h = m.hand, r = h.result;
     if (!r) return;
     const title = r.win === -1 ? 'Empate: ninguém marca' : `${r.win === 0 ? 'Vocês levaram' : 'Eles levaram'} ${pts(r.pts)}`;
-    const tricks = h.tricks.map((t, i) => `<li><span class="rn">${ord(i)}</span><span class="cs">${t.cards.map(x => `<span class="pc">${x.covered ? cardHTML(null, { back: true, cls: 'mini' }) : cardHTML(x.card, { cls: 'mini', h })}<small>${esc(nome(x.p))}</small></span>`).join('')}</span><b class="${t.win === -1 ? 'emp' : t.win === 0 ? 'nos' : 'eles'}">${t.win === -1 ? 'empate' : t.win === 0 ? 'nós' : 'eles'}</b></li>`).join('');
+    const tricks = h.tricks.map((t, i) => `<li><span class="rn">${ord(i)}</span><span class="cs">${t.cards.map(x => `<span class="pc">${x.covered ? cardHTML(null, { back: true, cls: 'mini' }) : cardHTML(x.card, { cls: 'mini', h })}<small>${esc(curto(x.p))}</small></span>`).join('')}</span><b class="${t.win === -1 ? 'emp' : t.win === 0 ? 'nos' : 'eles'}">${t.win === -1 ? 'empate' : t.win === 0 ? 'nós' : 'eles'}</b></li>`).join('');
     let rev = '';
     if (S.settings.coach !== 'off' && h.special !== 'ferro') {
       rev = S.review.length
@@ -601,11 +604,13 @@
       if (b.id === 'b-truco') doAct(0, { type: 'raise' });
       else if (b.id === 'b-cober') { ui.cover = !ui.cover; render(); }
       else if (b.id === 'b-sinal') openSignal();
-      else if (b.id === 'b-dica') showAdvice();
       else if (b.id === 'b-cont') { ui.counter = !ui.counter; render(); }
       else if (b.id === 'b-mais') openMais();
     });
-    $('tip').addEventListener('click', () => { ui.logOpen = !ui.logOpen; render(); });
+    $('tip').addEventListener('click', e => {
+      if (e.target.closest('#b-dica')) { e.target.closest('#b-dica').textContent = 'Calculando…'; showAdvice(); return; }
+      ui.logOpen = !ui.logOpen; render();
+    });
     $('b-nova').addEventListener('click', openSetup);
     $('modal').addEventListener('click', e => {
       const sg = e.target.closest('[data-sig]');
@@ -786,7 +791,7 @@
       else if (roll < 0.55) { const mc = deck.find(c => T.isManilha(c, h)); if (mc) a = mc; if (Math.random() < 0.4) { const m2 = deck.find(c => T.isManilha(c, h) && c !== a); if (m2) b = m2; } }
       if (Math.random() < 0.5) { const x = a; a = b; b = x; }
       const j = T.judge([{ p: 0, card: a }, { p: 1, card: b }], h);
-      const tr = trickReasonQuiz(j, a, b, h);
+      const tr = cap(trickReasonQuiz(j, a, b, h));
       return {
         html: `<div class="qcards"><div><small>Vira</small>${cardHTML(vira, { cls: 'mid' })}</div><div><small>Você</small>${cardHTML(a, { cls: 'mid' })}</div><div><small>Chico</small>${cardHTML(b, { cls: 'mid' })}</div></div><p>Quem ganha a rodada?</p>`,
         ops: [{ l: 'Você', ok: j.win === 0 }, { l: 'Chico', ok: j.win === 1 }, { l: 'Empate', ok: j.win === -1 }],
@@ -883,9 +888,10 @@
     for (const x of VIEWS) $('v-' + x).hidden = x !== v;
     document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + v));
     document.body.dataset.view = v;
+    document.querySelector('main').scrollTop = 0;
     if (C.levels[v]) renderLevel(v);
     if (v === 'mesa') step();
-    else { clearTimeout(ui.busy); ui.busy = null; ui.showTrick = null; }
+    else { clearTimeout(ui.busy); ui.busy = null; ui.showTrick = null; closeModal(); }
   }
 
   function snapshot() { return { settings: S.settings, match: S.match, log: S.log.slice(-80), review: S.review }; }
