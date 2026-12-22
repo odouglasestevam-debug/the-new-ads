@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truco de boteco</title>
+<meta name="claude:search" content="Jogo de truco brasileiro no navegador, paulista e mineiro, em dupla ou mano a mano contra bots de três níveis. Tem aulas de iniciante, intermediário e avançado, exercícios, desafios comentados e um treinador que explica cada jogada. Visual de mesa de madeira de boteco com placar de giz e personagens que fazem sinais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#mesa">Truco <span>de boteco</span></a>
+  <nav id="nav" class="scroll" aria-label="Seções">
+    <a href="#mesa">Mesa</a>
+    <a href="#iniciante">Iniciante</a>
+    <a href="#intermediario">Intermediário</a>
+    <a href="#avancado">Avançado</a>
+    <a href="#regras">Regras</a>
+  </nav>
+</header>
+
+<main>
+  <section id="v-mesa" class="view" aria-label="Mesa de jogo">
+    <div class="bar">
+      <div id="placar" class="placar" aria-live="polite"></div>
+      <div class="bar-r">
+        <p id="info" class="info"></p>
+        <button id="b-nova" class="ghost sm">Nova partida</button>
+      </div>
+    </div>
+    <div id="mesa" class="mesa"></div>
+    <div id="mao" class="mao" aria-label="Suas cartas"></div>
+    <div id="acoes" class="acoes"></div>
+    <aside id="coach" class="coach">
+      <div id="tip" class="tip" aria-live="polite"></div>
+      <ol id="log" class="log" aria-label="Histórico da partida"></ol>
+    </aside>
+  </section>
+
+  <section id="v-iniciante" class="view learn" hidden></section>
+  <section id="v-intermediario" class="view learn" hidden></section>
+  <section id="v-avancado" class="view learn" hidden></section>
+
+  <section id="v-regras" class="view rules" hidden>
+    <div class="lv-head"><div class="wrap"><div>
+      <h1>Regras do truco</h1>
+      <p>Tudo que vale na mesa deste jogo, nas duas variantes mais jogadas no Brasil. Onde as mesas divergem, está anotado no fim.</p>
+    </div></div></div>
+    <div class="wrap rules-body">
+      <article class="paper">
+        <h2>Paulista e mineiro lado a lado</h2>
+        <div class="scroll">
+          <table class="cmp">
+            <thead><tr><th></th><th>Paulista</th><th>Mineiro</th></tr></thead>
+            <tbody>
+              <tr><td>Baralho</td><td>40 cartas, sem 8, 9, 10 e coringas</td><td>O mesmo</td></tr>
+              <tr><td>Manilhas</td><td>Mudam a cada mão: o posto acima da vira</td><td>Fixas: 4♣, 7♥, A♠, 7♦</td></tr>
+              <tr><td>Mão vale</td><td>1 ponto</td><td>2 pontos</td></tr>
+              <tr><td>Aumentos</td><td>Truco 3, seis 6, nove 9, doze 12</td><td>Truco 4, seis 6, dez 10, doze 12</td></tr>
+              <tr><td>Mão especial</td><td>Mão de onze: vale 3, correr dá 1</td><td>Mão de dez: vale 4, correr dá 2</td></tr>
+              <tr><td>Mão de ferro</td><td>11 a 11</td><td>10 a 10</td></tr>
+              <tr><td>Depois de empate, abre</td><td>Quem abriu a rodada empatada</td><td>Quem jogou primeiro a carta que empatou</td></tr>
+              <tr><td>Partida</td><td>12 pontos</td><td>12 pontos</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Força das cartas</h2>
+        <p>Da mais fraca pra mais forte: 4, 5, 6, 7, dama (Q), valete (J), rei (K), ás, 2, 3. Fora das manilhas o naipe não conta, e cartas do mesmo posto empatam.</p>
+        <p><b>Paulista:</b> depois de dar 3 cartas a cada um, quem deu vira a carta seguinte (a vira). As manilhas são as quatro cartas do posto seguinte ao da vira. Depois do 3 a ordem volta pro 4. Entre manilhas o naipe decide: paus (o zap), copas, espadas, ouros.</p>
+        <p><b>Mineiro:</b> não tem vira. As manilhas são sempre o zap (4♣), o sete copas (7♥), a espadilha (A♠) e o pica-fumo (7♦), nessa ordem. Os outros 4, 7 e ases valem como cartas comuns.</p>
+
+        <h2>Distribuição e ordem</h2>
+        <p>Joga-se em duplas (parceiros de frente) ou mano a mano. Quem dá as cartas é o pé. O jogador à direita dele é o mão: recebe primeiro e abre a primeira rodada. O jogo corre no sentido anti-horário e quem dá passa pra direita a cada mão.</p>
+
+        <h2>Rodadas e empates</h2>
+        <p>Cada mão tem até 3 rodadas e ganha quem fizer 2. Quem ganha uma rodada abre a próxima. Quando as cartas mais fortes são do mesmo posto e de lados diferentes, a rodada empata:</p>
+        <ul>
+          <li>Empatou a primeira: quem ganhar a segunda leva a mão. Se a segunda também empatar, a terceira decide.</li>
+          <li>Empatou a segunda ou a terceira: leva quem ganhou a primeira.</li>
+          <li>Três empates: ninguém marca.</li>
+          <li>Duas cartas iguais da mesma dupla não empatam: a rodada é da dupla.</li>
+        </ul>
+
+        <h2>Truco e aumentos</h2>
+        <p>Na sua vez, antes de jogar a carta, você pode pedir truco. O outro lado aceita, corre ou aumenta. Os aumentos alternam entre as duplas: quem pediu não pode aumentar em seguida. Quem corre entrega o valor de antes do último pedido. Em dupla, qualquer um dos dois responde e vale a primeira resposta.</p>
+        <p>Não pode aumentar quem, com o valor atual da mão, já ganharia a partida.</p>
+
+        <h2>Carta coberta</h2>
+        <p>A partir da segunda rodada dá pra jogar uma carta virada pra baixo. Ela não vale nada e perde pra qualquer carta aberta. Na primeira rodada é proibido.</p>
+
+        <h2>Mão de onze (ou de dez)</h2>
+        <p>Quando só uma dupla chega a 11 (no mineiro, 10), os parceiros dela olham as cartas um do outro e decidem se jogam ou correm. Jogando, a mão vale 3 (mineiro, 4) e ninguém pode pedir truco. Correndo, o adversário leva 1 (mineiro, 2).</p>
+
+        <h2>Mão de ferro</h2>
+        <p>Com as duas duplas em 11 (mineiro, 10), ninguém olha as cartas: cada um vira uma carta às cegas na sua vez. Sem truco. Quem ganhar leva a partida. Se empatar, joga outra.</p>
+
+        <h2>Sinais e conversa</h2>
+        <p>É proibido falar quais cartas você tem. Parceiros combinam sinais de rosto (piscar pro zap, sobrancelha pra copas e assim por diante) e podem falar de forma vaga sobre a força da mão e sobre aceitar ou aumentar. Os adversários podem ver o sinal, e muita gente faz sinal falso.</p>
+
+        <h2>Onde as mesas divergem</h2>
+        <ul>
+          <li>Três empates: aqui ninguém marca. Algumas mesas dão o ponto pra dupla que deu as cartas.</li>
+          <li>Truco na mão de onze: aqui o botão fica bloqueado. Em mesa de verdade a punição varia de 3 pontos até a partida inteira.</li>
+          <li>Mineiro: aqui a contagem é de 2 em 2 (2, 4, 6, 10, 12). Há mesas que contam de 1 em 1 (1, 3, 6, 9, 12) com mão de onze.</li>
+          <li>Algumas mesas deixam a dupla olhar as cartas uma da outra antes de responder ao truco. Aqui não: vale o sinal e a conversa vaga.</li>
+          <li>No mineiro tradicional, o mão pode passar ou queimar cartas antes de jogar. Aqui todos jogam as 3 cartas recebidas.</li>
+          <li>Truco gaúcho (com envido e flor, baralho espanhol) é outro jogo e não está incluído.</li>
+        </ul>
+      </article>
+
+      <aside class="paper gloss">
+        <h2>Glossário</h2>
+        <dl>
+          <dt>Mão</dt><dd>O jogador à direita de quem deu, que abre a primeira rodada. Também é cada distribuição de 3 cartas.</dd>
+          <dt>Pé</dt><dd>Quem deu as cartas. Joga por último na primeira rodada.</dd>
+          <dt>Vira</dt><dd>A carta virada depois da distribuição, que define a manilha (paulista).</dd>
+          <dt>Manilha</dt><dd>As quatro cartas mais fortes da mão.</dd>
+          <dt>Zap</dt><dd>A manilha de paus, a carta mais forte do jogo.</dd>
+          <dt>Rodada</dt><dd>Cada disputa de uma carta por jogador. Também chamada de vaza.</dd>
+          <dt>Tento</dt><dd>Ponto.</dd>
+          <dt>Cai, vem</dt><dd>Jeitos de aceitar o truco.</dd>
+          <dt>Correr</dt><dd>Desistir da aposta e entregar o valor anterior.</dd>
+          <dt>Coberta</dt><dd>Carta jogada virada pra baixo, sem valor.</dd>
+          <dt>Baralho sujo</dt><dd>O baralho de 40 cartas usado no truco.</dd>
+          <dt>Sinal</dt><dd>Gesto combinado com o parceiro pra mostrar as cartas.</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden></div>
+
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="content.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
