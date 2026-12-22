@@ -95,7 +95,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   background:radial-gradient(ellipse at 50% 38%,rgba(255,214,150,.24),transparent 62%),
     repeating-linear-gradient(91deg,var(--w1) 0 13px,var(--w2) 13px 21px,var(--w3) 21px 30px,var(--w4) 30px 43px);
   box-shadow:inset 0 0 0 7px #4a2a16,inset 0 0 0 9px #8a5a36,inset 0 0 56px rgba(0,0,0,.5),0 16px 34px rgba(40,20,8,.3)}
-.mesa.n2{grid-template-areas:". top ." ". centro ." "me centro ."}
+.mesa.n2{--tw:clamp(58px,16vw,92px);grid-template-areas:". top ." ". centro ." "me centro ."}
 .s-top{grid-area:top}.s-left{grid-area:left}.s-right{grid-area:right}.s-bottom{grid-area:me;align-self:end;flex-direction:column;gap:2px;text-align:center}
 .seat{position:relative;display:flex;align-items:center;gap:8px;color:#fbf2e6}
 .s-left,.s-right{flex-direction:column;gap:4px;text-align:center}
