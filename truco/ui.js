@@ -416,7 +416,7 @@
       }
       c += `<div class="slot slot-${posOf(p)}">${inner}</div>`;
     }
-    if (V.vira) c += `<div class="vira"><span class="deck"></span>${cardHTML(h.vira, { cls: 'tc vc', h })}<span class="cap">vira · manilha ${esc(rankLabel(h.manRank))}</span></div>`;
+    if (V.vira) c += `<div class="vira"><span class="deck"></span>${cardHTML(h.vira, { cls: 'tc vc', h })}<span class="cap">manilha: ${h.manRank}</span></div>`;
     else c += `<div class="vira mineiro"><span class="cap">manilhas fixas</span><span class="fix">${T.manilhaCards(h).map(x => chip(x)).join('')}</span></div>`;
     if (res) {
       const lbl = res.win === -1 ? 'Empate' : res.win === 0 ? 'Nossa!' : 'Deles';
@@ -454,8 +454,8 @@
     html += btn('b-cober', 'Coberta', mine && o.cover, 'tog', `aria-pressed="${ui.cover}"`);
     if (m.n === 4) html += btn('b-sinal', 'Sinal', !h.over && h.special !== 'ferro' && h.hands[0].length > 0 && !ui.modal, '');
     if (coach === 'narrar' || coach === 'dicas') html += btn('b-dica', 'Dica', mine && h.special !== 'ferro', '');
-    html += btn('b-cont', 'Contador', true, 'tog', `aria-pressed="${ui.counter}"`);
-    html += btn('b-log', 'Histórico', true, 'tog only-m', `aria-pressed="${ui.logOpen}"`);
+    html += btn('b-cont', 'Contador', true, 'tog only-d', `aria-pressed="${ui.counter}"`);
+    html += btn('b-mais', 'Mais', true, 'only-m', 'aria-haspopup="dialog"');
     $('acoes').innerHTML = html;
   }
 
@@ -472,7 +472,7 @@
     let html = '';
     if (ui.counter) html += counterHTML();
     const adv = ui.advice && ui.advice.key === decisionKey() && ui.advice.kind === 'play' ? ui.advice : null;
-    if (adv) html += `<div class="advice"><b>Treinador</b><p>${esc(adv.text)}</p>${adv.raise ? `<p class="hot">${esc(adv.raise)}</p>` : ''}</div>`;
+    if (adv) html += `<div class="advice"><b>${esc(adv.head)}</b>${adv.raise ? `<p class="hot">${esc(adv.raise)}</p>` : ''}<p class="why">${esc(adv.text)}</p></div>`;
     else {
       const last = S.log[S.log.length - 1];
       if (last) html += `<p class="last k-${last.k}">${esc(last.t)}</p>`;
@@ -537,6 +537,16 @@
       <div class="row-btn"><button data-a="close" class="ghost">Cancelar</button></div>`);
   }
 
+  function openMais() {
+    openModal('mais', `<h2>Partida</h2><p class="small">${esc($('info').textContent)}</p>
+      <div class="row-btn col">
+        <button data-a="m-cont" class="ghost">${ui.counter ? 'Esconder' : 'Mostrar'} o contador de cartas</button>
+        <button data-a="m-log" class="ghost">${ui.logOpen ? 'Esconder' : 'Mostrar'} o histórico</button>
+        <button data-a="setup" class="ok">Nova partida</button>
+        <button data-a="close" class="ghost">Fechar</button>
+      </div>`);
+  }
+
   function openSummary() {
     if (ui.modal) return;
     const m = S.match, h = m.hand, r = h.result;
@@ -593,8 +603,9 @@
       else if (b.id === 'b-sinal') openSignal();
       else if (b.id === 'b-dica') showAdvice();
       else if (b.id === 'b-cont') { ui.counter = !ui.counter; render(); }
-      else if (b.id === 'b-log') { ui.logOpen = !ui.logOpen; render(); }
+      else if (b.id === 'b-mais') openMais();
     });
+    $('tip').addEventListener('click', () => { ui.logOpen = !ui.logOpen; render(); });
     $('b-nova').addEventListener('click', openSetup);
     $('modal').addEventListener('click', e => {
       const sg = e.target.closest('[data-sig]');
@@ -616,6 +627,8 @@
       if (a === 'next') { closeModal(); T.nextHand(S.match); beginHand(); step(); return; }
       if (a === 'again') { newGame(); step(); return; }
       if (a === 'setup') { closeModal(); openSetup(); return; }
+      if (a === 'm-cont') { ui.counter = !ui.counter; closeModal(); step(); return; }
+      if (a === 'm-log') { ui.logOpen = !ui.logOpen; closeModal(); step(); return; }
       const map = { accept: { type: 'accept' }, run: { type: 'run' }, raise: { type: 'raise' }, 'sp-play': { type: 'special', play: true }, 'sp-run': { type: 'special', play: false } };
       if (map[a]) { closeModal(); doAct(0, map[a]); }
     });
@@ -654,7 +667,7 @@
     else body = `<div class="widget" data-w="${it.w}"></div>`;
     const prev = items[idx - 1], next = items[idx + 1];
     el.innerHTML = `<div class="lv-head"><div class="wrap"><div><h1>${esc(L.titulo)}</h1><p>${esc(L.intro)}</p></div>
-      <div class="lv-prog"><div class="bar"><i style="width:${Math.round(n / items.length * 100)}%"></i></div><span>${n} de ${items.length} concluídas</span>
+      <div class="lv-prog"><div class="pbar"><i style="width:${Math.round(n / items.length * 100)}%"></i></div><span>${n} de ${items.length} concluídas</span>
       <button class="ok" data-practice="${level}">Praticar na mesa</button><small>${esc(L.praticaTxt)}</small></div></div></div>
       <div class="lv-body wrap"><nav class="chalk" aria-label="Aulas"><b>Aulas</b><ol>${menu}</ol></nav>
       <article class="paper"><p class="crumb">${idx + 1} de ${items.length}</p><h2>${esc(it.t)}</h2>${body}

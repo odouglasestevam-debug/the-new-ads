@@ -371,7 +371,9 @@
         why = `Dá pra ganhar de ${nm(top, h)}, mas compensa mais guardar suas cartas boas pras próximas rodadas.`;
       }
     }
-    return `${why} Jogando ${label(best, h)}, você ganha a mão em ${pct(best.w)} das simulações.`;
+    if (best.w <= 0.01) why = 'Essa mão já está perdida. ' + (cover ? 'Entregue a mais fraca coberta, pra não mostrar nada ao adversário.' : 'Entregue a mais fraca.');
+    else if (best.w >= 0.99) why = 'A mão já está garantida. ' + why;
+    return why;
   }
 
   function coach(m, p, N, rnd) {
@@ -408,7 +410,7 @@
     }
     // vez de jogar
     const ev = evaluatePlays(m, p, info, N, rnd);
-    const out = { kind: 'play', options: ev, best: ev[0], text: explainPlay(m, p, ev) };
+    const out = { kind: 'play', options: ev, best: ev[0], head: `Sugestão: ${label(ev[0], h)}. Chance de levar a mão: ${pct(ev[0].w)}.`, text: explainPlay(m, p, ev) };
     if (canRaise(m, p)) {
       const e = evaluate(m, p, info, Math.round(N / 2), rnd);
       out.raiseW = e.w;

@@ -30,9 +30,10 @@ button{font:inherit;color:inherit}
 header.top{flex:none;display:flex;align-items:center;gap:clamp(10px,3vw,28px);min-height:54px;
   padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
   background:linear-gradient(#4b2c19,#36200f);box-shadow:0 3px 0 #24140a;color:#f6ecdf}
-.logo{font:400 23px/1 'Alfa Slab One',Georgia,serif;color:#fff7ea;text-decoration:none;white-space:nowrap}
+.logo{flex:none;font:400 23px/1 'Alfa Slab One',Georgia,serif;color:#fff7ea;text-decoration:none;white-space:nowrap}
+@media(max-width:460px){.logo span{display:none}}
 .logo span{color:#ff8a70;font-size:.72em}
-#nav{display:flex;gap:2px;scrollbar-width:none}
+#nav{flex:1;display:flex;gap:2px;scrollbar-width:none}
 #nav::-webkit-scrollbar{display:none}
 #nav a{flex:none;color:#f0e2d0;text-decoration:none;font-weight:600;padding:15px 10px 12px;border-bottom:3px solid transparent}
 #nav a.on{color:#fff;border-color:var(--red)}
@@ -49,16 +50,17 @@ main{flex:1;min-height:0;overflow:auto}
 button:disabled{opacity:.42;cursor:not-allowed}
 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .row-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.row-btn.col{flex-direction:column;align-items:stretch}
 .small{font-size:14px;color:var(--soft)}
 .big{font:400 40px/1 'Alfa Slab One',Georgia,serif;margin:6px 0}
 
 /* mesa: layout */
-#v-mesa{height:100%;min-height:640px;max-width:1280px;margin:0 auto;display:grid;gap:8px;
+#v-mesa{min-height:100%;max-width:1280px;margin:0 auto;display:grid;gap:8px;
   grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(240px,1fr) auto auto auto;
   grid-template-areas:"bar" "mesa" "coach" "mao" "acoes";
   padding:8px max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 @media(min-width:980px){
-  #v-mesa{grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr) auto auto;
+  #v-mesa{height:100%;min-height:600px;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr) auto auto;
     grid-template-areas:"bar coach" "mesa coach" "mao coach" "acoes coach";gap:10px 16px;padding-top:12px}
 }
 
@@ -76,7 +78,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .tally{height:24px;flex:none}
 .bar-r{display:flex;align-items:center;gap:10px;justify-content:space-between;flex:1 1 220px}
 .info{margin:0;font-size:13px;color:var(--soft);line-height:1.3}
-@media(max-width:520px){.tally{display:none}.placar .lbl{font-size:17px}}
+@media(max-width:520px){.tally,.rod .lbl{display:none}.placar .lbl{font-size:17px}}
+@media(max-width:600px){.bar-r{display:none}.mesa{padding:8px 6px}}
 .pips3{display:inline-flex;gap:4px}
 .pip{width:18px;height:18px;border-radius:50%;border:2px solid #f1eee499;display:inline-grid;place-items:center;font:800 13px/1 Figtree,sans-serif;font-style:normal}
 .pip.nos{background:#ffd54a;border-color:#ffd54a;color:#3a2c00}
@@ -88,17 +91,17 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 /* mesa de madeira */
 .mesa{grid-area:mesa;--tw:clamp(46px,11.5vw,78px);position:relative;border-radius:26px;padding:10px;min-height:0;
   display:grid;grid-template-columns:minmax(60px,auto) minmax(0,1fr) minmax(60px,auto);grid-template-rows:auto minmax(0,1fr) auto;
-  grid-template-areas:". top ." "left centro right" ". bottom .";align-items:center;justify-items:center;gap:4px;
+  grid-template-areas:". top ." "left centro right" "me centro .";align-items:center;justify-items:center;gap:4px;
   background:radial-gradient(ellipse at 50% 38%,rgba(255,214,150,.24),transparent 62%),
     repeating-linear-gradient(91deg,var(--w1) 0 13px,var(--w2) 13px 21px,var(--w3) 21px 30px,var(--w4) 30px 43px);
   box-shadow:inset 0 0 0 7px #4a2a16,inset 0 0 0 9px #8a5a36,inset 0 0 56px rgba(0,0,0,.5),0 16px 34px rgba(40,20,8,.3)}
-.mesa.n2{grid-template-areas:". top ." ". centro ." ". bottom ."}
-.s-top{grid-area:top}.s-left{grid-area:left}.s-right{grid-area:right}.s-bottom{grid-area:bottom;justify-self:start;margin-left:8px}
+.mesa.n2{grid-template-areas:". top ." ". centro ." "me centro ."}
+.s-top{grid-area:top}.s-left{grid-area:left}.s-right{grid-area:right}.s-bottom{grid-area:me;align-self:end;flex-direction:column;gap:2px;text-align:center}
 .seat{position:relative;display:flex;align-items:center;gap:8px;color:#fbf2e6}
 .s-left,.s-right{flex-direction:column;gap:4px;text-align:center}
-.av{--ring:#ffd54a;width:52px;height:52px;border-radius:50%;background:#f3e6d2;display:grid;place-items:center;overflow:hidden;flex:none;
+.av{--ring:#ffd54a;position:relative;display:block;width:52px;height:52px;border-radius:50%;background:#f3e6d2;overflow:hidden;flex:none;
   box-shadow:0 0 0 3px var(--ring),0 4px 10px rgba(0,0,0,.4)}
-.av svg{width:100%;height:100%;display:block}
+.av svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .t1 .av{--ring:#ff9fb3}
 .turn .av{box-shadow:0 0 0 4px var(--ring),0 0 0 10px rgba(255,213,74,.28),0 4px 10px rgba(0,0,0,.4);animation:pulse 1.2s ease-in-out infinite}
 .t1.turn .av{box-shadow:0 0 0 4px var(--ring),0 0 0 10px rgba(255,159,179,.3),0 4px 10px rgba(0,0,0,.4)}
@@ -124,7 +127,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .slot{display:grid;place-items:center;min-width:var(--tw);min-height:calc(var(--tw) * 1.4)}
 .slot-top{grid-area:1/2}.slot-left{grid-area:2/1;justify-self:end}.slot-right{grid-area:2/3;justify-self:start}.slot-bottom{grid-area:3/2}
 .centro.n2 .vira{grid-area:2/1/3/4}
-.vira{grid-area:2/2;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px}
+.vira{grid-area:2/2;min-width:max-content;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px}
 .vira .deck{position:absolute;top:0;left:50%;width:calc(var(--tw) * .8);aspect-ratio:5/7;border-radius:6px;translate:-30% 2px;rotate:12deg;
   border:3px solid #fffdf7;background:repeating-linear-gradient(45deg,#b8291c 0 4px,#d23e2e 4px 8px);box-shadow:0 3px 8px rgba(0,0,0,.4)}
 .vira .vc{--cw:calc(var(--tw) * .8);rotate:-7deg}
@@ -180,14 +183,18 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .acoes .truco{border-color:#a8241a;background:var(--red);color:#fff;padding:0 22px}
 .acoes .truco.hot{animation:pulse 1s ease-in-out infinite}
 .tog[aria-pressed=true]{background:var(--ink) !important;color:var(--paper) !important;border-color:var(--ink) !important}
-@media(min-width:980px){.only-m{display:none}}
+.acoes button{display:inline-flex;align-items:center;justify-content:center}
+.acoes .only-d{display:none}
+@media(min-width:980px){.acoes .only-d{display:inline-flex}.acoes .only-m{display:none}}
 
 /* treinador e histórico */
-.coach{grid-area:coach;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 0 var(--line)}
+.coach{grid-area:coach;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 0 var(--line)}
 .tip p{margin:0}
+.tip{cursor:pointer}
 .tip .last{font-size:15px}
+@media(max-width:979px){.coach:not(.open) .why,.coach:not(.open) .last{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .advice{background:var(--note);border-radius:10px;padding:10px 12px}
-.advice b{font-size:14px}
+.advice b{font-size:15px;display:block}
 .advice p{font-size:15px}
 .advice .hot{margin-top:6px;font-weight:800;color:var(--red)}
 .counter{background:var(--paper2);border-radius:10px;padding:8px 10px;font-size:14px}
@@ -200,7 +207,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .coach.open .log{display:block;max-height:32vh}
 .log li{padding:6px 0;border-top:1px solid var(--line)}
 .k-narr{color:var(--soft)}.k-bet,.k-hand{font-weight:800}.k-sinal{color:var(--pink-ink)}.k-talk{font-style:italic}
-@media(min-width:980px){.coach{overflow:hidden}.log{display:block;flex:1;min-height:0}}
+@media(min-width:980px){.coach{overflow:hidden;min-height:0}.log{display:block;flex:1;min-height:0}}
 
 /* janelas */
 .modal{position:fixed;inset:0;z-index:40;background:rgba(24,14,6,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
@@ -252,8 +259,8 @@ b.nos{color:var(--gold-ink)}b.eles{color:var(--pink-ink)}b.emp{color:var(--soft)
 .lv-head h1{font:400 clamp(36px,6vw,52px)/1.05 'Alfa Slab One',Georgia,serif;margin:0 0 8px}
 .lv-head p{margin:0;max-width:60ch;font-size:17px}
 .lv-prog{display:grid;gap:8px;min-width:min(100%,280px)}
-.lv-prog .bar{height:10px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden;display:block}
-.lv-prog .bar i{display:block;height:100%;background:#ffd54a}
+.lv-prog .pbar{height:10px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden;display:block}
+.lv-prog .pbar i{display:block;height:100%;background:#ffd54a}
 .lv-prog span{font-weight:600}
 .lv-prog small{font-size:14px;opacity:.9;max-width:34ch}
 .lv-head .ok{background:#fff6ea;color:#2a180b}
