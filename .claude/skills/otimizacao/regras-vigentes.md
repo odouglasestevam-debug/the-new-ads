@@ -3,6 +3,14 @@
 Decisões do Douglas que valem para toda revisão até ele mudar. Cada regra tem data e origem.
 Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o passado).
 
+## Ritmo
+
+- **Recesso de fim de ano, 23/12/2026 a 04/01/2027 (Douglas: "agora entramos no período de recesso das empresas, e eu vou
+  diminuir o ritmo, então até dia 4 vamos fazer apenas o básico"):** nas revisões até 04/01, só o básico: saldo e limite,
+  gasto sem retorno, anúncio que piorou, o que já estava marcado (regras de Natal, recarga da Entretec, religar a Confiança).
+  Sem produção de criativo novo e sem rodada nova de teste (a rodada 5 da Agari foi recusada por isso em 23/12). Em 04/01
+  volta o ritmo normal e esta regra sai.
+
 ## Verba
 
 - **Sem aumento de verba.** Não propor escala em nenhuma conta, nem quando o custo estiver
@@ -16,8 +24,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
   AD13/AD14 formatura (conjuntos prontos e pausados). Em 07/12: AD10 venceu e entrou na principal; rodada 2 (AD11 x AD12) no ar. Em 09/12: AD12 pausado pela regra, AD13 formatura ligado na vaga dele. Em 09/12 a regra pausou o AD11 (R$ 20,20 por cadastro); em 11/12 o AD14 formatura nativo entrou na vaga (rodada 3: AD13 x AD14). Rodada 3 fechou sem vencedor em 14/12; rodada 4 no ar desde 14/12 às 15h16, aprovada pelo Douglas: AD15 casamento (conjunto 120251977141830774) x AD16 equipe (120251977165080774), os dois nas duas regras; AD16 venceu e entrou na principal em 21/12 (120252079254700774), AD15 pausado pela regra em 19/12; artes em
   `clientes/agari-drinks/assets/anuncios-meta/rodada-4`. Duas regras automáticas pausam o conjunto: sem cadastro depois de
-  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 17,68 sobre R$ 13,60 da
-  principal em 30 dias, atualizado em 21/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
+  R$ 25, e custo por cadastro acima da principal + 30% depois de R$ 40 (limite atual R$ 16,67 sobre R$ 12,82 da
+  principal em 30 dias, atualizado em 23/12). A Meta não lê o custo da outra campanha: a cada revisão, recalcular o limite (principal 30 dias
   × 1,3) e atualizar a regra 2179544266771516 se mudar mais de R$ 0,50. Quando a rodada fechar (os dois pausados ou com
   R$ 40+ gastos cada), ligar a próxima dupla; vencedor (custo ≤ principal) vai para a campanha principal.
 - **Entretec (Meta), 30/11/2026:** a verba da Meta é R$ 250/dia (Douglas). Distribuição desde 04/12:
@@ -45,6 +53,8 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   jogos pausado no aberto, sem cadastro. Verba de R$ 300 igual. A Agrishow (feira em 26/04) volta quando a CIOSP sair, em 12/01.
   Desde 21/12 (letra A aprovada): os dois conjuntos sem Audience Network.
   Em 21/12 às 9h36 o Douglas religou AD08 a AD10 no quente: decisão dele, não propor pausa sem número novo.
+  Desde 23/12 (letras C e D aprovadas): pausados AD03 câmera do Oscar CIOSP e AD05 Automec túnel no aberto (ficam AD02, AD06 e
+  AD07) e AD02 túnel CIOSP e AD06 Automec câmera no quente. Motivo: zero lead fora do Audience Network desde 11/12.
 - **Entretec (Google), termo "game" (Douglas, 14/12/2026):** não pausar "game para evento"; o caminho é anúncio relevante
   para o termo, com fotos reais de feiras. Liberado em 14/12 com ok dele: grupo GAMES_PARA_EVENTOS (203152940535) **ativo**, e só ele
   pode aparecer para "game"/"games". As negativas de frase saíram da campanha JOGOS e da lista Negativar 02 e foram recolocadas

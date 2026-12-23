@@ -1,0 +1,17 @@
+{
+  "name": "Conta Certa",
+  "short_name": "Conta Certa",
+  "description": "Contas da casa: baixa, aviso de vencimento e histórico",
+  "lang": "pt-BR",
+  "start_url": "/#/mes",
+  "scope": "/",
+  "id": "/",
+  "display": "standalone",
+  "background_color": "#EDF1EE",
+  "theme_color": "#EDF1EE",
+  "icons": [
+    { "src": "/icons/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
