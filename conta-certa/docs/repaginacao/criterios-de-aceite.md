@@ -2,7 +2,7 @@
 
 Papel: supervisor. Escrito na fase 1 (29/12/2026), vale para todos os papéis. Cada critério tem um ID: propostas, relatórios e revisões citam o ID. Todo critério bloqueia o aceite, menos os marcados **(alerta)**, que pedem justificativa escrita aceita pelo supervisor.
 
-Como verificar: **teste** = passo em `tests/browser.mjs` ou `tests/database.test.mjs`; **captura** = arquivo em `tests/artifacts` (conjunto em T6); **[g1]**, **[i1]** etc. = comandos do item 5; **script** = conferência do supervisor no scratchpad, fora do repositório; **toques** = contagem a partir da tela inicial com o app aberto (digitar e rolar não contam); **plano** = `plano.md`.
+Como verificar: **teste** = passo num teste do `npm test` ou em `tests/browser.mjs` (ver T5); **captura** = arquivo em `tests/artifacts` (conjunto em T6); **[g1]**, **[i1]** etc. = comandos do item 5; **script** = conferência do supervisor no scratchpad, fora do repositório; **toques** = contagem a partir da tela inicial com o app aberto (digitar e rolar não contam); **plano** = `plano.md`.
 
 ## 1. Objetivo final
 
@@ -104,7 +104,7 @@ C1 a C12 se verificam por toques, no passo a passo do teste (cada clique conta).
 | F1 | JS puro servido como está: sem framework, sem etapa de build, sem dependência nova no `package.json`. | leitura de `index.html` e `package.json` |
 | F2 | `site/vendor/supabase.js` intocado. | [i1] |
 | F3 | Zero sobra: classe CSS sem uso (hoje `.num`, `.oculto`, `.seta:disabled`), `data-acao` sem tratamento ou tratamento sem `data-acao`, função sem uso, `console.log`, `debugger`, `TODO`, código comentado. | script; [g5] |
-| F4 (alerta) | `site/*.js` (sem vendor) mais `site/estilo.css` somam até 1.600 linhas (hoje 1.377). Acima disso, o dev sênior justifica bloco a bloco. | [c1] |
+| F4 (alerta) | Código do site dentro do orçamento do plano e, em qualquer caso, `site/*.js` (sem vendor) mais `site/estilo.css` até 1.600 linhas (hoje 1.377). Acima disso, o dev sênior justifica bloco a bloco. O orçamento não corta teste. | [c1] |
 | F5 | Regra de negócio continua no banco; a tela não recalcula o que o banco já devolve (estado, totais, nível do mês). | leitura do código |
 | F6 | Todo JS do site passa no `node --check`; se a Edge Function mudar, `npx deno@2.9.5 check` passa. | [c2] |
 
@@ -141,7 +141,7 @@ C1 a C12 se verificam por toques, no passo a passo do teste (cada clique conta).
 | H7 | Dado real fora do repositório: testes, capturas e documentos só com dado inventado; ninguém consulta o banco de produção para ver dados. | leitura |
 | H8 (alerta) | Os testes de banco de hoje têm nomes e valores com cara de reais (um deles é nome de cliente da agência): trocar por inventados quando mexer neles. | leitura de `tests/database.test.mjs` |
 | H9 | Nenhum arquivo apagado ou renomeado sem constar no relatório de quem fez. | [i2] contra a lista do item 6 |
-| H10 | `?v=` novo em todo arquivo alterado do site e `CACHE` do `sw.js` diferente de `contacerta-v1`, já na versão aceita. | [g9] |
+| H10 | A versão nova chega ao iPhone sem mistura: `Cache-Control: no-cache` mantido, `CACHE` do `sw.js` diferente de `contacerta-v1` já na versão aceita, regra de `?v=` do plano seguida à risca (todos os arquivos próprios com `?v=` novo, ou nenhum) e nenhum arquivo carregado por dois endereços (`/x.js` e `/x.js?v=2` viram dois módulos). | [g9] |
 
 **Contrato do front no ar.** A 0003 pode acrescentar chave e função; nunca tirar, renomear ou mudar o sentido do que segue.
 - `contacerta_eu`: `nome`.
@@ -159,7 +159,7 @@ C1 a C12 se verificam por toques, no passo a passo do teste (cada clique conta).
 | T2 | `node tests/browser.mjs` passa em qualquer dia: data numa constante, a mesma no banco (`hoje(db, ...)`) e no navegador (`page.clock.setFixedTime`, fuso de São Paulo); passa duas vezes seguidas. | [t2]; nenhum `new Date()` sem argumento monta a massa |
 | T3 | Massa inventada com a forma real: 24 contas e 13 receitas no mês, 11 contas num dia e 6 noutro, 2 parceladas, 3 ativos, nomes longos, valores de dezenas a alguns milhares de reais; mais um mês que fecha negativo e um mês vazio. | leitura do teste |
 | T4 | Zero erro de console, zero resposta HTTP inesperada e zero requisição a `*.supabase.co`. Depois de uma recarga, o service worker busca `vendor/supabase.js` por fora do `page.route` e o teste falaria com a produção: usar `serviceWorkers: "block"` (ou `context.route`) onde o service worker não está em teste. | o próprio teste conta e falha |
-| T5 | Cada linha de 2.7 e cada critério com "teste" na verificação tem um passo no teste. | leitura do teste contra esta lista |
+| T5 | Cada linha de 2.7 e os critérios A9, A10, B7 e D7 têm passo no teste. Os outros critérios com "teste" na verificação entram no teste ou, se o plano disser quais, no script do supervisor. | leitura do teste contra esta lista |
 | T6 | Capturas de uma rodada só, sem aviso curto de passo anterior por cima (menos a da baixa, que mostra o "Desfazer"), cobrindo o conjunto abaixo (nomes livres). | olhar as capturas e a hora de gravação |
 
 Conjunto de capturas. Em 390 x 844, claro: entrar, código do autenticador, menu aberto, Resumo, Contas, Receitas, detalhe em aberto, detalhe pago, baixa com carimbo, nova conta, nova receita, Histórico, Ajustes e cada subtela, avisos ligados, avisos com "precisa instalar", convite de instalar, mês vazio, mês negativo. Escuro: menu, Resumo, Contas, detalhe. Em 320 px: menu, Resumo, Contas, nova conta, Ajustes. Áreas seguras forçadas: Contas e menu. Em 1280 px: Contas com o menu fixo.
@@ -167,7 +167,7 @@ Conjunto de capturas. Em 390 x 844, claro: entrar, código do autenticador, menu
 ## 3. Definição de pronto por fase
 
 **Fase 1, análise.** Pronta quando:
-- cada papel entregou `docs/repaginacao/proposta-<papel>.md` (front, back, produtividade, UX, designer, dev sênior), mais este arquivo, em pt-BR e sem travessão;
+- cada papel (front, back, produtividade, UX, designer, dev sênior) entregou o seu arquivo em `docs/repaginacao/`, mais este, em pt-BR e sem travessão;
 - cada proposta diz o que muda, o que fica, o que sai e os riscos, e cita os IDs daqui que atende ou contesta (contestar com argumento);
 - nenhum arquivo de código mudou: hashes do item 6.
 
@@ -188,7 +188,7 @@ Conjunto de capturas. Em 390 x 844, claro: entrar, código do autenticador, menu
 
 **Fase 5, publicação**, só com "aceite" no item 7:
 - ordem: 0003 (se houver), Edge Function (se mudou), site;
-- em produção: `index.html` com os `?v=` novos, `/sw.js` respondendo 200 com o cache novo, CSP igual, tela de entrar sem erro de console em 390 px;
+- em produção: cada arquivo próprio do site com o mesmo sha256 da versão aceita, `/sw.js` respondendo 200 com o cache novo, CSP igual, tela de entrar sem erro de console em 390 px;
 - no iPhone (Douglas ou Fabioli): o app instalado abre no layout novo depois de fechar e abrir; "Mandar teste" chega e o toque abre Ajustes;
 - volta atrás anotada: reimplantar a versão anterior do Pages desfaz só a tela (a migration aditiva fica);
 - entrega ao Douglas com o link e onde ficou cada coisa (se o ícone mudou: só troca reinstalando).
@@ -199,7 +199,7 @@ Conjunto de capturas. Em 390 x 844, claro: entrar, código do autenticador, menu
 
 | Risco | Sinal de alerta |
 |---|---|
-| Service worker servindo versão velha ou misturando versões | `CACHE` continua `contacerta-v1`; arquivo alterado sem `?v=` novo; depois de publicar, o app instalado abre no layout antigo mesmo após fechar e abrir; tela branca ou "is not a function" no console; `/sw.js` em produção sem 200. |
+| Service worker servindo versão velha ou misturando versões | `CACHE` continua `contacerta-v1`; regra de `?v=` cumprida pela metade ou módulo importado por dois endereços; `Cache-Control: no-cache` some do `_headers`; depois de publicar, o app instalado abre no layout antigo mesmo após fechar e abrir; tela branca ou "is not a function" no console; `/sw.js` em produção sem 200. |
 | Aviso já agendado (ou parado na central de notificações) abrindo rota que não existe | Plano sem a linha `#/mes/AAAA-MM`; app novo sem o ouvinte de `message` com `tipo: "abrir"`; `/#/mes/2027-01` abrindo o mês atual, tela vazia ou erro; URL do aviso trocada no banco; `start_url` trocado sem manter `#/mes` (o iPhone guarda o da instalação). |
 | Gaveta prendendo a rolagem no iPhone | Trava do `body` que sobra depois de algum dos 5 fechamentos; gaveta e folha abertas juntas; só `overflow: hidden` como trava (no iOS o fundo rola assim mesmo); gaveta sem `overscroll-behavior: contain`; altura em `100vh` cortando o último item. |
 | Migration quebrando o front no ar | `drop`, `rename`, `alter column` ou troca de tipo na 0003; `create or replace` de função existente com outros parâmetros (sobrecarga); chave do contrato tirada ou renomeada; linha de outro mês dentro de `lancamentos[]`; `estado` com valor novo; função nova sem `exigir()`, `revoke` e `grant`; 0001 ou 0002 com hash diferente; 0003 que não carrega no banco de teste. |
@@ -241,8 +241,8 @@ grep -rnE '@font-face|\.woff2?|\.ttf|fonts\.googleapis|fontshare' site --exclude
 grep -niE 'lançamento|transaç' site/*.js
 # [g8] barra de abas: vazio
 grep -n 'class="abas"' site/app.js
-# [g9] versão: ?v= novo em todo arquivo alterado; CACHE diferente de contacerta-v1
-grep -n '?v=' site/index.html; grep -n 'const CACHE' site/sw.js
+# [g9] versão: regra de ?v= do plano, sem endereço duplo; CACHE diferente de contacerta-v1; no-cache mantido
+grep -n '?v=' site/index.html site/*.js; grep -n 'const CACHE' site/sw.js; grep -n 'Cache-Control' site/_headers
 # [g10] migration: ler cada linha que aparecer
 ls supabase/migrations; grep -niE '\bdrop\b|\brename\b|alter\s+column|data\s+type|create\s+or\s+replace' supabase/migrations/0003*.sql
 # [c1] orçamento e [c2] sintaxe
@@ -302,6 +302,11 @@ fe24953d91acb303 package.json
 
 ## 7. Registro do supervisor
 
-- 29/12/2026, fase 1: critérios escritos e linha de base registrada. Resposta à pergunta da proposta de produtividade (conta "valor muda" perde a baixa em um toque): aceito nas condições de S2. A tela inicial fica para o plano; as metas de 2.3 valem para qualquer escolha.
+- 29/12/2026, fase 1: critérios escritos e linha de base registrada. Lidas as propostas que já existiam (produtividade, UX, auditoria do dev sênior):
+  - conta "valor muda" perdendo a baixa em um toque (pergunta da produtividade): aceito nas condições de S2;
+  - tela inicial: fica para o plano; as metas de 2.3 valem para qualquer escolha;
+  - tirar o `?v=` dos arquivos próprios (dev sênior): aceito; H10 cobra o resultado, não o mecanismo;
+  - `confirm()` nativo (dev sênior) ou confirmação própria (UX): os dois passam em D8; decide o plano;
+  - corte do menu fixo no computador (900 px na UX, 932 px no dev sênior): os dois passam em A5.
 - Plano conferido: pendente.
 - Aceite final: pendente.
