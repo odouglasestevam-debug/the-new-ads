@@ -16,11 +16,13 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Sem aumento de verba.** Não propor escala em nenhuma conta, nem quando o custo estiver
   estável e melhorando. Desde 19/11/2026: "Sem escala por enquanto, cliente não quer investir
   mais." A seção "Escalar" fica fora do relatório.
-- **Fabioli (Meta), 29/12/2026 (Douglas: "pode reduzir para 15 reais por dia"):** conta em **R$ 15/dia**: aberto
-  00_AUTO_ABERTO_GERAL_18_A_55_TUBARAO (120248561963340172) R$ 9 e quente 00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO
-  (120248561963350172) R$ 6. A Meta recusa menos de R$ 5,68 no quente (subcode 1885272). Antes (21/12) era R$ 35 (25 + 10);
-  na planilha de vendas dela, com R$ 22/dia (21/11 a 08/12) cada venda custou R$ 50 e com R$ 49/dia (09 a 20/12) R$ 147.
-  Mais aumento só com nova aprovação dele.
+- **Fabioli (Meta), 29/12/2026, recesso (Douglas: "baixa a verba da fabioli para 6 reais por dia, ela entrará em recesso, se precisar
+  pausar alguma coisa pause"):** conta em **R$ 6/dia**, só o quente 00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO
+  (120248561963350172) a R$ 6. O aberto 00_AUTO_ABERTO_GERAL_18_A_55_TUBARAO (120248561963340172) está PAUSADO (orçamento
+  guardado em R$ 9), porque a Meta recusa menos de R$ 5,68 por conjunto e o quente era o mais barato: 7d R$ 10,85 por conversa (7)
+  contra R$ 19,35 (9) do aberto, que tinha 3d em R$ 37,99. Mais cedo no mesmo dia a conta tinha ido de R$ 35 (25 + 10) para R$ 15
+  (9 + 6). Na planilha de vendas dela, com R$ 22/dia (21/11 a 08/12) cada venda custou R$ 50 e com R$ 49/dia (09 a 20/12) R$ 147.
+  Não propor religar o aberto nem aumentar enquanto ela estiver em recesso; volta só com ordem dele.
 - **Chocolate da Zeza (Meta), 29/12/2026 (Douglas: "pode pausar tudo"):** as 5 campanhas pausadas depois do Natal
   (site de Natal, WhatsApp de Natal, alcance de Natal, WhatsApp corporativo e ThruPlay do Papai Noel). Conta sem campanha
   ligada até ele pedir; não propor religar. Saldo R$ 34,29 e limite da conta com R$ 30 de folga.
