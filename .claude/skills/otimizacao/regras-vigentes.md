@@ -117,6 +117,14 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Arcan (Meta):** desde 16/12/2026 os anúncios da SITE_JUNHO_26 apontam para lp.arcantcg.com.br (letra H), e o GTM v13
   grava os cookies em .arcantcg.com.br. A página antiga contava cada cadastro duas vezes: comparar Meta x planilha só a
   partir de 16/12, e os anúncios voltaram para análise nesse dia.
+  **Teste de entrada no grupo, 29/12/2026 (Douglas: "cria a campanha com otimização para quem entrou no grupo, uma verba de
+  10 reais apenas para testarmos"; exceção ao recesso dada por ele):** campanha SITE_DEZEMBRO_26_ABO_ENTRADA_LEADS_F_GRUPO_TESTE
+  (120251715057120419), conjunto 120251715057280419 a R$ 10/dia otimizando CompleteRegistration do pixel 4067189710247124,
+  com o mesmo público do conjunto da GRUPO (interesses Pokémon, Brasil, 18 a 65) e os mesmos 6 anúncios ativos dela
+  (mesmos criativos). As duas campanhas de cadastro seguem iguais (R$ 25 cada). Comparar custo por entrada no grupo do teste
+  com o das campanhas de cadastro (R$ 4,68 de 22 a 28/12). Com R$ 10 ele não sai da fase de aprendizado (pede ~50 entradas
+  por semana): ler com 7 e 14 dias e só então propor escalar ou desligar. Purchase do leilão fica fora: 21 compras em 14
+  dias e nenhum leilão fechado desde 22/12 (recesso).
 - **Fátima Esportes (Meta):** religada em 04/12/2026 por ordem do Douglas (estava desligada desde 23/11). Campanha 52577978647370 com AD27 a AD37 novos (Nimbus 27 a R$ 599,99 à vista e bolas Nike a R$ 199,99, tema Natal/presente/amigo secreto/pelada) nos 2 conjuntos, mais os 16 antigos que já estavam ativos. Orçamento mantido em R$ 29/dia (R$ 6 envolvimento + R$ 23 aberto). Primeira leitura dos criativos novos a partir de 08/12. Desde 07/12: envolvimento pausado e aberto com os R$ 29. Em 14/12 entraram AD38 a AD40 (raquete Clipper La Conquista, sem preço na arte) no aberto, verba igual; AD39 é tema Natal, pausar até 24/12. AD41 (vídeo 10 raquetes) subiu pausado, esperando o ok do Douglas. Em 15/12 entraram no ar, com ok do Douglas, 3 conjuntos de R$ 8/dia com fim em 24/12 23h59, para os criativos de Natal terem verba própria: NATAL_BOLAS_NIKE 52614397992170 (AD32, 33, 36, 37), NATAL_NIMBUS_27 52614398176170 (AD27, 28, 29, 31) e RAQUETES 52614398383370 (AD38 a AD40; AD41 vídeo segue pausado esperando o ok). Regra 1379940854153376 pausa neles o anúncio que gastar R$ 15 sem conversa. Os 11 que mudaram foram pausados no aberto, que baixou de R$ 29 para R$ 20 (total R$ 44). O Douglas aceitou aumentar desde que racione depois: de 25 a 31/12 fica só o aberto a R$ 20.
 
 - **SDF Tietê (Meta):** regras automáticas pausam o conjunto SHOPPING_8KM na segunda 00h e
