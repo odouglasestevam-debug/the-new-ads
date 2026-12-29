@@ -16,9 +16,14 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 - **Sem aumento de verba.** Não propor escala em nenhuma conta, nem quando o custo estiver
   estável e melhorando. Desde 19/11/2026: "Sem escala por enquanto, cliente não quer investir
   mais." A seção "Escalar" fica fora do relatório.
-- **Fabioli (Meta), 21/12/2026 (Douglas: "a conta deve ficar em 35 reais total"):** aberto R$ 25 e quente
-  00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO R$ 10, total **R$ 35/dia**. Motivo: na planilha de vendas dela, com R$ 22/dia
-  (21/11 a 08/12) cada venda custou R$ 50 e com R$ 49/dia (09 a 20/12) R$ 147. Mais aumento só com nova aprovação dele.
+- **Fabioli (Meta), 29/12/2026 (Douglas: "pode reduzir para 15 reais por dia"):** conta em **R$ 15/dia**: aberto
+  00_AUTO_ABERTO_GERAL_18_A_55_TUBARAO (120248561963340172) R$ 9 e quente 00_AUTO_ENVOLVIMENTO_GERAL_18_A_55_TUBARAO
+  (120248561963350172) R$ 6. A Meta recusa menos de R$ 5,68 no quente (subcode 1885272). Antes (21/12) era R$ 35 (25 + 10);
+  na planilha de vendas dela, com R$ 22/dia (21/11 a 08/12) cada venda custou R$ 50 e com R$ 49/dia (09 a 20/12) R$ 147.
+  Mais aumento só com nova aprovação dele.
+- **Chocolate da Zeza (Meta), 29/12/2026 (Douglas: "pode pausar tudo"):** as 5 campanhas pausadas depois do Natal
+  (site de Natal, WhatsApp de Natal, alcance de Natal, WhatsApp corporativo e ThruPlay do Papai Noel). Conta sem campanha
+  ligada até ele pedir; não propor religar. Saldo R$ 34,29 e limite da conta com R$ 30 de folga.
 - **Agari (Meta), teste de criativo, 02/12/2026 (Douglas):** campanha `SITE_DEZEMBRO_26_ABO_PURCHASE_VENDAS_F_TESTE_DE_CRIATIVO`
   (120251795350770774), um conjunto de R$ 10 por criativo, **2 por vez** (R$ 20/dia além da principal de R$ 60 e do
   WhatsApp de R$ 90). Rodada 1: AD09 confraternização (site) x AD10 confraternização nativa. Depois: AD11/AD12 réveillon,
@@ -69,9 +74,6 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
 
 ## Datas marcadas
 
-- **24/12/2026, 18h:** regra "NATAL 2026" pausa os anúncios de Natal da Fátima Criança (1736506721403884), Fátima Esportes
-  (2449680245774560), Fabioli (1903077991002327) e Chocolate da Zeza (1841499707128206). Ela repete toda quinta:
-  **apagar as 4 em 28/12** e tirar esta linha.
 - **04/01/2027:** religar a central do Grupo Confiança (abaixo).
 
 ## Contexto fixo por conta
