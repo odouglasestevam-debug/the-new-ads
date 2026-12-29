@@ -60,6 +60,9 @@ Quando uma regra vencer ou for revogada, apagar daqui (o histórico guarda o pas
   Em 21/12 às 9h36 o Douglas religou AD08 a AD10 no quente: decisão dele, não propor pausa sem número novo.
   Desde 23/12 (letras C e D aprovadas): pausados AD03 câmera do Oscar CIOSP e AD05 Automec túnel no aberto (ficam AD02, AD06 e
   AD07) e AD02 túnel CIOSP e AD06 Automec câmera no quente. Motivo: zero lead fora do Audience Network desde 11/12.
+  Desde 29/12 (letras A e B aprovadas): AD06 Automec câmera pausado também no aberto (R$ 708 na semana para 1 lead), que fica
+  com AD02 túnel CIOSP e AD07 Automec jogos; verba trocada, **aberto R$ 100 e quente R$ 200** (antes 200 e 100, total R$ 300
+  igual). Motivo: fora dos aplicativos de terceiros, aberto R$ 512 por lead (4) e quente R$ 209 (5).
 - **Entretec (Google), termo "game" (Douglas, 14/12/2026):** não pausar "game para evento"; o caminho é anúncio relevante
   para o termo, com fotos reais de feiras. Liberado em 14/12 com ok dele: grupo GAMES_PARA_EVENTOS (203152940535) **ativo**, e só ele
   pode aparecer para "game"/"games". As negativas de frase saíram da campanha JOGOS e da lista Negativar 02 e foram recolocadas
